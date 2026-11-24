@@ -11,11 +11,138 @@
 // that they have been altered from the originals.
 
 use crate::exit_codes::ExitCode;
-use crate::pointers::{check_ptr, const_ptr_as_ref};
+use crate::operators::leak_edges;
+use crate::pointers::{check_ptr, const_ptr_as_ref, try_slice_from_ptr};
 
-use qiskit_fermions_core::mappers::optimization::ternary_tree_search::hatt_tree;
+use qiskit_fermions_core::mappers::optimization::ternary_tree_search::{bonsai_tree, hatt_tree};
 use qiskit_fermions_core::mappers::ternary_tree::TernaryTree;
 use qiskit_fermions_core::operators::majorana_operator::MajoranaOperator;
+
+/// @ingroup qf_ternary_tree
+///
+/// @brief Grows a ternary tree from a hardware coupling graph, following the Bonsai algorithm.
+///
+/// @param num_nodes The number of qubits, which is also the number of fermionic modes.
+/// @param num_edges The number of edges of the coupling graph.
+/// @param sources A pointer to an array of ``num_edges`` node indices: one endpoint of each edge.
+/// @param targets A pointer to an array of ``num_edges`` node indices: the other endpoint of each
+///        edge, so that edge ``i`` joins ``sources[i]`` and ``targets[i]``. Duplicates, reversed
+///        pairs and self-loops are ignored, so a directed edge list may be passed as-is.
+/// @param root The node to root the tree at, or any negative value to let the algorithm pick the
+///        node of least eccentricity, which tends to minimize the tree's depth.
+/// @param heterogeneous Which of the two labelings of the Bonsai publication assigns the links that
+///        are not on the all-``Z`` path from the root to the deepest node: ``false`` for homogeneous
+///        localization (``X``, ``Y``, ``Z``), ``true`` for heterogeneous localization (``Z``, ``X``,
+///        ``Y``).
+/// @param out A pointer to where the created tree will be written on success. Free it with
+///        :c:func:`qf_ternary_tree_free`.
+/// @param virtual_edges_out A pointer to where the virtual edges will be written on success, as a
+///        flat array of ``2 * num_virtual_edges`` node indices: edge ``i`` joins entries ``2 i`` and
+///        ``2 i + 1``, the lower index first, in the order the edges were attached. Free it with
+///        ``qf_edges_free``.
+/// @param num_virtual_edges_out A pointer to where the number of virtual edges will be written.
+///
+/// @return An exit code. This is ``>0`` if an error occurred, in which case no output is written.
+///         In particular, a ``QfExitCode_ValueError`` is returned if the graph is empty, not
+///         connected or larger than a ternary tree can hold, or if an edge or the requested root is
+///         out of range. A null or misaligned pointer is reported as
+///         ``QfExitCode_NullPointerError`` or ``QfExitCode_AlignmentError``.
+///
+/// @rst
+///
+/// A balanced tree minimizes Pauli weight but knows nothing about the device it will run on, so its
+/// operators are spread over qubits that may be far apart. Bonsai instead grows a spanning tree of
+/// the coupling graph, so every tree edge is a connection the hardware provides, except the virtual
+/// edges it reports. Each virtual edge costs SWAP gates to realize, and they are the algorithm's only
+/// cost that is invisible in :c:func:`qf_ternary_tree_max_weight`, so compare two trees on both. Once
+/// the tree is grown, every link from the root to the deepest node is labeled ``Z``, and the
+/// remaining links follow the chosen localization strategy.
+///
+/// Example
+/// -------
+///
+/// .. code-block:: c
+///
+///     // A path graph on 7 nodes: edge i joins sources[i] and targets[i].
+///     uint32_t sources[6] = {0, 1, 2, 3, 4, 5};
+///     uint32_t targets[6] = {1, 2, 3, 4, 5, 6};
+///
+///     QfTernaryTree *tree;
+///     uint32_t *virtual_edges = NULL;
+///     uint64_t num_virtual_edges = 0;
+///     QfExitCode exit = qf_ternary_tree_bonsai(7, 6, sources, targets, -1, false, &tree,
+///                                              &virtual_edges, &num_virtual_edges);
+///     assert(exit == QfExitCode_Success);
+///
+///     // The algorithm roots a path at its center, so the tree is shallower than the chain.
+///     assert(qf_ternary_tree_max_weight(tree) == 4);
+///     assert(num_virtual_edges == 0);
+///
+///     qf_edges_free(virtual_edges, num_virtual_edges);
+///     qf_ternary_tree_free(tree);
+///
+/// @endrst
+///
+/// # Safety
+///
+/// `sources` and `targets` must each point to at least `num_edges` `uint32_t` values (either may be
+/// null when `num_edges` is zero), and the three output pointers must be non-null and aligned. A
+/// null or misaligned pointer is otherwise reported rather than dereferenced.
+#[unsafe(no_mangle)]
+#[allow(clippy::too_many_arguments)]
+pub unsafe extern "C" fn qf_ternary_tree_bonsai(
+    num_nodes: u32,
+    num_edges: u64,
+    sources: *const u32,
+    targets: *const u32,
+    root: i32,
+    heterogeneous: bool,
+    out: *mut *mut TernaryTree,
+    virtual_edges_out: *mut *mut u32,
+    num_virtual_edges_out: *mut u64,
+) -> ExitCode {
+    if let Err(err) = check_ptr(out)
+        .and_then(|()| check_ptr(virtual_edges_out))
+        .and_then(|()| check_ptr(num_virtual_edges_out))
+    {
+        return err.into();
+    }
+    // A count that does not fit a `usize` cannot describe arrays in this address space, so it is
+    // rejected rather than truncated, which would silently read fewer edges.
+    let Ok(num_edges) = usize::try_from(num_edges) else {
+        return ExitCode::ValueError;
+    };
+    // SAFETY: Per documentation, `sources` and `targets` each point to `num_edges` values.
+    let endpoints = unsafe {
+        try_slice_from_ptr(sources, num_edges)
+            .and_then(|sources| Ok((sources, try_slice_from_ptr(targets, num_edges)?)))
+    };
+    let (sources, targets) = match endpoints {
+        Ok(endpoints) => endpoints,
+        Err(err) => return err.into(),
+    };
+    let edge_list: Vec<(u32, u32)> = sources
+        .iter()
+        .copied()
+        .zip(targets.iter().copied())
+        .collect();
+
+    // Every valid node index fits in a non-negative `i32`, since `MAX_NODES` is `i32::MAX`.
+    let root = u32::try_from(root).ok();
+
+    match bonsai_tree(num_nodes, &edge_list, root, heterogeneous) {
+        Ok((tree, virtual_edges)) => {
+            let virtual_edges = virtual_edges.into_iter().map(|(a, b)| [a, b]).collect();
+            // SAFETY: All three output pointers were checked above to be non-null and aligned.
+            unsafe {
+                out.write(Box::into_raw(Box::new(tree)));
+                leak_edges(virtual_edges, virtual_edges_out, num_virtual_edges_out);
+            }
+            ExitCode::Success
+        }
+        Err(_) => ExitCode::ValueError,
+    }
+}
 
 /// @ingroup qf_ternary_tree
 ///
@@ -37,8 +164,9 @@ use qiskit_fermions_core::operators::majorana_operator::MajoranaOperator;
 ///
 /// @rst
 ///
-/// The algorithm is topology-blind: it shapes the tree around which Majorana operators appear
-/// together in the Hamiltonian being mapped.
+/// Where :c:func:`qf_ternary_tree_bonsai` uses the device's connectivity and ignores the operator,
+/// this does the opposite: it is topology-blind and shapes the tree around which Majorana operators
+/// appear together in the Hamiltonian being mapped.
 ///
 /// The tree is grown bottom-up. Each step picks the ``X`` and ``Z`` children of a new node to minimize
 /// the Hamiltonian's Pauli weight on its qubit, and gives the ``Y`` link the subtree holding the

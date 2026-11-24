@@ -4,16 +4,29 @@
 import builtins
 from qiskit_fermions._lib.mappers import ternary_tree_structures
 from qiskit_fermions._lib.operators import majorana_operator
+import typing
 __all__ = [
+    "bonsai_tree",
     "hatt_tree",
 ]
+
+def bonsai_tree(num_nodes: builtins.int, edges: typing.Sequence[tuple[builtins.int, builtins.int]], *, root: typing.Optional[builtins.int] = None, heterogeneous: builtins.bool = False) -> tuple[ternary_tree_structures.TernaryTree, builtins.list[tuple[builtins.int, builtins.int]]]:
+    r"""
+    Grow a ternary tree from a hardware coupling graph, following the Bonsai algorithm.
+    
+    This is the native routine behind :func:`qiskit_fermions.mappers.optimization.bonsai_tree`. It
+    takes the node count and an undirected edge list directly, where the public function also
+    accepts a :class:`~qiskit.transpiler.CouplingMap` and documents the algorithm, its labeling, and
+    its pinned choices.
+    """
 
 def hatt_tree(hamiltonian: majorana_operator.MajoranaOperator, num_modes: builtins.int, *, weighted: builtins.bool = False) -> ternary_tree_structures.TernaryTree:
     r"""
     Grow a ternary tree adapted to a Hamiltonian, following the HATT algorithm.
     
-    The algorithm is topology-blind: it shapes the tree around which Majorana operators actually
-    appear together in the Hamiltonian being mapped.
+    Where :func:`bonsai_tree` uses the device's connectivity and ignores the operator, this does the
+    opposite: it is topology-blind and shapes the tree around which Majorana operators actually appear
+    together in the Hamiltonian being mapped.
     
     This is the native routine behind :func:`qiskit_fermions.mappers.optimization.hatt_tree`. It
     takes a :class:`.MajoranaOperator` and a required ``num_modes``, where the public function also

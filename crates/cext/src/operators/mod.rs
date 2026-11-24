@@ -21,7 +21,8 @@ use qiskit_fermions_core::operators::terms::grouping::clash::Edge;
 
 /// @ingroup qf_operators
 ///
-/// @brief Frees an edge array returned by a ``qf_op_type_non_commutation_edges`` call.
+/// @brief Frees an edge array returned by a ``qf_op_type_non_commutation_edges`` or
+/// ``qf_ternary_tree_bonsai`` call.
 ///
 /// @param edges A pointer to the edge array to free. Passing ``NULL`` is a no-op.
 /// @param num_edges The edge count that was written alongside the array, unchanged.
@@ -29,8 +30,8 @@ use qiskit_fermions_core::operators::terms::grouping::clash::Edge;
 /// @rst
 ///
 /// The array is owned by the library rather than the caller, so it must be released through this
-/// function rather than with ``free``. One function serves every operator representation, since the
-/// allocation carries no type information.
+/// function rather than with ``free``. One function serves every function that returns edges, since
+/// the allocation carries no type information.
 ///
 /// The array is released by its size, which this function rebuilds from ``num_edges``, so the two
 /// must be exactly the pair that one successful call wrote. Any other count is undefined behavior,
@@ -61,8 +62,8 @@ pub unsafe extern "C" fn qf_edges_free(edges: *mut u32, num_edges: u64) {
     };
     // Reconstitutes the boxed slice `leak_edges` leaked, so that it is dropped with the layout it was
     // allocated with: `num_edges` arrays of two `u32`s each.
-    // SAFETY: Per documentation, `edges` and `num_edges` are a pair handed out by one of the
-    // `non_commutation_edges` functions, which leaked a boxed slice of exactly this many edges.
+    // SAFETY: Per documentation, `edges` and `num_edges` are a pair handed out through `leak_edges`,
+    // which leaked a boxed slice of exactly this many edges.
     drop(unsafe {
         Box::from_raw(std::ptr::slice_from_raw_parts_mut(
             edges.cast::<Edge>(),

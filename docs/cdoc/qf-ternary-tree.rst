@@ -42,9 +42,13 @@ Not every encoding in the family has a convenience constructor. Bravyi-Kitaev, f
 that is not uniform, so it is built by computing its specification: the binary-branching tree above
 matches its Pauli weight but is a different tree, whatever its label order.
 
-Choosing a tree is its own problem. :c:func:`qf_ternary_tree_hatt` shapes the tree around a
-Hamiltonian's own term structure, so the operators that actually appear in it land close together in
-the tree.
+Choosing a tree is its own problem, and there are two functions for it, which take opposite views of
+what a good tree is. :c:func:`qf_ternary_tree_bonsai` starts from a device's coupling graph and grows a
+spanning tree, so every tree edge is a connection the hardware actually provides. Where it cannot (a
+node with more neighbors than links to spare), it reports *virtual* edges, which cost SWAP gates and
+are the only cost invisible in the Pauli weight. :c:func:`qf_ternary_tree_hatt` instead ignores the
+device entirely and shapes the tree around the Hamiltonian's own term structure, so the operators that
+actually appear in it land close together in the tree.
 
 Once built, a tree is compiled into a :c:struct:`QfTernaryTreeEncoding` with
 :c:func:`qf_ternary_tree_encoding_new`, which pairs its legs into Majorana operators and builds their
@@ -83,6 +87,7 @@ be reused across every operator mapped through it.
   :c:func:`qf_ternary_tree_encoding_total_parity`      Build the total fermionic parity observable of
                                                        the encoding.
   :c:func:`qf_ternary_tree_encoding_free`              Free a compiled encoding.
+  :c:func:`qf_ternary_tree_bonsai`                     Grow a tree from a hardware coupling graph.
   :c:func:`qf_ternary_tree_hatt`                       Grow a tree adapted to a Hamiltonian.
   ==================================================== ================================================
 

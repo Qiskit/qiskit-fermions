@@ -1,0 +1,24 @@
+---
+features:
+  - |
+    Added :func:`~qiskit_fermions.mappers.optimization.bonsai_tree`, which grows a
+    :class:`~qiskit_fermions.mappers.TernaryTree` from a device's coupling graph following the
+    Bonsai algorithm. Every tree edge is a connection the device provides, except the virtual edges
+    it reports. It accepts either a :class:`~qiskit.transpiler.CouplingMap` or a plain edge list.
+
+    .. code-block:: python
+
+       from qiskit.transpiler import CouplingMap
+       from qiskit_fermions.mappers.optimization import bonsai_tree
+
+       tree, virtual_edges = bonsai_tree(CouplingMap.from_heavy_hex(3))
+
+    The second return value lists the **virtual edges** the algorithm had to use: tree edges that the
+    coupling graph does not provide, each of which costs SWAP gates. Compare trees on these as well
+    as on :attr:`~qiskit_fermions.mappers.TernaryTree.max_weight`.
+features_c:
+  - |
+    Added :c:func:`qf_ternary_tree_bonsai`, which grows a ternary tree from a device's coupling
+    graph following the Bonsai algorithm. It writes the tree, to be freed with
+    :c:func:`qf_ternary_tree_free`, and the virtual edges as a flat array of node pairs, to be
+    freed with :c:func:`qf_edges_free`.

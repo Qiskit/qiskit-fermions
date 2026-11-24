@@ -19,7 +19,8 @@ use crate::operators::majorana_operator::MajoranaOperator;
 
 /// Grows a ternary tree adapted to `hamiltonian`, following the HATT algorithm of Ref. 1.
 ///
-/// The algorithm is topology-blind: it shapes the tree around which Majorana operators actually
+/// Where [`bonsai_tree`](super::bonsai_tree) uses the *device* and ignores the Hamiltonian, this does
+/// the opposite: it is topology-blind and shapes the tree around which Majorana operators actually
 /// appear together in the operator being mapped.
 ///
 /// # The algorithm
