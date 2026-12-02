@@ -79,7 +79,7 @@ build = [
     "qiskit>=2.5.0,<2.7",
 ]
 style = [
-    "ruff==0.17.3",
+    "ruff==0.17.6",
     "typos>=1.20.0",
 ]
 lint = [
