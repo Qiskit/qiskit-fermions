@@ -76,7 +76,7 @@ build = [
     "maturin>=1.12.1,<2",
 ]
 style = [
-    "ruff==0.17.3",
+    "ruff==0.17.6",
     "typos>=1.20.0",
 ]
 lint = [
