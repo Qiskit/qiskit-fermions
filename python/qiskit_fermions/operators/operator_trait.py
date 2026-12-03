@@ -29,46 +29,46 @@ class OperatorTrait(Protocol):
     def one(cls) -> Self:
         """Constructs the multiplicative identity operator."""
 
-    def __iadd__(self, other: Self):
+    def __iadd__(self, other: Self) -> None:
         """Adds another operator to this one."""
 
     def __add__(self, other: Self) -> Self:
         """Adds two operators."""
 
-    def __isub__(self, other: Self):
+    def __isub__(self, other: Self) -> None:
         """Subtracts another operator from this one."""
 
     def __sub__(self, other: Self) -> Self:
         """Subtracts two operators."""
 
-    def __imul__(self, other: complex):
+    def __imul__(self, other: complex) -> None:
         """Multiplies this operator by a scalar."""
 
     def __mul__(self, other: complex) -> Self:
         """Multiplies an operator by a scalar."""
 
-    def __idiv__(self, other: complex):
+    def __itruediv__(self, other: complex) -> None:
         """Divides this operator by a scalar."""
 
-    def __div__(self, other: complex) -> Self:
+    def __truediv__(self, other: complex) -> Self:
         """Divides an operator by a scalar."""
 
     def __neg__(self) -> Self:
         """Negates this operator."""
 
-    def __iand__(self, other: Self):
+    def __iand__(self, other: Self) -> None:
         """Composes (left-multiplies) another operator onto this one."""
 
     def __and__(self, other: Self) -> Self:
         """Composes (left-multiplies) two operators."""
 
-    def __imatmul__(self, other: Self):
+    def __imatmul__(self, other: Self) -> None:
         """Takes the dot-product (right-multiplication) of another operator onto this one."""
 
     def __matmul__(self, other: Self) -> Self:
         """Takes the dot-product (right-multiplication) two operators."""
 
-    def __pow__(self, exponent: int, modulo: int | None) -> Self:
+    def __pow__(self, exponent: int, modulo: int | None = None) -> Self:
         """Exponentiates this operator by the integer exponent."""
 
     def __len__(self) -> int:

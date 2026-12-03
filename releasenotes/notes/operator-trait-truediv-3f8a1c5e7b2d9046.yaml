@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    The :class:`.OperatorTrait` protocol now declares ``__truediv__`` and ``__itruediv__`` instead of
+    ``__div__`` and ``__idiv__``, matching what every operator class implements. Type checkers now
+    accept ``op / x`` and ``op /= x`` on values annotated as :class:`.OperatorTrait`, and the
+    concrete operator classes now conform to the protocol.
