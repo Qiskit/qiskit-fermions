@@ -323,14 +323,14 @@ pub trait OperatorMacro {
     /// cases `factor = 1` and `factor = -1`.
     fn __scaled_add__(&self, other: &Self, factor: Complex64) -> Self;
     fn __mul__(&self, other: Complex64) -> Self;
-    fn __div__(&self, other: Complex64) -> Self;
+    fn __truediv__(&self, other: Complex64) -> Self;
     fn __neg__(&self) -> Self;
     fn __and__(&self, other: &Self) -> Self;
     fn __matmul__(&self, other: &Self) -> Self;
     fn __pow__(&self, exponent: usize) -> Self;
 
     // more in-place operations
-    fn __idiv__(&mut self, other: Complex64);
+    fn __itruediv__(&mut self, other: Complex64);
 }
 
 #[macro_export]
@@ -378,7 +378,7 @@ macro_rules! impl_operator_macro {
                 result
             }
 
-            fn __div__(&self, other: Complex64) -> Self
+            fn __truediv__(&self, other: Complex64) -> Self
             where
                 Self: OperatorTrait,
             {
@@ -387,7 +387,7 @@ macro_rules! impl_operator_macro {
                 result
             }
 
-            fn __idiv__(&mut self, other: Complex64)
+            fn __itruediv__(&mut self, other: Complex64)
             where
                 Self: OperatorTrait,
             {
@@ -483,13 +483,13 @@ macro_rules! impl_operator_macro {
             type Output = Self;
 
             fn div(self, other: Complex64) -> Self {
-                self.__div__(other)
+                self.__truediv__(other)
             }
         }
 
         impl DivAssign<Complex64> for $name {
             fn div_assign(&mut self, other: Complex64) {
-                self.__idiv__(other);
+                self.__itruediv__(other);
             }
         }
 
