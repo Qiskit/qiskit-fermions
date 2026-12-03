@@ -47,11 +47,11 @@ macro_rules! impl_operator_magic_methods {
             }
 
             fn __truediv__(&self, other: Complex64) -> Self {
-                self.inner.__div__(other).into()
+                self.inner.__truediv__(other).into()
             }
 
             fn __itruediv__(&mut self, other: Complex64) {
-                self.inner.__idiv__(other);
+                self.inner.__itruediv__(other);
             }
 
             fn __neg__(&self) -> Self {
