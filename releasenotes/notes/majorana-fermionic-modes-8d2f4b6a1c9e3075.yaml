@@ -1,0 +1,29 @@
+---
+upgrade:
+  - |
+    :meth:`.MajoranaOperator.relabel_modes` now relabels fermionic modes rather than Majorana
+    indices, like the other operator classes. The permutation takes one entry per fermionic mode,
+    and relabeling mode ``k`` to ``p`` moves Majorana index ``2 * k`` to ``2 * p`` and
+    ``2 * k + 1`` to ``2 * p + 1``. A permutation with one entry per Majorana index, as was
+    required before, must be shortened to one entry per mode. A permutation of individual Majorana
+    indices is no longer available; rebuild the operator from its terms with the mapped indices
+    instead.
+  - |
+    :meth:`.MajoranaOperator.get_support` now returns fermionic modes rather than Majorana
+    indices: Majorana index ``m`` is reported as mode ``m // 2``. Use the new
+    :meth:`.MajoranaOperator.get_majorana_support` for the Majorana indices.
+upgrade_c:
+  - |
+    :c:func:`qf_maj_op_relabel_modes` now relabels fermionic modes rather than Majorana indices,
+    so the permutation takes one entry per fermionic mode. Relabeling mode ``k`` to ``p`` moves
+    Majorana index ``2 * k`` to ``2 * p`` and ``2 * k + 1`` to ``2 * p + 1``.
+  - |
+    :c:func:`qf_maj_op_num_support` and :c:func:`qf_maj_op_get_support` now report fermionic
+    modes rather than Majorana indices. Use the new :c:func:`qf_maj_op_num_majorana_support` and
+    :c:func:`qf_maj_op_get_majorana_support` for the Majorana indices.
+fixes:
+  - |
+    An :class:`.Evolution` of a :class:`.MajoranaOperator` can now be mapped to qubits by
+    :class:`.MapperFnEvolutionSynthesis` (as in the preset Jordan-Wigner pass manager), decomposed
+    by :class:`.FermionicSuzukiTrotter`, and sampled by :class:`.QDriftTrotterization` with
+    ``filter_trivial=True``. All three used to fail.

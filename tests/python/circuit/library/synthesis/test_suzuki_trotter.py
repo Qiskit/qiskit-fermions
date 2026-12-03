@@ -20,7 +20,7 @@ import pytest
 from qiskit_fermions.circuit.library import Evolution
 from qiskit_fermions.circuit.library.synthesis import FermionicSuzukiTrotter
 from qiskit_fermions.circuit.library.synthesis.suzuki_trotter import _suzuki_schedule
-from qiskit_fermions.operators import FermionOperator
+from qiskit_fermions.operators import FermionOperator, MajoranaOperator
 
 ORDERS = (1, 2, 4, 6)
 REPS = (1, 2, 4)
@@ -191,6 +191,24 @@ def test_ungrouped_operator_is_split_term_by_term():
 
     # three terms -> a 2*3-1 = 5 factor palindrome
     assert evo.definition.count_ops() == {"Evolution": 5}
+
+
+def test_majorana_factors_are_placed_on_fermionic_modes():
+    """The support and relabeling of a Majorana factor are in fermionic modes, not indices."""
+    # Majorana indices (0, 1) act on mode 0, indices (2, 5) on modes 1 and 2
+    hamil = MajoranaOperator.from_terms([((0, 1), 1j), ((2, 5), 1j)])
+    evo = Evolution(3, hamil, time=1.0, synthesis=FermionicSuzukiTrotter(order=1))
+
+    definition = evo.definition
+    placements = [
+        (instruction.operation, [definition.find_bit(mode).index for mode in instruction.qubits])
+        for instruction in definition.data
+    ]
+
+    assert [(gate.num_modes, wires) for gate, wires in placements] == [(1, [0]), (2, [1, 2])]
+    assert placements[0][0].operator.equiv(MajoranaOperator.from_dict({(0, 1): 1j}))
+    # modes 1 and 2 of the gate become modes 0 and 1 of the emitted factor
+    assert placements[1][0].operator.equiv(MajoranaOperator.from_dict({(0, 3): 1j}))
 
 
 def test_higher_order_emits_more_factors():

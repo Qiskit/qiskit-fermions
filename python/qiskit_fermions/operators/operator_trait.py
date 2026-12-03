@@ -122,19 +122,27 @@ class OperatorTrait(Protocol):
         """
 
     def get_support(self) -> frozenset[int]:
-        """Returns the set of mode indices which this operator acts upon."""
+        """Returns the set of fermionic modes which this operator acts upon.
+
+        For Majorana operators, these are fermionic modes as well, not Majorana indices: Majorana
+        index ``m`` belongs to fermionic mode ``m // 2``.
+        """
 
     def min_num_modes(self) -> int:
         """Returns the smallest number of modes that can host this operator.
 
-        This is one more than the largest mode index which the operator acts upon (for Majorana
-        operators: one more than the largest *fermionic* mode, i.e. ``max_index // 2 + 1``), or
-        ``0`` if the operator acts on no mode. It is not the number of distinct modes in
-        :meth:`get_support`.
+        This is one more than the largest fermionic mode which the operator acts upon (for Majorana
+        operators: ``max_index // 2 + 1``), or ``0`` if the operator acts on no mode. It is not the
+        number of distinct modes in :meth:`get_support`.
         """
 
     def relabel_modes(self, permutation: list[int]) -> Self:
-        """Relabels the modes of the operator."""
+        """Relabels the fermionic modes of the operator.
+
+        Fermionic mode ``i`` is relabeled to ``permutation[i]``, so ``permutation`` needs at least
+        :meth:`min_num_modes` entries. For Majorana operators, both Majorana operators of a mode
+        move together.
+        """
 
     def normal_ordered(self, *args, **kwargs) -> Self:
         """Returns the normal-ordered form of this operator.

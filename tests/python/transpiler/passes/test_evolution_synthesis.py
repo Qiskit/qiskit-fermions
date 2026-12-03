@@ -16,12 +16,12 @@ from __future__ import annotations
 
 from qiskit.circuit.library import PauliEvolutionGate
 from qiskit.passmanager import MultiStagePassManager
-from qiskit.quantum_info import SparseObservable
+from qiskit.quantum_info import Operator, SparseObservable
 from qiskit.synthesis import LieTrotter, SuzukiTrotter
 from qiskit_fermions.circuit import FermionicCircuit
 from qiskit_fermions.circuit.library import Evolution
-from qiskit_fermions.mappers.library import jordan_wigner
-from qiskit_fermions.operators import FermionOperator
+from qiskit_fermions.mappers.library import fermion_operator, jordan_wigner
+from qiskit_fermions.operators import FermionOperator, MajoranaOperator
 from qiskit_fermions.transpiler import FermionicCircuitToDAG, QuantumDAGToCircuit
 from qiskit_fermions.transpiler.passes import (
     F2QSynthesis,
@@ -30,6 +30,7 @@ from qiskit_fermions.transpiler.passes import (
     group_wise,
     simplify,
 )
+from qiskit_fermions.transpiler.presets import generate_preset_jw_pass_manager
 
 
 def test_evolution_gate_synthesis():
@@ -106,6 +107,27 @@ def test_custom_qubit_ordering():
 
     qu_circ_decomp = qu_circ.decompose(reps=2)
     assert qu_circ_decomp.depth(lambda instr: len(instr.qubits) == 2) == 4
+
+
+def test_majorana_evolution_on_a_non_trivial_placement(subtests):
+    """A Majorana operator is relabeled onto the register's fermionic modes, one index per mode.
+
+    The reference lowers the operator's ``FermionOperator`` image, which represents the same
+    physical operator, so both circuits must implement the same unitary.
+    """
+    # Hermitian (each term is i times two distinct Majoranas); the third term couples the gate's
+    # modes 0 and 1, so the placement matters
+    hamil = MajoranaOperator.from_dict({(0, 1): 1j, (2, 3): 0.5j, (0, 3): 0.3j})
+    reference = fermion_operator(hamil)
+
+    def lower(op, placement):
+        circ = FermionicCircuit(3)
+        circ.append(Evolution(2, op, time=0.7), [circ.modes[idx] for idx in placement])
+        return Operator(generate_preset_jw_pass_manager().run(circ))
+
+    for placement in ([0, 1], [2, 0]):
+        with subtests.test(placement=placement):
+            assert lower(hamil, placement).equiv(lower(reference, placement))
 
 
 def _single_evolution_circuit(time: float = 1.5) -> FermionicCircuit:

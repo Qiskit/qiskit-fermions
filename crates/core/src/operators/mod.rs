@@ -285,10 +285,10 @@ pub trait OperatorTrait {
     /// Returns the largest fermionic mode the operator acts upon, or `None` if it has no such mode.
     ///
     /// Computed in a single scan of the index buffers without building the set, which is what the
-    /// bound checks of the mappers need. For every operator type but one this equals the maximum of
-    /// [`get_support`](Self::get_support). The exception is
-    /// [`MajoranaOperator`](majorana_operator::MajoranaOperator), whose indices are Majorana
-    /// indices and which therefore reports the fermionic mode they belong to; see its
+    /// bound checks of the mappers need. It equals the maximum of
+    /// [`get_support`](Self::get_support). For
+    /// [`MajoranaOperator`](majorana_operator::MajoranaOperator), whose stored indices are
+    /// Majorana indices, both report the fermionic modes those indices belong to; see its
     /// implementation.
     fn max_mode(&self) -> Option<u32>;
 

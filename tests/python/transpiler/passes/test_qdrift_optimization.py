@@ -30,7 +30,7 @@ from qiskit_fermions.circuit.library import (
 )
 from qiskit_fermions.circuit.library.synthesis import FermionicQDrift, FermionicSuzukiTrotter
 from qiskit_fermions.mappers.library import jordan_wigner
-from qiskit_fermions.operators import FermionOperator, ann, cre
+from qiskit_fermions.operators import FermionOperator, MajoranaOperator, ann, cre
 from qiskit_fermions.operators.library import FCIDump
 from qiskit_fermions.operators.terms.filtering import filter_diagonal_terms
 from qiskit_fermions.operators.terms.grouping import group_terms_by_electronic_structure
@@ -291,6 +291,46 @@ def test_qdrift_filter_trivial_only_emits_coupling_terms():
             (((True, 2), (False, 0)), 1.0),  # 0 -> 2: couples occupied/unoccupied
             (((True, 3), (False, 1)), 1.0),  # 1 -> 3: couples occupied/unoccupied
             (((True, 3), (False, 2)), 1.0),  # 2 -> 3: trivial (within unoccupied)
+        ]
+    )
+    hamil.groups = None
+
+    circ = FermionicCircuit(num_modes)
+    circ.append(init, circ.modes)
+    circ.append(Evolution(num_modes, hamil, time=1.0), circ.modes)
+
+    num_terms = 30
+    qdrift = QDriftTrotterization(num_terms, filter_trivial=True, rng=42)
+    pm = FermionicPassManager(qdrift)
+
+    qdrift_circ = pm.run(circ)
+    assert qdrift_circ.count_ops() == {"InitializeModes": 1, "Evolution": num_terms}
+
+    occupied = {0, 1}
+    unoccupied = {2, 3}
+    for instruction in qdrift_circ._inner.data:
+        if instruction.operation.name != "Evolution":
+            continue
+        support = instruction.operation.operator.get_support()
+        assert support & occupied and support & unoccupied, (
+            f"sampled a trivial term with support {support}"
+        )
+        occupied |= support
+        unoccupied |= support
+
+
+def test_qdrift_filter_trivial_tracks_majorana_terms_by_fermionic_mode():
+    """The support of a Majorana term is compared against the tracked fermionic modes, so it must
+    be reported in fermionic modes rather than in Majorana indices."""
+    num_modes = 4
+    init = InitializeModes([True, True, False, False])
+    hamil = MajoranaOperator.from_terms(
+        [
+            ((0, 1), 1j),  # mode 0: trivial (within occupied)
+            ((1, 2), 1j),  # modes 0 and 1: trivial
+            ((0, 4), 1j),  # modes 0 and 2: couples occupied/unoccupied
+            ((3, 7), 1j),  # modes 1 and 3: couples occupied/unoccupied
+            ((4, 6), 1j),  # modes 2 and 3: trivial (within unoccupied)
         ]
     )
     hamil.groups = None
