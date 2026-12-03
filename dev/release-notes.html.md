@@ -133,6 +133,11 @@
   rotations on the same modes in a different order, for example `(0, 1)` followed by `(1, 0)`,
   were merged into a single rotation that prepares a different state.
 
+- The [`OperatorTrait`](stubs/qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait) protocol now declares `__truediv__` and `__itruediv__` instead of
+  `__div__` and `__idiv__`, matching what every operator class implements. Type checkers now
+  accept `op / x` and `op /= x` on values annotated as [`OperatorTrait`](stubs/qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait), and the
+  concrete operator classes now conform to the protocol.
+
 - [`QDriftTrotterization`](stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html.md#qiskit_fermions.transpiler.passes.QDriftTrotterization) now places the gates it samples
   on the modes of the [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate they replace, in
   that gate’s order. Previously they were placed on all modes of the circuit, so a gate that did
