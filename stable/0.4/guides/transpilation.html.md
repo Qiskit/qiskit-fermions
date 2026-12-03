@@ -7,7 +7,7 @@ The concepts in this guide are currently available only in the Python API.
 Equivalent functionality will be made available in the C API in a future release.
 
 This guide explains how to transpile a [`FermionicCircuit`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) to a standard
-[`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit). It continues with the same time evolution
+`QuantumCircuit`. It continues with the same time evolution
 example from the [fermionic circuits guide](circuit.html.md#fermionic-circuit-explanation).
 
 ## Transpilation stages
@@ -97,7 +97,7 @@ Jordan-Wigner fermion-to-qubit mapping:
 
 The [fermionic circuits](circuit.html.md#fermionic-circuit-explanation) guide describes
 how the traditional workflow performs fermion-to-qubit encoding *before*
-building the [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit). Compare the two
+building the `QuantumCircuit`. Compare the two
 approaches:
 
 ```pycon

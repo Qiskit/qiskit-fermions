@@ -26,7 +26,7 @@ implementation, listed under [Ternary-tree encodings](../pydoc/qiskit_fermions.m
         smaller than the encoding’s mode count.
   * [**OverflowError**](https://docs.python.org/3/builtins/exceptions.html#OverflowError) – if `num_qubits` is negative or does not fit in 32 bits.
 * **Return type:**
-  [*SparseObservable*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable)
+  *SparseObservable*
 
 ```pycon
 >>> from qiskit_fermions.mappers import TernaryTree, TernaryTreeEncoding

@@ -84,7 +84,7 @@ ffsim is declared as an optional extra (`pip install "qiskit-fermions[ffsim]"`, 
 above). Installing it unlocks simulation: [`ffsim.SupportsLinearOperator`](https://qiskit.github.io/ffsim/api/stubs/ffsim.SupportsLinearOperator.html#ffsim.SupportsLinearOperator) and
 [`ffsim.SupportsTrace`](https://qiskit.github.io/ffsim/api/stubs/ffsim.SupportsTrace.html#ffsim.SupportsTrace) are implemented by converting this package’s [`FermionOperator`](../stubs/qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator) into
 an [`ffsim.FermionOperator`](https://qiskit.github.io/ffsim/api/stubs/ffsim.FermionOperator.html#ffsim.FermionOperator), so without ffsim they raise
-[`MissingOptionalLibraryError`](https://quantum.cloud.ibm.com/docs/api/qiskit/exceptions#qiskit.exceptions.MissingOptionalLibraryError). Everything that does not simulate (building
+`MissingOptionalLibraryError`. Everything that does not simulate (building
 operators, mapping them, and transpiling the resulting circuits) needs none of it.
 
 ## Fermionic simulation lives in a fixed particle-number sector
@@ -125,7 +125,7 @@ the fixed-sector representation, and that is the price of the compact FCI space 
 fermionic simulation tractable in the first place. If your algorithm needs particle-number-violating
 operators (for example, a qubit-native error channel, or an operator built for a mapped Hamiltonian
 that does not conserve particle numbers term by term), transpile to qubits first and simulate the
-resulting [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) with a qubit-level simulator instead. Any
+resulting `QuantumCircuit` with a qubit-level simulator instead. Any
 transpilation route works for this; the
 [fermionic circuit](circuit.html.md#fermionic-circuit-explanation) and [transpilation](transpilation.html.md#transpilation-explanation) guides go into more detail, but
 [`generate_preset_jw_pass_manager()`](../stubs/qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager.html.md#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager) is a reasonable default

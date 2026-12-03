@@ -216,7 +216,7 @@ nor measures their final state.
 
 The [`qiskit_fermions.transpiler`](../pydoc/qiskit_fermions.transpiler.html.md#module-qiskit_fermions.transpiler) module integrates directly with Qiskit’s
 transpilation pipeline, allowing the [`FermionicCircuit`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) constructed above
-to be directly transpiled to a [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit).
+to be directly transpiled to a `QuantumCircuit`.
 
 Use the [`jordan_wigner()`](../stubs/qiskit_fermions.mappers.library.jordan_wigner.html.md#qiskit_fermions.mappers.library.jordan_wigner) fermion-to-qubit mapping to
 convert the Hamiltonian expressed in terms of fermions to be expressed in Pauli strings instead. This
@@ -226,7 +226,7 @@ can be done directly as part of the transpilation process by using the
 `FermionicStagedPassManager`, which ensures that the
 Jordan-Wigner encoding is used consistently for all circuit instructions.
 
-Crucially, add Qiskit’s [`Decompose`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.Decompose) pass to the
+Crucially, add Qiskit’s `Decompose` pass to the
 `optimization` stage of the transpilation pipeline. It breaks the [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate
 down with the synthesis method the gate carries, which is the qDRIFT method prepared above. This
 ensures that the circuit does not use the time evolution of the entire Hamiltonian, whose depth
@@ -562,7 +562,7 @@ Add the measurements to the [`FermionicCircuit`](../stubs/qiskit_fermions.circui
 to do: each measurement names the mode it reads, so the relabeling carries it
 along and the sampled bitstrings are indexed by the original mode.
 
-Measure the transpiled [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) instead, and the
+Measure the transpiled `QuantumCircuit` instead, and the
 bitstrings must be post-processed using the `permutation` recorded in the
 circuit’s metadata. See the [`RelabelModes`](../stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md#qiskit_fermions.transpiler.passes.RelabelModes) documentation for the recipe.
 

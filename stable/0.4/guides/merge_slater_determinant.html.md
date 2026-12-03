@@ -215,7 +215,7 @@ $n(n-1)/2$ rotations plus $n$ phases of the full square orbital rotation.
 
 The preset Jordan-Wigner pass manager runs [`MergeSlaterDeterminantPreparation`](../stubs/qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation.html.md#qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation) in its
 optimization stage, so this reduction happens automatically. Transpile a two-electron,
-six-orbital preparation all the way to a [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) and count its gates:
+six-orbital preparation all the way to a `QuantumCircuit` and count its gates:
 
 #### NOTE
 The preset runs [`MergeOrbitalRotations`](../stubs/qiskit_fermions.transpiler.passes.MergeOrbitalRotations.html.md#qiskit_fermions.transpiler.passes.MergeOrbitalRotations) immediately before

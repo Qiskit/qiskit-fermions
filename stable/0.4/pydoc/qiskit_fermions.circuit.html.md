@@ -2,7 +2,7 @@
 
 # Circuit Representation
 
-With this module you can build [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) objects that are
+With this module you can build `QuantumCircuit` objects that are
 interpreted as acting on fermionic modes rather than qubits.
 
 The following objects are simple type aliases to make this re-interpretation more clear:

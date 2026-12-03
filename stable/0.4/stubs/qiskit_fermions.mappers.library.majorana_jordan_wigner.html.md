@@ -2,7 +2,7 @@
 
 ### majorana_jordan_wigner(op, num_qubits)
 
-Map a [`MajoranaOperator`](qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under the
+Map a [`MajoranaOperator`](qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator) to a `SparseObservable` under the
 Jordan-Wigner transformation. <sup>[1](#id2)</sup>
 
 Majorana mode $m$ acts on the fermionic mode $\lfloor m/2 \rfloor$, which is mapped to
@@ -15,7 +15,7 @@ the qubit of the same index. This follows Qiskit’s little-endian qubit orderin
     `op` divided by two (any additional qubits are padded with the identity).
 * **Returns:**
   The mapped qubit operator. The result is not guaranteed to be fully simplified; call
-  [`simplify()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#simplify) to combine any remaining duplicate
+  `simplify()` to combine any remaining duplicate
   terms. Duplicates are merged as the result is assembled, to bound the memory required, so
   the exact number of terms returned may vary with the number of threads used. This does not
   affect the operator that the result represents.

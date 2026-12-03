@@ -4,7 +4,7 @@
 
 A transpiler pass manager converting one [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) to another.
 
-Bases: [`BasePassManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.BasePassManager)[[`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)]
+Bases: `BasePassManager`[`DAGCircuit`]
 
 The internal representation (IR) of this pass manager is [`FermionicDAGCircuit`](qiskit_fermions.circuit.FermionicDAGCircuit.html.md#qiskit_fermions.circuit.FermionicDAGCircuit), but the
 input and output type are [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit).
@@ -23,7 +23,7 @@ Initialize an empty pass manager object.
 Append tasks to the schedule of passes.
 
 * **Parameters:**
-  **tasks** ([*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *[**IR* *,* *IR* *]*  *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *[**IR* *,* *IR* *]* *]*) – A set of pass manager tasks to be added to schedule.
+  **tasks** (*Task* *[**IR* *,* *IR* *]*  *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[**Task* *[**IR* *,* *IR* *]* *]*) – A set of pass manager tasks to be added to schedule.
 * **Raises:**
   [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – When any element of tasks is not a subclass of passmanager Task.
 * **Return type:**
@@ -46,7 +46,7 @@ Replace a particular pass in the scheduler.
 
 * **Parameters:**
   * **index** ([*int*](https://docs.python.org/3/builtins/functions.html#int)) – Task index to replace, based on the position in `tasks()`
-  * **tasks** ([*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *[**IR* *,* *IR* *]*  *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *[**IR* *,* *IR* *]* *]*) – A set of pass manager tasks to be added to schedule.
+  * **tasks** (*Task* *[**IR* *,* *IR* *]*  *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[**Task* *[**IR* *,* *IR* *]* *]*) – A set of pass manager tasks to be added to schedule.
 * **Raises:**
   * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – When any element of tasks is not a subclass of passmanager Task.
   * **PassManagerError** – If the index is not found.
@@ -61,7 +61,7 @@ Run all the passes on the specified `in_programs`.
   * **in_programs** ([*Any*](https://docs.python.org/3/library/typing.html#typing.Any) *|* [*list*](https://docs.python.org/3/builtins/stdtypes.html#list) *[*[*Any*](https://docs.python.org/3/library/typing.html#typing.Any) *]*) – Input programs to transform via all the registered passes.
     A single input object cannot be a Python builtin list object.
     A list object is considered as multiple input objects to optimize.
-  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[*[*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *,* *IR* *,* [*PropertySet*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet) *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – 
+  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[**Task* *,* *IR* *,* *PropertySet* *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – 
 
     A callback function that will be called after each pass execution. The
     function will be called with 5 keyword arguments:
@@ -113,4 +113,4 @@ so that it can be nested inside another pass manager.
 * **Returns:**
   A linearized pass manager.
 * **Return type:**
-  [*FlowControllerLinear*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.FlowControllerLinear)[*IR*, *IR*]
+  *FlowControllerLinear*[*IR*, *IR*]

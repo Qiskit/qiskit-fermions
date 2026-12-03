@@ -2,7 +2,7 @@
 
 ### fermion_ternary_tree(op, encoding, num_qubits)
 
-Map a [`FermionOperator`](qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under a
+Map a [`FermionOperator`](qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator) to a `SparseObservable` under a
 ternary-tree encoding.
 
 * **Parameters:**
@@ -12,11 +12,11 @@ ternary-tree encoding.
     encoding’s mode count; a larger value pads with the identity.
 * **Returns:**
   The mapped qubit operator. The result is not guaranteed to be fully simplified; call
-  [`simplify()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#simplify) to combine any remaining duplicate
+  `simplify()` to combine any remaining duplicate
   terms. Duplicates are merged as the result is assembled, to bound the memory required, so
   the exact number of terms returned may vary with the number of threads used. Any grouping
   carried by `op` is not reflected in the result, as a
-  [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) does not track groups.
+  `SparseObservable` does not track groups.
 * **Raises:**
   * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if `op` acts on a mode the encoding does not cover, or `num_qubits` is
         smaller than the encoding’s mode count.

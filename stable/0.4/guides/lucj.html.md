@@ -160,7 +160,7 @@ For a UCJ ansatz specifically, the synthesis stage has to cover two kinds of gat
   [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gates on one or two modes each (and, for the preparation, an
   [`InitializeModes`](../stubs/qiskit_fermions.circuit.library.InitializeModes.html.md#qiskit_fermions.circuit.library.InitializeModes) of the reference), so any encoding that can map an
   [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) handles them. Under Jordan-Wigner, the factors between adjacent modes become
-  [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)objects at the qubit stage.
+  `XXPlusYYGate`objects at the qubit stage.
 - **The initialization.** The plugin for [`InitializeModes`](../stubs/qiskit_fermions.circuit.library.InitializeModes.html.md#qiskit_fermions.circuit.library.InitializeModes) is not parametrized by an
   encoding: it documents its assumption of an occupation-basis encoding with a 1-to-1 mode-to-qubit
   mapping, and emits gates directly on that basis. A different encoding needs its own plugin for it,
@@ -174,7 +174,7 @@ equivalent to the one produced by [`generate_preset_jw_pass_manager()`](../stubs
 ## 4. Lower it through Jordan-Wigner
 
 Lowering happens in [`F2QSynthesis`](../stubs/qiskit_fermions.transpiler.passes.F2QSynthesis.html.md#qiskit_fermions.transpiler.passes.F2QSynthesis), which works like Qiskit’s
-[`HighLevelSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.HighLevelSynthesis): it walks the fermionic instructions
+`HighLevelSynthesis`: it walks the fermionic instructions
 and hands each to a plugin registered for that gate name. Its [`F2QSynthesis.methods`](../stubs/qiskit_fermions.transpiler.passes.F2QSynthesis.html.md#qiskit_fermions.transpiler.passes.F2QSynthesis.methods)
 attribute holds one [`F2QSynthesisPlugin`](../stubs/qiskit_fermions.transpiler.passes.synthesis.F2QSynthesisPlugin.html.md#qiskit_fermions.transpiler.passes.synthesis.F2QSynthesisPlugin) per gate name, so building the stage means choosing
 a plugin for every fermionic gate the circuit contains:
@@ -199,7 +199,7 @@ This is where the encoding is settled, in the two ways section 3 described: expl
 [`jordan_wigner()`](../stubs/qiskit_fermions.mappers.library.jordan_wigner.html.md#qiskit_fermions.mappers.library.jordan_wigner) to [`MapperFnEvolutionSynthesis`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis), and implicitly, by the other plugin
 already assuming it.
 
-That stage then slots into a [`MultiStagePassManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.MultiStagePassManager) whose
+That stage then slots into a `MultiStagePassManager` whose
 stages run in a fixed order:
 
 ```pycon
@@ -269,8 +269,8 @@ evolutions.
 ```
 
 Without a target device, this maps onto `2 * norb` qubits with all-to-all connectivity assumed; the
-orbital rotations synthesize into [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)objects and the diagonal
-Coulomb evolutions into [`RZZGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.RZZGate)objects:
+orbital rotations synthesize into `XXPlusYYGate`objects and the diagonal
+Coulomb evolutions into `RZZGate`objects:
 
 ```pycon
 >>> transpiled.draw("mpl", fold=-1)
@@ -338,7 +338,7 @@ keeping the package’s own fermion-to-qubit synthesis:
 That composition is the point: the `qubit` stage is device-aware, while the fermion-to-qubit
 synthesis stage ahead of it stays this package’s own, and so stays replaceable. Replacing the `qubit`
 stage does drop what the preset registers there, which is the [`HopEvolutionSynthesis`](../stubs/qiskit_fermions.transpiler.passes.synthesis.HopEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.HopEvolutionSynthesis) that
-turns the Givens factors of an orbital rotation into [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)objects. Pass it on through the `hls_config` as above, or the device’s basis has to be reached
+turns the Givens factors of an orbital rotation into `XXPlusYYGate`objects. Pass it on through the `hls_config` as above, or the device’s basis has to be reached
 without it.
 
 With `pm.qubit` now set to the device-aware pipeline, running the pass manager lays the circuit out
@@ -383,7 +383,7 @@ device topology and the router barely has to touch it:
 Drawing only the active qubits (`idle_wires=False`) shows the circuit restricted to the two spin
 chains and the alpha-beta bridge, expressed in the device basis gates. Layout and routing scatter the
 logical modes across the device’s physical qubits, so pass a `wire_order` taken from the
-circuit’s final layout ([`final_index_layout()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.TranspileLayout#final_index_layout) lists the
+circuit’s final layout (`final_index_layout()` lists the
 physical qubit each input qubit ended on, in input-qubit order) to draw the wires back in the
 original mode order:
 

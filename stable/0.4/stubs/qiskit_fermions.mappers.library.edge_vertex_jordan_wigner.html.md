@@ -2,11 +2,11 @@
 
 ### edge_vertex_jordan_wigner(op, num_qubits)
 
-Map an [`EdgeVertexOperator`](qiskit_fermions.operators.EdgeVertexOperator.html.md#qiskit_fermions.operators.EdgeVertexOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under the
+Map an [`EdgeVertexOperator`](qiskit_fermions.operators.EdgeVertexOperator.html.md#qiskit_fermions.operators.EdgeVertexOperator) to a `SparseObservable` under the
 Jordan-Wigner transformation. <sup>[1](#id3)</sup>
 
 Fermionic mode $j$ is mapped to qubit $j$ of the resulting
-[`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable), following Qiskit’s little-endian qubit ordering.
+`SparseObservable`, following Qiskit’s little-endian qubit ordering.
 
 * **Parameters:**
   * **op** – the edge-vertex operator to map.
@@ -15,7 +15,7 @@ Fermionic mode $j$ is mapped to qubit $j$ of the resulting
     identity).
 * **Returns:**
   The mapped qubit operator. The result is not guaranteed to be fully simplified; call
-  [`simplify()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#simplify) to combine any remaining duplicate
+  `simplify()` to combine any remaining duplicate
   terms. Duplicates are merged as the result is assembled, to bound the memory required, so
   the exact number of terms returned may vary with the number of threads used. This does not
   affect the operator that the result represents.

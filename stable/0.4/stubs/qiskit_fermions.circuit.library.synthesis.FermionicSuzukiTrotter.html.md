@@ -25,8 +25,8 @@ the same way: what a higher order changes is the ordering of the factors and the
 the partition.
 
 Splitting along the groups is something this stage can do and Qiskit’s qubit-side
-[`SuzukiTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.SuzukiTrotter) cannot: once the operator has been mapped and handed to
-a [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), the grouping is gone, and the formula can
+`SuzukiTrotter` cannot: once the operator has been mapped and handed to
+a `PauliEvolutionGate`, the grouping is gone, and the formula can
 only subdivide the terms within the one operator it is given.
 
 #### NOTE
@@ -61,7 +61,7 @@ It is the caller’s responsibility to group accordingly; this is not verified, 
 An operator with no groups is split term by term, which has the same effect, since an
 individual term is generally not Hermitian. The resulting factors are valid fermionic
 operators and the gates are built without complaint, but the fermion-to-qubit stage then
-rejects them: [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) requires real coefficients
+rejects them: `PauliEvolutionGate` requires real coefficients
 and raises `ValueError: Operator contains complex coefficients, which are not supported`.
 
 Note that the symmetrization partially cancels the error of a non-Hermitian factor, so an

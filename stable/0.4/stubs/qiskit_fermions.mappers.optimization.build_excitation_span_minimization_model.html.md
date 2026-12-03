@@ -37,4 +37,4 @@ refer to section III.B of [this paper](https://arxiv.org/abs/2508.02578v2).
   * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if a post-processed excitation tuple has length unequal to 2 or 4.
   * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if an unknown `objective` is chosen.
 * **Return type:**
-  [pyomo.core.base.PyomoModel.ConcreteModel](https://pyomo.readthedocs.io/en/stable/api/pyomo.core.base.PyomoModel.ConcreteModel.html#pyomo.core.base.PyomoModel.ConcreteModel)
+  pyomo.core.base.PyomoModel.ConcreteModel

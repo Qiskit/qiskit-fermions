@@ -8,17 +8,17 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 This plugin maps the fermionic Hamiltonian $H$ of the incoming [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate to
 a qubit operator using [`mapper_fn`](#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn) and emits a
-[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate). It thereby preserves the
+`PauliEvolutionGate`. It thereby preserves the
 $e^{-i t H}$ convention of the [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate, with the same evolution time
 $t$.
 
-How that [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) is subsequently decomposed into
+How that `PauliEvolutionGate` is subsequently decomposed into
 basis gates is governed by the product formula passed as [`product_formula`](#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.product_formula). Leaving it at
-its default (`None`) defers to the [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate)’s own
-default synthesis (a first-order [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) decomposition with a
+its default (`None`) defers to the `PauliEvolutionGate`’s own
+default synthesis (a first-order `LieTrotter` decomposition with a
 single repetition). Supplying an explicit
-[`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) (for example a higher-order
-[`SuzukiTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.SuzukiTrotter) or one with several repetitions) selects a different
+`EvolutionSynthesis` (for example a higher-order
+`SuzukiTrotter` or one with several repetitions) selects a different
 Trotter-Suzuki product formula, trading circuit depth for a smaller Trotter error.
 
 #### NOTE
@@ -61,9 +61,9 @@ Initializing this transpiler pass plugin can be done with the arguments listed b
 * **Parameters:**
   * **mapper_fn** (*MapperFunction*) – the fermion-to-qubit operator mapping function.
   * **product_formula** (*EvolutionSynthesis* *|* *None*) – the product formula with which to synthesize the emitted
-    [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate). If `None` (the default), the
+    `PauliEvolutionGate`. If `None` (the default), the
     gate’s own default synthesis is used (a first-order
-    [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) decomposition with a single repetition).
+    `LieTrotter` decomposition with a single repetition).
 
 ### Attributes
 
@@ -83,7 +83,7 @@ transpilation [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_
 #### product_formula *: EvolutionSynthesis | [None](https://docs.python.org/3/builtins/constants.html#None)*
 
 The product formula used to synthesize the emitted
-[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), or `None` to defer to that gate’s own
+`PauliEvolutionGate`, or `None` to defer to that gate’s own
 default synthesis.
 
 ### Methods
@@ -94,14 +94,14 @@ Runs this transpilation plugin.
 
 The fermionic Hamiltonian of the incoming [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate is mapped to a qubit
 operator via [`mapper_fn`](#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn) and appended to `out_dag` as a
-[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) implementing $e^{-i t H}$ with the
+`PauliEvolutionGate` implementing $e^{-i t H}$ with the
 original evolution time $t$ and the [`product_formula`](#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.product_formula) synthesis.
 
 * **Parameters:**
-  * **in_node** ([*DAGOpNode*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode)) – the input fermion-based circuit instruction. When this plugin gets called, the
+  * **in_node** (*DAGOpNode*) – the input fermion-based circuit instruction. When this plugin gets called, the
     `in_node.op` attribute must be of type [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution).
-  * **out_dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)) – the output qubit-based circuit.
-  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *,* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *]*) – the global transpilation [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout)
+  * **out_dag** (*DAGCircuit*) – the output qubit-based circuit.
+  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[**QuantumRegister* *,* *QuantumRegister* *]*) – the global transpilation [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout)
     setting.
 * **Return type:**
   None
@@ -114,8 +114,8 @@ arguments.
   [**NotImplementedError**](https://docs.python.org/3/builtins/exceptions.html#NotImplementedError) – when `in_node` acts on fermionic modes that are spread across
       multiple [`FermionicRegister`](qiskit_fermions.circuit.FermionicRegister.html.md#qiskit_fermions.circuit.FermionicRegister) instances.
 * **Parameters:**
-  * **in_node** ([*DAGOpNode*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode))
-  * **out_dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit))
-  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *,* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *]*)
+  * **in_node** (*DAGOpNode*)
+  * **out_dag** (*DAGCircuit*)
+  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[**QuantumRegister* *,* *QuantumRegister* *]*)
 * **Return type:**
   None

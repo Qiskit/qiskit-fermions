@@ -3,8 +3,8 @@
 # Optional Dependencies
 
 This module defines lazy availability testers for optional third-party dependencies. The checkers
-are instances of [`LazyImportTester`](https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyImportTester) and can be used as booleans
-(evaluated lazily), or to raise a [`MissingOptionalLibraryError`](https://quantum.cloud.ibm.com/docs/api/qiskit/exceptions#qiskit.exceptions.MissingOptionalLibraryError)
+are instances of `LazyImportTester` and can be used as booleans
+(evaluated lazily), or to raise a `MissingOptionalLibraryError`
 when a dependency is required.
 
 ## Available Testers
@@ -21,7 +21,7 @@ fermionic quantum circuits that exploits particle-number and spin-Z conservation
 `ffsim` is an optional dependency because only simulation and the ansatz gates need it.
 
 #### SEE ALSO
-[`LazyDependencyManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyDependencyManager) for usage examples and the available
+`LazyDependencyManager` for usage examples and the available
 methods of this object.
 
 ### HAS_PYOMO *= <qiskit.utils.lazy_tester.LazyImportTester object>*
@@ -30,7 +30,7 @@ methods of this object.
 linear and mixed-integer programs (LP/MILP) for classical solvers.
 
 #### SEE ALSO
-[`LazyDependencyManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyDependencyManager) for usage examples and the available
+`LazyDependencyManager` for usage examples and the available
 methods of this object.
 
 ### HAS_QISKIT_ADDON_SQD *= <qiskit.utils.lazy_tester.LazyImportTester object>*
@@ -43,5 +43,5 @@ basis configurations and iteratively refines that subspace via *configuration re
 `qiskit-addon-sqd` is an optional dependency because only the SQD workflows need it.
 
 #### SEE ALSO
-[`LazyDependencyManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyDependencyManager) for usage examples and the available
+`LazyDependencyManager` for usage examples and the available
 methods of this object.

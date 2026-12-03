@@ -4,15 +4,15 @@
 
 A transpilation pass to map fermion-based circuit instructions to qubit-based ones.
 
-Bases: [`GenericPass`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.GenericPass)[[`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit), [`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)]
+Bases: `GenericPass`[`DAGCircuit`, `DAGCircuit`]
 
 This transpilation pass works similarly to Qiskit’s
-[`HighLevelSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.HighLevelSynthesis) pass; given an input
+`HighLevelSynthesis` pass; given an input
 [`FermionicDAGCircuit`](qiskit_fermions.circuit.FermionicDAGCircuit.html.md#qiskit_fermions.circuit.FermionicDAGCircuit), it iterates the contained instructions and delegates the
 translation to qubit-based instructions to matching [`methods`](#qiskit_fermions.transpiler.passes.F2QSynthesis.methods). The insertion of the
-qubit-based circuit instructions into the output [`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit) is also
+qubit-based circuit instructions into the output `DAGCircuit` is also
 left to the plugin method. This pass will merely have prepared the
-[`QuantumRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) according to the global transpilation
+`QuantumRegister` according to the global transpilation
 [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout) setting.
 
 ### Usage
@@ -83,22 +83,22 @@ initialization of this transpiler pass instance.
 Runs this transpilation pass.
 
 * **Parameters:**
-  **dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)) – the input circuit with fermion-based instructions. Only
-  [`DAGOpNode`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode) with [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction) instances
-  as their [`op`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode#op) are supported (that is every
+  **dag** (*DAGCircuit*) – the input circuit with fermion-based instructions. Only
+  `DAGOpNode` with [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction) instances
+  as their `op` are supported (that is every
   [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate) as well as [`FermionicMeasure`](qiskit_fermions.circuit.library.FermionicMeasure.html.md#qiskit_fermions.circuit.library.FermionicMeasure)), plus
   `Barrier`, which is mapped onto every qubit of each
   register it touched.
 * **Returns:**
   The output circuit with qubit-based instructions.
 * **Raises:**
-  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – when a [`DAGOpNode`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode) is encountered whose
-        [`op`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode#op) is neither of type
+  * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – when a `DAGOpNode` is encountered whose
+        `op` is neither of type
         [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction) nor a `Barrier`.
   * [**TypeError**](https://docs.python.org/3/builtins/exceptions.html#TypeError) – when a [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction) type is encountered for which no
         translation plugin is present in [`methods`](#qiskit_fermions.transpiler.passes.F2QSynthesis.methods).
 * **Return type:**
-  [*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
+  *DAGCircuit*
 
 ### Inherited Methods
 
@@ -108,12 +108,12 @@ Execute optimization task for input Qiskit IR.
 
 * **Parameters:**
   * **passmanager_ir** (*IR*) – Qiskit IR to optimize.
-  * **state** ([*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)) – State associated with workflow execution by the pass manager itself.
-  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[*[*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *,* *IR_OUT* *,* [*PropertySet*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet) *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – A callback function which is called per execution of optimization task.
+  * **state** (*PassManagerState*) – State associated with workflow execution by the pass manager itself.
+  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[**Task* *,* *IR_OUT* *,* *PropertySet* *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – A callback function which is called per execution of optimization task.
 * **Returns:**
   Optimized Qiskit IR and state of the workflow.
 * **Return type:**
-  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*IR_OUT*, [*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*IR_OUT*, *PassManagerState*]
 
 #### name()
 
@@ -127,9 +127,9 @@ Name of the pass.
 Update workflow status.
 
 * **Parameters:**
-  * **state** ([*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)) – Pass manager state to update.
+  * **state** (*PassManagerState*) – Pass manager state to update.
   * **run_state** (*RunState*) – Completion status of current task.
 * **Returns:**
   Updated pass manager state.
 * **Return type:**
-  [*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)
+  *PassManagerState*

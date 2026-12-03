@@ -11,7 +11,7 @@
         <link rel="prefetch" href="_static/images/qiskit-dark-logo.svg" as="image">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>Release Notes - Qiskit Fermions 0.4.1+5c71b99</title>
+        <title>Release Notes - Qiskit Fermions 0.4.1+f98505e</title>
       <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Qiskit Fermions 0.4.1+5c71b99</div></a>
+      <a href="index.html"><div class="brand">Qiskit Fermions 0.4.1+f98505e</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
     <img class="sidebar-logo only-dark" src="_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit Fermions 0.4.1+5c71b99</span>
+  <span class="sidebar-brand-text">Qiskit Fermions 0.4.1+f98505e</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -501,6 +501,12 @@ same order. Previously, consecutive rotations on different mode sets, for exampl
 <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code>, then <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1,</span> <span class="pre">2)</span></code>, then <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2)</span></code>, made the pass fail with a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and
 rotations on the same modes in a different order, for example <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1)</span></code> followed by <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0)</span></code>,
 were merged into a single rotation that prepares a different state.</p></li>
+</ul>
+<ul class="simple">
+<li><p>The <a class="reference internal" href="stubs/qiskit_fermions.operators.OperatorTrait.html#qiskit_fermions.operators.OperatorTrait" title="qiskit_fermions.operators.OperatorTrait"><code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorTrait</span></code></a> protocol now declares <code class="docutils literal notranslate"><span class="pre">__truediv__</span></code> and <code class="docutils literal notranslate"><span class="pre">__itruediv__</span></code> instead of
+<code class="docutils literal notranslate"><span class="pre">__div__</span></code> and <code class="docutils literal notranslate"><span class="pre">__idiv__</span></code>, matching what every operator class implements. Type checkers now
+accept <code class="docutils literal notranslate"><span class="pre">op</span> <span class="pre">/</span> <span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">op</span> <span class="pre">/=</span> <span class="pre">x</span></code> on values annotated as <a class="reference internal" href="stubs/qiskit_fermions.operators.OperatorTrait.html#qiskit_fermions.operators.OperatorTrait" title="qiskit_fermions.operators.OperatorTrait"><code class="xref py py-class docutils literal notranslate"><span class="pre">OperatorTrait</span></code></a>, and the
+concrete operator classes now conform to the protocol.</p></li>
 </ul>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html#qiskit_fermions.transpiler.passes.QDriftTrotterization" title="qiskit_fermions.transpiler.passes.QDriftTrotterization"><code class="xref py py-class docutils literal notranslate"><span class="pre">QDriftTrotterization</span></code></a> now places the gates it samples
@@ -1675,7 +1681,7 @@ through first-party bindings for both Python and C.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/02</div>
+              Last updated on 2026/12/03</div>
           </div>
           <div class="right-details">
             
@@ -1750,7 +1756,7 @@ through first-party bindings for both Python and C.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=7f058361"></script>
+</div><script src="_static/documentation_options.js?v=51ae77ec"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -300,7 +300,7 @@ This stage is the 1D one with a wider qubit register:
 [`CustomF2QLayout`](../stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md#qiskit_fermions.transpiler.passes.CustomF2QLayout) maps the $N$-mode register onto $2N$ qubits,
 [`MapperFnEvolutionSynthesis`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis) carries the encoding, and its `product_formula`
 argument selects how the resulting
-[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) is decomposed. Compare
+`PauliEvolutionGate` is decomposed. Compare
 [step 6 of the 1D guide](1d_fermi_hubbard.html.md#flowsets-transpile), which builds the same pipeline for a
 single ancilla.
 
@@ -370,7 +370,7 @@ way into the circuit:
 ```
 
 That is the baseline: the encoding and the grouping are both in place, but
-[`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) synthesizes each flow set term by term, and the
+`LieTrotter` synthesizes each flow set term by term, and the
 depth grows with the lattice.
 
 <a id="flowsets-2d-synthesis"></a>
@@ -692,7 +692,7 @@ decomposition. [`FermionicLieTrotter`](../stubs/qiskit_fermions.circuit.library.
 [step 10](#flowsets-2d-convergence) uses it to measure the convergence.
 
 Note the two similarly named classes at play. Qiskit’s
-[`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter), used as the baseline above, acts on the *mapped*
+`LieTrotter`, used as the baseline above, acts on the *mapped*
 Hamiltonian, where the grouping is already gone. [`FermionicLieTrotter`](../stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter) is the fermionic
 counterpart, and it is the one that can still see the flow sets.
 
@@ -753,7 +753,7 @@ edge makes the difference plain:
 ![Two-qubit depth and CX count against lattice edge; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 24.](../_images/2d_fermi_hubbard-17.png)
 
 The two-qubit depth is 24 and constant from $3 \times 3$ to $8 \times 8$
-(that is 18 qubits up to 128), while [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) applied to
+(that is 18 qubits up to 128), while `LieTrotter` applied to
 the identically encoded Hamiltonian grows linearly with the lattice edge, from 47 to 92. The
 gate count grows under both, since there are $O(N)$ terms to apply either way; what
 the flow sets remove is the growth in how many layers those gates occupy.
@@ -777,14 +777,14 @@ Nothing in either sum refers to the lattice size, which is the whole point.
 
 ## 8. Verify the circuit
 
-The flow-set synthesis and [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) describe the same Trotter
+The flow-set synthesis and `LieTrotter` describe the same Trotter
 step of the same encoded Hamiltonian, so their unitaries must agree up to a global phase.
 Random statevectors detect any discrepancy far more cheaply than building the full unitary:
 
 #### NOTE
 Both circuits are decomposed down to one- and two-qubit gates *before* being applied to a
 state. Left un-decomposed, each high-level `Evolution` instruction forces
-[`Statevector`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.Statevector) to build its full $2^{2N} \times 2^{2N}$
+`Statevector` to build its full $2^{2N} \times 2^{2N}$
 dense operator; decomposing first lets it apply gates one at a time instead, which is
 several hundred times faster here.
 
@@ -933,7 +933,7 @@ above. That is a five-line callback, and it slots into
 Each generator has weight $6$, spread over two of its plaquette’s physical qubits and
 four ancillas. They are involutory and commute with the encoded Hamiltonian, so the physical
 subspace is preserved by the dynamics. Both properties are statements about operators, so
-they are checked symbolically on the [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) algebra,
+they are checked symbolically on the `SparseObservable` algebra,
 no $2^{18} \times 2^{18}$ matrices required:
 
 ```pycon
@@ -1116,7 +1116,7 @@ would have to account for that relabeling.
 - **Read supports off the conjugation.** In 1D, one `CZ` brickwork gives the images in
   closed form. In 2D there is no such formula, and column lines have non-contiguous ancillas,
   so a hand-derived guess at where each term lands is fragile. Conjugating and inspecting the
-  result costs one [`Clifford`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.Clifford) construction and cannot be wrong;
+  result costs one `Clifford` construction and cannot be wrong;
   it also means an equally valid Clifford that lands the terms elsewhere keeps working.
 - **Let the grouping do the sorting.** Because [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) splits itself per group,
   the synthesis is handed one flow set at a time and never has to re-derive the partition:

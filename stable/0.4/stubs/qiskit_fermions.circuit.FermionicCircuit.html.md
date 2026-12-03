@@ -2,12 +2,12 @@
 
 ### *class* FermionicCircuit(num_modes)
 
-A wrapper around [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) for expressing fermionic circuits.
+A wrapper around `QuantumCircuit` for expressing fermionic circuits.
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 This class maintains a reduced API compared to the full API of the underlying
-[`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit). This is done to avoid exposing (among other methods)
+`QuantumCircuit`. This is done to avoid exposing (among other methods)
 the ability to apply qubit-based gates onto a fermionic circuit, which would not be a
 well-defined operation in the general case.
 
@@ -30,7 +30,7 @@ Initializing a circuit instance can be done with the arguments listed below.
 
 #### metadata
 
-Re-exposes [`metadata`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#metadata).
+Re-exposes `metadata`.
 
 #### modes
 
@@ -50,10 +50,10 @@ Only classical registers can be added: the fermionic mode register is fixed at c
 and is available as [`register`](#qiskit_fermions.circuit.FermionicCircuit.register).
 
 * **Parameters:**
-  **cregs** ([*ClassicalRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.ClassicalRegister)) – the classical registers to add.
+  **cregs** (*ClassicalRegister*) – the classical registers to add.
 * **Raises:**
   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if any of the provided registers is not a
-      [`ClassicalRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.ClassicalRegister).
+      `ClassicalRegister`.
 * **Return type:**
   None
 
@@ -63,7 +63,7 @@ Appends a [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit
 
 * **Parameters:**
   * **gate** ([*FermionicGate*](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate)) – the fermionic gate to apply.
-  * **fargs** ([*Qubit*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Qubit) *|* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*slice*](https://docs.python.org/3/builtins/functions.html#slice) *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[*[*Qubit*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Qubit) *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – the fermionic modes on which this gate acts.
+  * **fargs** (*Qubit* *|* *QuantumRegister* *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*slice*](https://docs.python.org/3/builtins/functions.html#slice) *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[**Qubit* *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – the fermionic modes on which this gate acts.
   * **cargs** (*None*) – 
 
     the classical bits on which this gate acts.
@@ -72,7 +72,7 @@ Appends a [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit
     No gates of this kind are currently supported. A [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate) is unitary
     and so takes no classical bits; use [`measure()`](#qiskit_fermions.circuit.FermionicCircuit.measure) to add the one instruction that
     does.
-  * **copy** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – forwarded to [`append()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#append).
+  * **copy** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – forwarded to `append()`.
 * **Raises:**
   [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if the provided `gate` is not an instance of [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate).
 * **Return type:**
@@ -80,7 +80,7 @@ Appends a [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit
 
 #### barrier(\*fargs, label=None)
 
-Re-exposes [`barrier()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#barrier).
+Re-exposes `barrier()`.
 
 A barrier carries no unitary effect. It marks a synchronization point that the optimization
 passes will not fuse gates across, which is how you keep a pass such as
@@ -88,7 +88,7 @@ passes will not fuse gates across, which is how you keep a pass such as
 the gates on either side of it.
 
 * **Parameters:**
-  * **fargs** ([*Qubit*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Qubit) *|* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*slice*](https://docs.python.org/3/builtins/functions.html#slice) *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[*[*Qubit*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Qubit) *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – the fermionic modes on which to place the barrier. When omitted, the barrier spans
+  * **fargs** (*Qubit* *|* *QuantumRegister* *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*slice*](https://docs.python.org/3/builtins/functions.html#slice) *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[**Qubit* *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]*) – the fermionic modes on which to place the barrier. When omitted, the barrier spans
     every mode of this circuit.
   * **label** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* *None*) – the string label of the barrier.
 * **Return type:**
@@ -99,7 +99,7 @@ the gates on either side of it.
 Composes another [`FermionicCircuit`](#qiskit_fermions.circuit.FermionicCircuit) onto this one.
 
 The instructions of `other` are inlined into this circuit, rather than wrapped into a single
-gate. This mirrors [`compose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#compose) with its default
+gate. This mirrors `compose()` with its default
 `wrap=False`. The `wrap=True` counterpart is deliberately not offered: a dedicated
 encapsulation mechanism is planned instead, so adding a second way to box up a block of
 instructions here would leave two patterns solving the same problem.
@@ -107,7 +107,7 @@ instructions here would leave two patterns solving the same problem.
 * **Parameters:**
   * **other** ([*FermionicCircuit*](#qiskit_fermions.circuit.FermionicCircuit)) – the circuit to compose onto this one. It may act on fewer modes than this circuit,
     in which case `fargs` selects the modes it is placed on.
-  * **fargs** ([*Qubit*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Qubit) *|* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*slice*](https://docs.python.org/3/builtins/functions.html#slice) *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[*[*Qubit*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Qubit) *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]*  *|* *None*) – the fermionic modes of this circuit onto which `other` is placed. Defaults to all
+  * **fargs** (*Qubit* *|* *QuantumRegister* *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *|* [*slice*](https://docs.python.org/3/builtins/functions.html#slice) *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[**Qubit* *|* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]*  *|* *None*) – the fermionic modes of this circuit onto which `other` is placed. Defaults to all
     of this circuit’s modes, in order.
   * **front** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – whether to compose `other` before rather than after this circuit’s instructions.
   * **inplace** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – whether to modify this circuit rather than return a new one.
@@ -116,7 +116,7 @@ instructions here would leave two patterns solving the same problem.
 * **Raises:**
   * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if `other` is not an instance of [`FermionicCircuit`](#qiskit_fermions.circuit.FermionicCircuit). Only fermionic
         circuits are accepted because the plain
-        [`compose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#compose) would happily inline
+        `compose()` would happily inline
         qubit-based instructions, bypassing the type guard that [`append()`](#qiskit_fermions.circuit.FermionicCircuit.append) enforces.
   * **CircuitError** – if `other` acts on more modes than this circuit, or `fargs` does not
         match its width.
@@ -125,24 +125,24 @@ instructions here would leave two patterns solving the same problem.
 
 #### count_ops()
 
-Re-exposes [`count_ops()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#count_ops).
+Re-exposes `count_ops()`.
 
 * **Return type:**
   [*OrderedDict*](https://docs.python.org/3/library/collections.html#collections.OrderedDict)[[str](https://docs.python.org/3/builtins/stdtypes.html#str), [int](https://docs.python.org/3/builtins/functions.html#int)]
 
 #### decompose(gates_to_decompose=None, reps=1)
 
-Re-exposes [`decompose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#decompose).
+Re-exposes `decompose()`.
 
 * **Parameters:**
-  * **gates_to_decompose** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*type*](https://docs.python.org/3/builtins/functions.html#type) *[*[*Instruction*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction) *]*  *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*type*](https://docs.python.org/3/builtins/functions.html#type) *[*[*Instruction*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction) *]* *]*  *|* *None*)
+  * **gates_to_decompose** ([*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*type*](https://docs.python.org/3/builtins/functions.html#type) *[**Instruction* *]*  *|* [*Sequence*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence) *[*[*str*](https://docs.python.org/3/builtins/stdtypes.html#str) *|* [*type*](https://docs.python.org/3/builtins/functions.html#type) *[**Instruction* *]* *]*  *|* *None*)
   * **reps** ([*int*](https://docs.python.org/3/builtins/functions.html#int))
 * **Return type:**
   [*FermionicCircuit*](#qiskit_fermions.circuit.FermionicCircuit)
 
 #### draw(\*args, \*\*kwargs)
 
-Directly exposes the inner circuit’s [`draw()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#draw) method.
+Directly exposes the inner circuit’s `draw()` method.
 
 * **Return type:**
   [*Any*](https://docs.python.org/3/library/typing.html#typing.Any)
@@ -175,12 +175,12 @@ Measures every mode of this circuit, in order, into one classical bit each.
 Mode `i` is measured into classical bit `i`, so a sampled bitstring is indexed by mode.
 
 #### NOTE
-Unlike [`measure_all()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#measure_all), this inserts no
+Unlike `measure_all()`, this inserts no
 [`barrier()`](#qiskit_fermions.circuit.FermionicCircuit.barrier) before the measurements. Call [`barrier()`](#qiskit_fermions.circuit.FermionicCircuit.barrier) yourself beforehand if you
 want one there.
 
 * **Parameters:**
-  * **add_bits** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – whether to add a new `meas` [`ClassicalRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.ClassicalRegister) sized to
+  * **add_bits** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – whether to add a new `meas` `ClassicalRegister` sized to
     this circuit’s modes. When this is `False`, the existing classical bits are used
     instead, and calling this method again simply measures into them a second time.
   * **inplace** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – whether to modify this circuit rather than return a new one.
@@ -201,7 +201,7 @@ Repeats this circuit `reps` times.
 
 The repetitions are flattened: the returned circuit holds this circuit’s instructions
 `reps` times in sequence, rather than one gate wrapping the circuit as
-[`repeat()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#repeat) produces. As a consequence
+`repeat()` produces. As a consequence
 [`count_ops()`](#qiskit_fermions.circuit.FermionicCircuit.count_ops) scales with `reps`, and [`decompose()`](#qiskit_fermions.circuit.FermionicCircuit.decompose) decomposes the repeated body
 rather than peeling off a repetition.
 

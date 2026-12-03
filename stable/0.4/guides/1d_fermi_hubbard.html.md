@@ -285,7 +285,7 @@ over terms and their composition:
 
 #### IMPORTANT
 The [`MapperFnEvolutionSynthesis.mapper_fn`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn) expects the signature `(operator, num_qubits)`,
-and the return type must be a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable), which makes
+and the return type must be a `SparseObservable`, which makes
 the function directly usable as a transpiler plugin. See [step 6](#flowsets-transpile).
 
 Applying it to the Hamiltonian from step 1 gives the encoded operator on
@@ -495,7 +495,7 @@ into. The `synthesis` argument says how: [`FermionicLieTrotter`](../stubs/qiskit
 product formula, which splits the operator by its
 [`groups`](../stubs/qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator.groups) and evolves each group in turn.
 So the flow-set partitioning from step 2 *is* the Trotterization, and a single
-[`decompose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#decompose) performs it, giving **one**
+`decompose()` performs it, giving **one**
 [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) **per flow set** in group order: east, west, then the diagonal interaction,
 carrying 3, 3, and 8 terms respectively.
 
@@ -550,14 +550,14 @@ The encoding is now ready to be used by the transpiler. Two more pieces are need
 
 * **A layout.** The default [`TrivialF2QLayout`](../stubs/qiskit_fermions.transpiler.passes.TrivialF2QLayout.html.md#qiskit_fermions.transpiler.passes.TrivialF2QLayout) assumes one qubit per mode, which is
   wrong in this situation. [`CustomF2QLayout`](../stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md#qiskit_fermions.transpiler.passes.CustomF2QLayout) associates the fermionic register with a
-  [`QuantumRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) of a different size, which is how ancilla qubits
+  `QuantumRegister` of a different size, which is how ancilla qubits
   enter the pipeline.
 * **A synthesis plugin.** [`MapperFnEvolutionSynthesis`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis) takes the mapper function
   directly, maps the [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate’s Hamiltonian with it, and emits a
-  [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), preserving the $e^{-itH}$
+  `PauliEvolutionGate`, preserving the $e^{-itH}$
   convention. Its [`product_formula`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.product_formula) decides how that gate is
   turned into rotations. Note that this is a *second*, independent product formula, acting on
-  qubits after the mapping: Qiskit’s [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) is passed here, and
+  qubits after the mapping: Qiskit’s `LieTrotter` is passed here, and
   step 7 replaces it with one that knows about flow sets.
 
 Since every comparison below reruns this pipeline, it is worth wrapping once:
@@ -601,8 +601,8 @@ custom layout.
 Now look at what the resulting circuit actually contains. Decomposing repeatedly reduces
 the evolution gates all the way down to `U` and `CX`, so that the two-qubit cost of the
 two synthesis strategies compared below is measured in the same currency:
-[`count_ops()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#count_ops) then reports the `CX` count, and
-[`depth()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#depth) takes a filter function to measure the
+`count_ops()` then reports the `CX` count, and
+`depth()` takes a filter function to measure the
 two-qubit depth. Note that this `reps` is a decomposition depth, unrelated to the number of
 Trotter steps a product formula takes, which also goes by `reps` later in this guide:
 
@@ -632,9 +632,9 @@ lone rotations with no ladder around them, but each weight-3 term pays for four
 `CX`gates, and because the ladders are emitted sequentially, nothing overlaps.
 
 So the grouping survives the whole pipeline (three flow sets, three mapped
-[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate)s) and still buys almost nothing. The
+`PauliEvolutionGate`s) and still buys almost nothing. The
 fermionic Trotterization of step 5 did its job; what wastes it is the *qubit-side* formula.
-[`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) receives a set of terms it happens to be told nothing
+`LieTrotter` receives a set of terms it happens to be told nothing
 about, and compiles each in isolation. It cannot know they mutually commute, so it serializes
 what could share a basis change.
 
@@ -660,8 +660,8 @@ $$
 
 simultaneously for every $j$. One `CZ` chain turns the entire weight-3
 (west) flow set into a layer of independent single-qubit $X$ rotations. The
-[`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) interface only requests a
-[`synthesize()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis#synthesize) method, which is all this class
+`EvolutionSynthesis` interface only requests a
+`synthesize()` method, which is all this class
 implements. It carries no number of Trotter steps, because it receives one flow set at a time
 and so cannot subdivide the evolution across the sets. That subdivision belongs a level up, in
 fermionic space, where an [`F2FSynthesisPlugin`](../stubs/qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin.html.md#qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin) sees all of them at once (see
@@ -742,11 +742,11 @@ fermionic space, where an [`F2FSynthesisPlugin`](../stubs/qiskit_fermions.circui
 
 #### NOTE
 Two details are easy to miss. A custom
-[`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) must expose a `preserve_order`
+`EvolutionSynthesis` must expose a `preserve_order`
 attribute, which the high-level-synthesis pass reads.
 
 Both helpers emit their gates in explicit layers rather than in term order, because
-[`depth()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#depth) schedules gates *as soon as possible, in the
+`depth()` schedules gates *as soon as possible, in the
 order they were added*. Since all the gates within one of these sets commute, the order is free
 to choose.
 A term-by-term synthesis chooses the order badly. Emitting
@@ -855,7 +855,7 @@ Hamiltonian, well past what could be simulated by brute force:
 [23, 47, 87, 207, 407]
 ```
 
-The two-qubit **depth stays at 12** from four modes to 100, while [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter)
+The two-qubit **depth stays at 12** from four modes to 100, while `LieTrotter`
 grows linearly to 407. The flow sets let it parallelize a little *within* the pipeline, but
 each set is still Trotterized term by term, so the growth is only slowed, not removed:
 
@@ -917,7 +917,7 @@ With the state prepared, two questions remain, and they are best asked separatel
 flow-set synthesis compute the *right* thing, and does it compute it more *cheaply*?
 
 Take correctness first. `FlowSetSynthesis` and Qiskit’s
-[`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) receive the same encoded flow sets from the same fermionic
+`LieTrotter` receive the same encoded flow sets from the same fermionic
 Trotterization, so they must realize the same unitary up to a global phase. The custom Cliffords
 reorganize the work; they do not change the result. Random statevectors detect any discrepancy far
 more cheaply than building the full unitary:
@@ -1038,11 +1038,11 @@ for the asymptotics to show. The point is the *scaling* measured in
 with the chain. At 14 modes it is already 12 against 34.
 
 #### WARNING
-The [`decompose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#decompose) calls above are essential, for two
+The `decompose()` calls above are essential, for two
 independent reasons.
 
-[`evolve()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.Statevector#evolve) and [`Operator`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.Operator) use a
-[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate)’s *exact* definition, bypassing a custom
+`evolve()` and `Operator` use a
+`PauliEvolutionGate`’s *exact* definition, bypassing a custom
 qubit-side synthesis. Verifying against an un-decomposed circuit reports perfect fidelity even
 for a deliberately wrong synthesis.
 
@@ -1087,7 +1087,7 @@ The densities agree to ten decimal places.
 - **Group before mapping.** Flow sets are defined on the directed fermionic interaction
   graph, so the grouping is chosen while problem structure is still available. The
   [`groups`](../stubs/qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator.groups) attribute carries it into the circuit, where a
-  single [`decompose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#decompose) turns it into one
+  single `decompose()` turns it into one
   [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate per flow set.
 - **Ancillas buy structure.** Spending one extra qubit turns an entire flow set into
   weight-1 Paulis, whose evolution needs no entangling gates. Ref. <sup>[1](#id10)</sup> observes this
@@ -1098,11 +1098,11 @@ The densities agree to ten decimal places.
 - **The mapping and the grouping alone are not enough.** Splitting the evolution per flow
   set only slowed the linear growth in depth; a term-by-term synthesis of each set still
   threw away the fact that its terms commute. Only supplying a flow-set-aware
-  [`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) made the depth constant. Custom encodings,
+  `EvolutionSynthesis` made the depth constant. Custom encodings,
   grouping, and custom synthesis are complementary: all three are needed.
 - **Two product formulas, two jobs.** [`FermionicLieTrotter`](../stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter) fixes the approximation in
   fermionic space, where the grouping is still visible, so it alone sets the Trotter error and the
-  step count. The qubit-side [`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) then decides only how
+  step count. The qubit-side `EvolutionSynthesis` then decides only how
   cheaply each set is realized: step 9 confirms both choices give the same unitary. Separating the
   two is what lets the accuracy and the cost be tuned independently. See
   [Synthesize an Evolution gate in fermionic space](fermionic_synthesis.html.md#fermionic-synthesis-explanation).
@@ -1148,7 +1148,7 @@ The pieces this guide builds are the ones that carry over:
 [`CustomF2QLayout`](../stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md#qiskit_fermions.transpiler.passes.CustomF2QLayout) for a register whose size differs from the mode count,
 [`map_transfer_vertex_generators()`](../stubs/qiskit_fermions.mappers.map_transfer_vertex_generators.html.md#qiskit_fermions.mappers.map_transfer_vertex_generators) for the encoding itself,
 [`MapperFnEvolutionSynthesis`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis) for wiring it into the transpiler, and a custom
-[`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) for making the flow-set structure pay off.
+`EvolutionSynthesis` for making the flow-set structure pay off.
 Only the encoding and the flow-set decomposition are different.
 
 The [2D flow-set guide](2d_fermi_hubbard.html.md#d-fermi-hubbard) picks up here, working

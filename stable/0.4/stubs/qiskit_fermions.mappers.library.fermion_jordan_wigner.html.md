@@ -2,11 +2,11 @@
 
 ### fermion_jordan_wigner(op, num_qubits)
 
-Map a [`FermionOperator`](qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under the
+Map a [`FermionOperator`](qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator) to a `SparseObservable` under the
 Jordan-Wigner transformation. <sup>[1](#id2)</sup>
 
 Fermionic mode $j$ is mapped to qubit $j$ of the resulting
-[`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) (i.e. the identity is used on any qubit outside
+`SparseObservable` (i.e. the identity is used on any qubit outside
 the operator’s support). This follows Qiskit’s little-endian qubit ordering, where the qubit
 index in a Pauli label such as `X_2 Z_1 Z_0` is the mode index.
 
@@ -17,7 +17,7 @@ index in a Pauli label such as `X_2 Z_1 Z_0` is the mode index.
     identity).
 * **Returns:**
   The mapped qubit operator. The result is not guaranteed to be fully simplified; call
-  [`simplify()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#simplify) to combine any remaining duplicate
+  `simplify()` to combine any remaining duplicate
   terms. Duplicates are merged as the result is assembled, to bound the memory required, so
   the exact number of terms returned may vary with the number of threads used. This does not
   affect the operator that the result represents.
