@@ -265,7 +265,7 @@ This function returns a **copy** of the internal data.
 
 ### uint32_t qf_maj_op_num_support(const [QfMajoranaOperator](#c.QfMajoranaOperator) \*op)
 
-Gets the size of the support of an operator. 
+Gets the size of the support of an operator, counted in fermionic modes. 
 
 Use this to size the output buffer of [`qf_maj_op_get_support()`](#c.qf_maj_op_get_support), which does not report a
 length of its own.
@@ -273,7 +273,7 @@ length of its own.
 ### Example
 
 ```c
-uint32_t modes[3] = {2, 0, 2};
+uint32_t modes[3] = {0, 3, 2};
 QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
 uint32_t boundaries[3] = {0, 2, 3};
 QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
@@ -286,19 +286,19 @@ assert(num_support == 2);
  * **Parameters:**
   * **op** – A pointer to the Majorana operator whose support size to get.
 * **Returns:**
-  The number of distinct mode indices acted upon by the operator.
+  The number of distinct fermionic modes acted upon by the operator.
 
 ### void qf_maj_op_get_support(const [QfMajoranaOperator](#c.QfMajoranaOperator) \*op, uint32_t \*support_out)
 
-Gets the support of an operator, i.e. the Majorana mode indices acted upon by the operator. 
+Gets the support of an operator, i.e. the fermionic modes acted upon by the operator. 
 
-The indices are written in **ascending** order, and every index appears exactly once no matter
+The modes are written in **ascending** order, and every mode appears exactly once no matter
 how many terms act upon it.
 
 ### Example
 
 ```c
-uint32_t modes[3] = {2, 0, 2};
+uint32_t modes[3] = {0, 3, 2};
 QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
 uint32_t boundaries[3] = {0, 2, 3};
 QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
@@ -309,7 +309,7 @@ uint32_t *support_out = malloc(num_support * sizeof(uint32_t));
 qf_maj_op_get_support(op, support_out);
 
 assert(support_out[0] == 0);
-assert(support_out[1] == 2);
+assert(support_out[1] == 1);
 
 free(support_out);
 ```
@@ -320,13 +320,76 @@ computed on demand rather than stored, so the caller provides the output buffer.
 required length with [`qf_maj_op_num_support()`](#c.qf_maj_op_num_support) first.
 
 #### NOTE
-These are the *Majorana* mode indices, not the fermionic ones: they are not divided
-by two. A Majorana operator on fermionic mode `j` therefore reports the indices
-`2 * j` and/or `2 * j + 1`.
+These are *fermionic* modes, not Majorana indices: Majorana index `m` belongs to fermionic
+mode `m / 2`. Use [`qf_maj_op_get_majorana_support()`](#c.qf_maj_op_get_majorana_support) for the Majorana indices
+themselves.
 
 * **Parameters:**
   * **op** – A pointer to the Majorana operator whose support to get. 
   * **support_out** – A pointer to the integer array into which to write the support. It must be sized to at least :c:func:`[qf_maj_op_num_support](#group__qf__maj__op_1gad63df29c4932342caac0842fff4964eb)` elements.
+
+### uint32_t qf_maj_op_num_majorana_support(const [QfMajoranaOperator](#c.QfMajoranaOperator) \*op)
+
+Gets the size of the Majorana support of an operator. 
+
+Use this to size the output buffer of [`qf_maj_op_get_majorana_support()`](#c.qf_maj_op_get_majorana_support), which does not
+report a length of its own.
+
+### Example
+
+```c
+uint32_t modes[3] = {0, 3, 2};
+QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
+uint32_t boundaries[3] = {0, 2, 3};
+QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
+
+uint32_t num_support = qf_maj_op_num_majorana_support(op);
+
+assert(num_support == 3);
+```
+
+ * **Parameters:**
+  * **op** – A pointer to the Majorana operator whose Majorana support size to get.
+* **Returns:**
+  The number of distinct Majorana indices acted upon by the operator.
+
+### void qf_maj_op_get_majorana_support(const [QfMajoranaOperator](#c.QfMajoranaOperator) \*op, uint32_t \*support_out)
+
+Gets the Majorana support of an operator, i.e. the Majorana indices acted upon by it. 
+
+The indices are written in **ascending** order, and every index appears exactly once no matter
+how many terms act upon it. Unlike [`qf_maj_op_get_support()`](#c.qf_maj_op_get_support), these are the Majorana
+indices themselves, not divided by two: an operator on fermionic mode `j` reports the indices
+`2 * j` and/or `2 * j + 1`.
+
+### Example
+
+```c
+uint32_t modes[3] = {0, 3, 2};
+QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
+uint32_t boundaries[3] = {0, 2, 3};
+QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
+
+uint32_t num_support = qf_maj_op_num_majorana_support(op);
+uint32_t *support_out = malloc(num_support * sizeof(uint32_t));
+
+qf_maj_op_get_majorana_support(op, support_out);
+
+assert(support_out[0] == 0);
+assert(support_out[1] == 2);
+assert(support_out[2] == 3);
+
+free(support_out);
+```
+
+ #### NOTE
+Unlike the other getters, this does not hand out a pointer into the operator: the support is
+computed on demand rather than stored, so the caller provides the output buffer. Query its
+required length with [`qf_maj_op_num_majorana_support()`](#c.qf_maj_op_num_majorana_support) first.
+
+* **Parameters:**
+  * **op** – A pointer to the Majorana operator whose Majorana support to get. 
+  * **support_out** – A pointer to the integer array into which to write the support. It must be sized to at least :c:func:`[qf_maj_op_num_majorana_support](#group__qf__maj__op_1ga822deb9968df05764bcda9c4a007be7f)` elements.
 
 ### uint32_t qf_maj_op_min_num_modes(const [QfMajoranaOperator](#c.QfMajoranaOperator) \*op)
 
@@ -1044,7 +1107,12 @@ assert(qf_maj_op_num_terms(op) == 1);
 
 ### [QfExitCode](qf-exit-code.html.md#c.QfExitCode) qf_maj_op_relabel_modes([QfMajoranaOperator](#c.QfMajoranaOperator) \*op, uint64_t num_modes, const uint32_t \*permutation)
 
-Relabels the modes of the provided operator. 
+Relabels the fermionic modes of the provided operator. 
+
+Fermionic mode `k` is relabeled to `p = permutation[k]`, which moves both of its Majorana
+operators together: Majorana index `2 * k` becomes `2 * p` and `2 * k + 1` becomes
+`2 * p + 1`. The permutation therefore needs at least [`qf_maj_op_min_num_modes()`](#c.qf_maj_op_min_num_modes)
+entries.
 
 ### Example
 
@@ -1054,17 +1122,17 @@ uint32_t modes[4] = {0, 1, 2, 3};
 QkComplex64 coeff = {1.0, 0.0};
 qf_maj_op_add_term(op, 4, modes, &coeff);
 
-uint32_t permutation[4] = {3, 2, 1, 0};
+uint32_t permutation[2] = {1, 0};
 
-QfExitCode exit = qf_maj_op_relabel_modes(op, 4, permutation);
+QfExitCode exit = qf_maj_op_relabel_modes(op, 2, permutation);
 
 assert(exit == QfExitCode_Success);
 ```
 
  * **Parameters:**
   * **op** – A pointer to the Majorana operator. 
-  * **num_modes** – The number of mode indices in the provided permutation list. 
-  * **permutation** – The index permutation list.
+  * **num_modes** – The number of fermionic modes in the provided permutation list. 
+  * **permutation** – The index permutation list, with one entry per fermionic mode.
 * **Returns:**
   An exit code.
   * `[QfExitCode_Success](qf-exit-code.html.md#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a3e14e3ca9bf1cb919c6913131132da37)` upon success

@@ -59,9 +59,33 @@
   releases with [`qf_edges_free()`](cdoc/qf-operators.html.md#c.qf_edges_free). The second colors that graph to assign group indices in
   place, so that the terms sharing a group index mutually commute.
 
+<a id="release-notes-upcoming-release-main-python-api-upgrade-notes"></a>
+
+### Python API Upgrade Notes
+
+- [`MajoranaOperator.relabel_modes()`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator.relabel_modes) now relabels fermionic modes rather than Majorana
+  indices, like the other operator classes. The permutation takes one entry per fermionic mode,
+  and relabeling mode `k` to `p` moves Majorana index `2 * k` to `2 * p` and
+  `2 * k + 1` to `2 * p + 1`. A permutation with one entry per Majorana index, as was
+  required before, must be shortened to one entry per mode. A permutation of individual Majorana
+  indices is no longer available; rebuild the operator from its terms with the mapped indices
+  instead.
+
+- [`MajoranaOperator.get_support()`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator.get_support) now returns fermionic modes rather than Majorana
+  indices: Majorana index `m` is reported as mode `m // 2`. Use the new
+  [`MajoranaOperator.get_majorana_support()`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator.get_majorana_support) for the Majorana indices.
+
 <a id="release-notes-upcoming-release-main-c-api-upgrade-notes"></a>
 
 ### C API Upgrade Notes
+
+- [`qf_maj_op_relabel_modes()`](cdoc/qf-maj-op.html.md#c.qf_maj_op_relabel_modes) now relabels fermionic modes rather than Majorana indices,
+  so the permutation takes one entry per fermionic mode. Relabeling mode `k` to `p` moves
+  Majorana index `2 * k` to `2 * p` and `2 * k + 1` to `2 * p + 1`.
+
+- [`qf_maj_op_num_support()`](cdoc/qf-maj-op.html.md#c.qf_maj_op_num_support) and [`qf_maj_op_get_support()`](cdoc/qf-maj-op.html.md#c.qf_maj_op_get_support) now report fermionic
+  modes rather than Majorana indices. Use the new [`qf_maj_op_num_majorana_support()`](cdoc/qf-maj-op.html.md#c.qf_maj_op_num_majorana_support) and
+  [`qf_maj_op_get_majorana_support()`](cdoc/qf-maj-op.html.md#c.qf_maj_op_get_majorana_support) for the Majorana indices.
 
 - The functions `qf_ferm_op_len`, `qf_maj_op_len`, `qf_edge_op_len` and
   `qf_transfer_op_len` have been renamed to [`qf_ferm_op_num_terms()`](cdoc/qf-ferm-op.html.md#c.qf_ferm_op_num_terms),
@@ -125,6 +149,11 @@
   deprecated `GivensDecompositionOrbitalRotationSynthesis`
   and `GivensDecompositionSlaterDeterminantSynthesis`
   are fixed in the same way.
+
+- An [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) of a [`MajoranaOperator`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator) can now be mapped to qubits by
+  [`MapperFnEvolutionSynthesis`](stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis) (as in the preset Jordan-Wigner pass manager), decomposed
+  by [`FermionicSuzukiTrotter`](stubs/qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter), and sampled by [`QDriftTrotterization`](stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html.md#qiskit_fermions.transpiler.passes.QDriftTrotterization) with
+  `filter_trivial=True`. All three used to fail.
 
 - [`MergeOrbitalRotations`](stubs/qiskit_fermions.transpiler.passes.MergeOrbitalRotations.html.md#qiskit_fermions.transpiler.passes.MergeOrbitalRotations) now merges only consecutive
   [`OrbitalRotation`](stubs/qiskit_fermions.circuit.library.OrbitalRotation.html.md#qiskit_fermions.circuit.library.OrbitalRotation) gates that act on the same modes in the

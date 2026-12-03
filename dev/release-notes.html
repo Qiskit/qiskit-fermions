@@ -518,8 +518,35 @@ releases with <a class="reference internal" href="cdoc/qf-operators.html#c.qf_ed
 place, so that the terms sharing a group index mutually commute.</p></li>
 </ul>
 </section>
+<section id="python-api-upgrade-notes">
+<span id="release-notes-upcoming-release-main-python-api-upgrade-notes"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator.relabel_modes" title="qiskit_fermions.operators.MajoranaOperator.relabel_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MajoranaOperator.relabel_modes()</span></code></a> now relabels fermionic modes rather than Majorana
+indices, like the other operator classes. The permutation takes one entry per fermionic mode,
+and relabeling mode <code class="docutils literal notranslate"><span class="pre">k</span></code> to <code class="docutils literal notranslate"><span class="pre">p</span></code> moves Majorana index <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">k</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">p</span></code> and
+<code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">1</span></code>. A permutation with one entry per Majorana index, as was
+required before, must be shortened to one entry per mode. A permutation of individual Majorana
+indices is no longer available; rebuild the operator from its terms with the mapped indices
+instead.</p></li>
+</ul>
+<ul class="simple">
+<li><p><a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator.get_support" title="qiskit_fermions.operators.MajoranaOperator.get_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MajoranaOperator.get_support()</span></code></a> now returns fermionic modes rather than Majorana
+indices: Majorana index <code class="docutils literal notranslate"><span class="pre">m</span></code> is reported as mode <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">//</span> <span class="pre">2</span></code>. Use the new
+<a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator.get_majorana_support" title="qiskit_fermions.operators.MajoranaOperator.get_majorana_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MajoranaOperator.get_majorana_support()</span></code></a> for the Majorana indices.</p></li>
+</ul>
+</section>
 <section id="c-api-upgrade-notes">
 <span id="release-notes-upcoming-release-main-c-api-upgrade-notes"></span><h3>C API Upgrade Notes<a class="headerlink" href="#c-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="cdoc/qf-maj-op.html#c.qf_maj_op_relabel_modes" title="qf_maj_op_relabel_modes"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_relabel_modes()</span></code></a> now relabels fermionic modes rather than Majorana indices,
+so the permutation takes one entry per fermionic mode. Relabeling mode <code class="docutils literal notranslate"><span class="pre">k</span></code> to <code class="docutils literal notranslate"><span class="pre">p</span></code> moves
+Majorana index <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">k</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">p</span></code> and <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">k</span> <span class="pre">+</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">p</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
+</ul>
+<ul class="simple">
+<li><p><a class="reference internal" href="cdoc/qf-maj-op.html#c.qf_maj_op_num_support" title="qf_maj_op_num_support"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_num_support()</span></code></a> and <a class="reference internal" href="cdoc/qf-maj-op.html#c.qf_maj_op_get_support" title="qf_maj_op_get_support"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_get_support()</span></code></a> now report fermionic
+modes rather than Majorana indices. Use the new <a class="reference internal" href="cdoc/qf-maj-op.html#c.qf_maj_op_num_majorana_support" title="qf_maj_op_num_majorana_support"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_num_majorana_support()</span></code></a> and
+<a class="reference internal" href="cdoc/qf-maj-op.html#c.qf_maj_op_get_majorana_support" title="qf_maj_op_get_majorana_support"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_get_majorana_support()</span></code></a> for the Majorana indices.</p></li>
+</ul>
 <ul>
 <li><p>The functions <code class="docutils literal notranslate"><span class="pre">qf_ferm_op_len</span></code>, <code class="docutils literal notranslate"><span class="pre">qf_maj_op_len</span></code>, <code class="docutils literal notranslate"><span class="pre">qf_edge_op_len</span></code> and
 <code class="docutils literal notranslate"><span class="pre">qf_transfer_op_len</span></code> have been renamed to <a class="reference internal" href="cdoc/qf-ferm-op.html#c.qf_ferm_op_num_terms" title="qf_ferm_op_num_terms"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_ferm_op_num_terms()</span></code></a>,
@@ -588,6 +615,12 @@ formula. The plugin now synthesizes the evolution under any hop with a Z-string 
 deprecated <code class="xref py py-class docutils literal notranslate"><span class="pre">GivensDecompositionOrbitalRotationSynthesis</span></code>
 and <code class="xref py py-class docutils literal notranslate"><span class="pre">GivensDecompositionSlaterDeterminantSynthesis</span></code>
 are fixed in the same way.</p></li>
+</ul>
+<ul class="simple">
+<li><p>An <a class="reference internal" href="stubs/qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution" title="qiskit_fermions.circuit.library.Evolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Evolution</span></code></a> of a <a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator" title="qiskit_fermions.operators.MajoranaOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MajoranaOperator</span></code></a> can now be mapped to qubits by
+<a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis" title="qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">MapperFnEvolutionSynthesis</span></code></a> (as in the preset Jordan-Wigner pass manager), decomposed
+by <a class="reference internal" href="stubs/qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter.html#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter" title="qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicSuzukiTrotter</span></code></a>, and sampled by <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html#qiskit_fermions.transpiler.passes.QDriftTrotterization" title="qiskit_fermions.transpiler.passes.QDriftTrotterization"><code class="xref py py-class docutils literal notranslate"><span class="pre">QDriftTrotterization</span></code></a> with
+<code class="docutils literal notranslate"><span class="pre">filter_trivial=True</span></code>. All three used to fail.</p></li>
 </ul>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.MergeOrbitalRotations.html#qiskit_fermions.transpiler.passes.MergeOrbitalRotations" title="qiskit_fermions.transpiler.passes.MergeOrbitalRotations"><code class="xref py py-class docutils literal notranslate"><span class="pre">MergeOrbitalRotations</span></code></a> now merges only consecutive
@@ -759,8 +792,8 @@ smallest number of modes that can host an operator (<code class="docutils litera
 operator this counts fermionic modes.</p></li>
 </ul>
 </section>
-<section id="python-api-upgrade-notes">
-<span id="release-notes-0-4-0-python-api-upgrade-notes"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<section id="release-notes-0-4-0-python-api-upgrade-notes">
+<span id="id5"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#release-notes-0-4-0-python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager.html#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager" title="qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_preset_jw_pass_manager()</span></code></a> now registers the
 <code class="xref py py-class docutils literal notranslate"><span class="pre">HopEvolutionSynthesis</span></code> ahead of the methods that its
@@ -829,7 +862,7 @@ deprecated. Passing an <code class="docutils literal notranslate"><span class="p
 </ul>
 </section>
 <section id="release-notes-0-4-0-bug-fixes">
-<span id="id5"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-0-bug-fixes" title="Link to this heading">¶</a></h3>
+<span id="id6"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-0-bug-fixes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.F2QSynthesis.html#qiskit_fermions.transpiler.passes.F2QSynthesis" title="qiskit_fermions.transpiler.passes.F2QSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">F2QSynthesis</span></code></a>,
 <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.RelabelModes.html#qiskit_fermions.transpiler.passes.RelabelModes" title="qiskit_fermions.transpiler.passes.RelabelModes"><code class="xref py py-class docutils literal notranslate"><span class="pre">RelabelModes</span></code></a> and
@@ -849,7 +882,7 @@ had a single factor.</p></li>
 </ul>
 </section>
 <section id="release-notes-0-4-0-other-notes">
-<span id="id6"></span><h3>Other Notes<a class="headerlink" href="#release-notes-0-4-0-other-notes" title="Link to this heading">¶</a></h3>
+<span id="id7"></span><h3>Other Notes<a class="headerlink" href="#release-notes-0-4-0-other-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">qiskit~=2.6.0</span></code> is now supported in addition to <code class="docutils literal notranslate"><span class="pre">qiskit~=2.5.0</span></code>. The Qiskit requirement
 is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2.5.0,&lt;2.7</span></code>.</p></li>
@@ -857,9 +890,9 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
 </section>
 </section>
 <section id="release-notes-0-3-0">
-<span id="id7"></span><h2>0.3.0<a class="headerlink" href="#release-notes-0-3-0" title="Link to this heading">¶</a></h2>
+<span id="id8"></span><h2>0.3.0<a class="headerlink" href="#release-notes-0-3-0" title="Link to this heading">¶</a></h2>
 <section id="release-notes-0-3-0-prelude">
-<span id="id8"></span><h3>Prelude<a class="headerlink" href="#release-notes-0-3-0-prelude" title="Link to this heading">¶</a></h3>
+<span id="id9"></span><h3>Prelude<a class="headerlink" href="#release-notes-0-3-0-prelude" title="Link to this heading">¶</a></h3>
 <p>This release adds a framework for ternary-tree fermion-to-qubit encodings. A ternary tree is
 described once and compiled into an encoding that all four operator mappers accept, which makes
 every mapping expressible as such a tree available, including the Jordan-Wigner, parity,
@@ -873,7 +906,7 @@ mode even after the transpiler relabels modes or routes qubits, and the new <cod
 synthesis plugin is part of the preset Jordan-Wigner pass manager.</p>
 </section>
 <section id="release-notes-0-3-0-python-api-features">
-<span id="id9"></span><h3>Python API Features<a class="headerlink" href="#release-notes-0-3-0-python-api-features" title="Link to this heading">¶</a></h3>
+<span id="id10"></span><h3>Python API Features<a class="headerlink" href="#release-notes-0-3-0-python-api-features" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Added <a class="reference internal" href="stubs/qiskit_fermions.circuit.FermionicCircuit.html#qiskit_fermions.circuit.FermionicCircuit.barrier" title="qiskit_fermions.circuit.FermionicCircuit.barrier"><code class="xref py py-meth docutils literal notranslate"><span class="pre">FermionicCircuit.barrier()</span></code></a>, which re-exposes
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#barrier" title="(in Qiskit v2.6)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">barrier()</span></code></a> on the fermionic layer:</p>
@@ -979,7 +1012,7 @@ encodings.</p>
 </ul>
 </section>
 <section id="release-notes-0-3-0-c-api-features">
-<span id="id10"></span><h3>C API Features<a class="headerlink" href="#release-notes-0-3-0-c-api-features" title="Link to this heading">¶</a></h3>
+<span id="id11"></span><h3>C API Features<a class="headerlink" href="#release-notes-0-3-0-c-api-features" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Added the ternary-tree framework to the C API. Trees are built with
 <a class="reference internal" href="cdoc/qf-ternary-tree.html#c.qf_ternary_tree_new" title="qf_ternary_tree_new"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_ternary_tree_new()</span></code></a> (from a parent-and-label specification, the general interface),
@@ -1005,13 +1038,13 @@ code before compiling the result.</p>
 </ul>
 </section>
 <section id="release-notes-0-3-0-python-api-upgrade-notes">
-<span id="id11"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#release-notes-0-3-0-python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<span id="id12"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#release-notes-0-3-0-python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>We dropped support for Python 3.10 which has reached end-of-life.</p></li>
 </ul>
 </section>
 <section id="release-notes-0-3-0-bug-fixes">
-<span id="id12"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-3-0-bug-fixes" title="Link to this heading">¶</a></h3>
+<span id="id13"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-3-0-bug-fixes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="cdoc/qf-mappers-library.html#c.qf_ferm_op_jordan_wigner" title="qf_ferm_op_jordan_wigner"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_ferm_op_jordan_wigner()</span></code></a>, <a class="reference internal" href="cdoc/qf-mappers-library.html#c.qf_maj_op_jordan_wigner" title="qf_maj_op_jordan_wigner"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_jordan_wigner()</span></code></a>,
 <a class="reference internal" href="cdoc/qf-mappers-library.html#c.qf_edge_op_jordan_wigner" title="qf_edge_op_jordan_wigner"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_edge_op_jordan_wigner()</span></code></a> and <a class="reference internal" href="cdoc/qf-mappers-library.html#c.qf_transfer_op_jordan_wigner" title="qf_transfer_op_jordan_wigner"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_transfer_op_jordan_wigner()</span></code></a> now return
@@ -1021,9 +1054,9 @@ aborting the process.</p></li>
 </section>
 </section>
 <section id="release-notes-0-2-0">
-<span id="id13"></span><h2>0.2.0<a class="headerlink" href="#release-notes-0-2-0" title="Link to this heading">¶</a></h2>
+<span id="id14"></span><h2>0.2.0<a class="headerlink" href="#release-notes-0-2-0" title="Link to this heading">¶</a></h2>
 <section id="release-notes-0-2-0-prelude">
-<span id="id14"></span><h3>Prelude<a class="headerlink" href="#release-notes-0-2-0-prelude" title="Link to this heading">¶</a></h3>
+<span id="id15"></span><h3>Prelude<a class="headerlink" href="#release-notes-0-2-0-prelude" title="Link to this heading">¶</a></h3>
 <p>This release grows the control this package gives over circuit synthesis. An <code class="docutils literal notranslate"><span class="pre">Evolution</span></code> gate
 now takes an explicit <code class="docutils literal notranslate"><span class="pre">synthesis</span></code> method, a new <code class="docutils literal notranslate"><span class="pre">synthesis</span></code> module supplies fermionic product
 formulas of first and higher order, and the <code class="docutils literal notranslate"><span class="pre">FermionicTrotterization</span></code> pass selects and applies
@@ -1047,7 +1080,7 @@ release, all of this was done by removal rather than deprecation: the upgrade no
 every removed API with its replacement, and are worth reading in full before upgrading.</p>
 </section>
 <section id="release-notes-0-2-0-python-api-features">
-<span id="id15"></span><h3>Python API Features<a class="headerlink" href="#release-notes-0-2-0-python-api-features" title="Link to this heading">¶</a></h3>
+<span id="id16"></span><h3>Python API Features<a class="headerlink" href="#release-notes-0-2-0-python-api-features" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>How an <a class="reference internal" href="stubs/qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution" title="qiskit_fermions.circuit.library.Evolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Evolution</span></code></a> gate gets decomposed in fermionic space is now configurable through its
 new keyword-only <code class="docutils literal notranslate"><span class="pre">synthesis</span></code> argument, mirroring the <code class="docutils literal notranslate"><span class="pre">synthesis</span></code> argument of Qiskit’s
@@ -1270,7 +1303,7 @@ compute the trace of an operator on a fixed <code class="docutils literal notran
 </ul>
 </section>
 <section id="release-notes-0-2-0-c-api-features">
-<span id="id16"></span><h3>C API Features<a class="headerlink" href="#release-notes-0-2-0-c-api-features" title="Link to this heading">¶</a></h3>
+<span id="id17"></span><h3>C API Features<a class="headerlink" href="#release-notes-0-2-0-c-api-features" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Added <a class="reference internal" href="cdoc/qf-ferm-op.html#c.qf_ferm_op_conserves_sector" title="qf_ferm_op_conserves_sector"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_ferm_op_conserves_sector()</span></code></a>, which checks that every term of a
 <a class="reference internal" href="cdoc/qf-ferm-op.html#c.QfFermionOperator" title="QfFermionOperator"><code class="xref c c-struct docutils literal notranslate"><span class="pre">QfFermionOperator</span></code></a> conserves the particle number <em>within each block</em> of modes. It
@@ -1402,7 +1435,7 @@ the existing <a class="reference internal" href="cdoc/qf-mappers-library.html#c.
 </ul>
 </section>
 <section id="release-notes-0-2-0-python-api-upgrade-notes">
-<span id="id17"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#release-notes-0-2-0-python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<span id="id18"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#release-notes-0-2-0-python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">qiskit_fermions.linalg.apply_unitary</span></code> and
 <code class="docutils literal notranslate"><span class="pre">qiskit_fermions.linalg.linear_operator</span></code> functions have been removed. They were thin wrappers
@@ -1596,7 +1629,7 @@ pickles written by this version round-trip unchanged.</p></li>
 </ul>
 </section>
 <section id="release-notes-0-2-0-c-api-upgrade-notes">
-<span id="id18"></span><h3>C API Upgrade Notes<a class="headerlink" href="#release-notes-0-2-0-c-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<span id="id19"></span><h3>C API Upgrade Notes<a class="headerlink" href="#release-notes-0-2-0-c-api-upgrade-notes" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p><a class="reference internal" href="cdoc/qf-fcidump.html#c.qf_fcidump_from_file" title="qf_fcidump_from_file"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_fcidump_from_file()</span></code></a> now returns a <a class="reference internal" href="cdoc/qf-exit-code.html#c.QfExitCode" title="QfExitCode"><code class="xref c c-enum docutils literal notranslate"><span class="pre">QfExitCode</span></code></a> and takes the parsed
 <a class="reference internal" href="cdoc/qf-fcidump.html#c.QfFCIDump" title="QfFCIDump"><code class="xref c c-struct docutils literal notranslate"><span class="pre">QfFCIDump</span></code></a> through a new out-parameter, matching the convention already used by the
@@ -1625,7 +1658,7 @@ terms returns <a class="reference internal" href="cdoc/qf-exit-code.html#c.QfExi
 </ul>
 </section>
 <section id="release-notes-0-2-0-build-system-changes">
-<span id="id19"></span><h3>Build System Changes<a class="headerlink" href="#release-notes-0-2-0-build-system-changes" title="Link to this heading">¶</a></h3>
+<span id="id20"></span><h3>Build System Changes<a class="headerlink" href="#release-notes-0-2-0-build-system-changes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">simulation</span></code> optional dependency has been renamed to <code class="docutils literal notranslate"><span class="pre">ffsim</span></code>, so
 <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;qiskit-fermions[simulation]&quot;</span></code> becomes
@@ -1645,7 +1678,7 @@ visible at install time. Installing <code class="docutils literal notranslate"><
 </ul>
 </section>
 <section id="release-notes-0-2-0-bug-fixes">
-<span id="id20"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-2-0-bug-fixes" title="Link to this heading">¶</a></h3>
+<span id="id21"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-2-0-bug-fixes" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Fixed the excessive memory consumption of
 <a class="reference internal" href="stubs/qiskit_fermions.mappers.library.fermion_jordan_wigner.html#qiskit_fermions.mappers.library.fermion_jordan_wigner" title="qiskit_fermions.mappers.library.fermion_jordan_wigner"><code class="xref py py-func docutils literal notranslate"><span class="pre">fermion_jordan_wigner()</span></code></a> and of
@@ -1738,9 +1771,9 @@ the input <a class="reference internal" href="stubs/qiskit_fermions.operators.Fe
 </section>
 </section>
 <section id="release-notes-0-1-0">
-<span id="id21"></span><h2>0.1.0<a class="headerlink" href="#release-notes-0-1-0" title="Link to this heading">¶</a></h2>
+<span id="id22"></span><h2>0.1.0<a class="headerlink" href="#release-notes-0-1-0" title="Link to this heading">¶</a></h2>
 <section id="release-notes-0-1-0-prelude">
-<span id="id22"></span><h3>Prelude<a class="headerlink" href="#release-notes-0-1-0-prelude" title="Link to this heading">¶</a></h3>
+<span id="id23"></span><h3>Prelude<a class="headerlink" href="#release-notes-0-1-0-prelude" title="Link to this heading">¶</a></h3>
 <p>This is the first release of Qiskit Fermions, an extension of Qiskit with tools for fermionic
 systems.  It provides operator data structures, a framework and library for converting those
 operators to qubit form (mappers), and a framework and library for synthesizing the
@@ -1803,6 +1836,7 @@ through first-party bindings for both Python and C.</p>
 <li><a class="reference internal" href="#upcoming-release-main">Upcoming release (<code class="docutils literal notranslate"><span class="pre">main</span></code>)</a><ul>
 <li><a class="reference internal" href="#python-api-features">Python API Features</a></li>
 <li><a class="reference internal" href="#c-api-features">C API Features</a></li>
+<li><a class="reference internal" href="#python-api-upgrade-notes">Python API Upgrade Notes</a></li>
 <li><a class="reference internal" href="#c-api-upgrade-notes">C API Upgrade Notes</a></li>
 <li><a class="reference internal" href="#build-system-changes">Build System Changes</a></li>
 <li><a class="reference internal" href="#bug-fixes">Bug Fixes</a></li>
@@ -1813,7 +1847,7 @@ through first-party bindings for both Python and C.</p>
 <li><a class="reference internal" href="#prelude">Prelude</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-python-api-features">Python API Features</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-c-api-features">C API Features</a></li>
-<li><a class="reference internal" href="#python-api-upgrade-notes">Python API Upgrade Notes</a></li>
+<li><a class="reference internal" href="#release-notes-0-4-0-python-api-upgrade-notes">Python API Upgrade Notes</a></li>
 <li><a class="reference internal" href="#python-api-deprecation-notes">Python API Deprecation Notes</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-bug-fixes">Bug Fixes</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-other-notes">Other Notes</a></li>

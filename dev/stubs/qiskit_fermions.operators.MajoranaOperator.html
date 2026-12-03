@@ -736,7 +736,7 @@ the following methods are available:</p>
 <td><p>Returns an equivalent operator with normal ordered terms.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.relabel_modes" title="qiskit_fermions.operators.MajoranaOperator.relabel_modes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">relabel_modes</span></code></a>(permutation)</p></td>
-<td><p>Returns a new operator with relabeled modes.</p></td>
+<td><p>Returns a new operator with relabeled fermionic modes.</p></td>
 </tr>
 </tbody>
 </table>
@@ -752,15 +752,18 @@ the following methods are available:</p>
 <td><p>Returns whether this operator is Hermitian.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_support" title="qiskit_fermions.operators.MajoranaOperator.get_support"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_support</span></code></a>()</p></td>
-<td><p>Returns the set of mode indices which this operator acts upon.</p></td>
+<td><p>Returns the set of fermionic modes which this operator acts upon.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.max_rank" title="qiskit_fermions.operators.MajoranaOperator.max_rank"><code class="xref py py-obj docutils literal notranslate"><span class="pre">max_rank</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_majorana_support" title="qiskit_fermions.operators.MajoranaOperator.get_majorana_support"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_majorana_support</span></code></a>()</p></td>
+<td><p>Returns the set of Majorana indices which this operator acts upon.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.max_rank" title="qiskit_fermions.operators.MajoranaOperator.max_rank"><code class="xref py py-obj docutils literal notranslate"><span class="pre">max_rank</span></code></a>()</p></td>
 <td><p>Returns the maximum rank of the terms in this operator.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.min_num_modes" title="qiskit_fermions.operators.MajoranaOperator.min_num_modes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">min_num_modes</span></code></a>()</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.min_num_modes" title="qiskit_fermions.operators.MajoranaOperator.min_num_modes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">min_num_modes</span></code></a>()</p></td>
 <td><p>Returns the smallest number of fermionic modes that can host this operator.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.is_even" title="qiskit_fermions.operators.MajoranaOperator.is_even"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_even</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.is_even" title="qiskit_fermions.operators.MajoranaOperator.is_even"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_even</span></code></a>()</p></td>
 <td><p>Returns whether this operator is even.</p></td>
 </tr>
 </tbody>
@@ -964,6 +967,29 @@ the assignment of even and odd indices to <span class="math">\(\gamma\)</span> a
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="qiskit_fermions.operators.MajoranaOperator.get_majorana_support">
+<span class="sig-name descname"><span class="pre">get_majorana_support</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.MajoranaOperator.get_majorana_support" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the set of Majorana indices which this operator acts upon.</p>
+<p>Unlike <a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_support" title="qiskit_fermions.operators.MajoranaOperator.get_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_support()</span></code></a>, which reports fermionic modes, this reports the Majorana
+indices themselves.</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MajoranaOperator</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">op</span> <span class="o">=</span> <span class="n">MajoranaOperator</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">{</span>
+<span class="gp">... </span>        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">):</span> <span class="mi">1</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span> <span class="mi">1</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="p">}</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">op</span><span class="o">.</span><span class="n">get_majorana_support</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">}</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The set of Majorana indices which this operator acts upon.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="qiskit_fermions.operators.MajoranaOperator.get_modes">
 <span class="sig-name descname"><span class="pre">get_modes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.MajoranaOperator.get_modes" title="Link to this definition">¶</a></dt>
 <dd><p>Returns a read-only list of the operator’s acted-upon mode indices.</p>
@@ -993,7 +1019,10 @@ the assignment of even and odd indices to <span class="math">\(\gamma\)</span> a
 <dl class="py method">
 <dt class="sig sig-object py" id="qiskit_fermions.operators.MajoranaOperator.get_support">
 <span class="sig-name descname"><span class="pre">get_support</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.MajoranaOperator.get_support" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the set of mode indices which this operator acts upon.</p>
+<dd><p>Returns the set of fermionic modes which this operator acts upon.</p>
+<p>Majorana index <code class="docutils literal notranslate"><span class="pre">m</span></code> belongs to fermionic mode <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">//</span> <span class="pre">2</span></code>, so this reports fermionic modes
+(consistently with <a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.min_num_modes" title="qiskit_fermions.operators.MajoranaOperator.min_num_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">min_num_modes()</span></code></a> and <a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.relabel_modes" title="qiskit_fermions.operators.MajoranaOperator.relabel_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">relabel_modes()</span></code></a>), not Majorana indices.
+Use <a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_majorana_support" title="qiskit_fermions.operators.MajoranaOperator.get_majorana_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_majorana_support()</span></code></a> for the Majorana indices themselves.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MajoranaOperator</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">op</span> <span class="o">=</span> <span class="n">MajoranaOperator</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="p">{</span>
@@ -1001,12 +1030,12 @@ the assignment of even and odd indices to <span class="math">\(\gamma\)</span> a
 <span class="gp">... </span>        <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">):</span> <span class="mi">1</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="p">}</span>
 <span class="gp">... </span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">op</span><span class="o">.</span><span class="n">get_support</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="n">op</span><span class="o">.</span><span class="n">get_support</span><span class="p">()</span> <span class="o">==</span> <span class="p">{</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">}</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The set of mode indices which this operator acts upon.</p>
+<dd class="field-odd"><p>The set of fermionic modes which this operator acts upon.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1191,8 +1220,7 @@ rank.</p>
 <dd><p>Returns the smallest number of fermionic modes that can host this operator.</p>
 <p>Majorana index <code class="docutils literal notranslate"><span class="pre">m</span></code> belongs to fermionic mode <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">//</span> <span class="pre">2</span></code>, so this is <code class="docutils literal notranslate"><span class="pre">max_index</span> <span class="pre">//</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">1</span></code>
 and counts fermionic modes (which is what determines, for example, the number of qubits a
-mapping requires), not Majorana indices. Unlike <a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_support" title="qiskit_fermions.operators.MajoranaOperator.get_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_support()</span></code></a>, it is therefore not
-expressed in the Majorana indices themselves.</p>
+mapping requires), not Majorana indices.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MajoranaOperator</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">op</span> <span class="o">=</span> <span class="n">MajoranaOperator</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span>
 <span class="gp">... </span>    <span class="p">{</span>
@@ -1338,32 +1366,38 @@ return the number of groups which is defined to be the largest occurring group i
 <dl class="py method">
 <dt class="sig sig-object py" id="qiskit_fermions.operators.MajoranaOperator.relabel_modes">
 <span class="sig-name descname"><span class="pre">relabel_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">permutation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.MajoranaOperator.relabel_modes" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a new operator with relabeled modes.</p>
+<dd><p>Returns a new operator with relabeled fermionic modes.</p>
+<p>The permutation acts on fermionic modes, not on Majorana indices: relabeling mode <code class="docutils literal notranslate"><span class="pre">k</span></code> to
+<code class="docutils literal notranslate"><span class="pre">p</span></code> moves both of its Majorana operators together, sending <span class="math">\(\gamma_k\)</span> to
+<span class="math">\(\gamma_p\)</span> and <span class="math">\(\gamma'_k\)</span> to <span class="math">\(\gamma'_p\)</span> (that is, Majorana index <code class="docutils literal notranslate"><span class="pre">2k</span></code>
+to <code class="docutils literal notranslate"><span class="pre">2p</span></code> and <code class="docutils literal notranslate"><span class="pre">2k</span> <span class="pre">+</span> <span class="pre">1</span></code> to <code class="docutils literal notranslate"><span class="pre">2p</span> <span class="pre">+</span> <span class="pre">1</span></code>). A permutation of individual Majorana operators that
+splits such a pair is not a relabeling of modes but a Bogoliubov transformation, which this
+method does not perform.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">MajoranaOperator</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">op</span> <span class="o">=</span> <span class="n">MajoranaOperator</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span>
 <span class="gp">... </span>    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="mi">1</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span> <span class="mi">1</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">})</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">permutation</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">permutation</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">relabeled</span> <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">relabel_modes</span><span class="p">(</span><span class="n">permutation</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">format</span><span class="p">(</span><span class="n">relabeled</span><span class="p">))</span>
-<span class="go">  1.000000e0 +0.000000e0j * (γ'2 γ3)</span>
-<span class="go">  1.000000e0 +0.000000e0j * (γ'2 γ3 γ2 γ'1)</span>
+<span class="go">  1.000000e0 +0.000000e0j * (γ2 γ'2)</span>
+<span class="go">  1.000000e0 +0.000000e0j * (γ2 γ'2 γ0 γ'0)</span>
 </pre></div>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>permutation</strong> – the index permutation list. Mode <code class="docutils literal notranslate"><span class="pre">i</span></code> is relabeled to <code class="docutils literal notranslate"><span class="pre">permutation[i]</span></code>,
-so the list must contain no duplicate entries and must be long enough to index every
-mode the operator acts upon (its length must exceed the operator’s largest mode
-index).</p>
+<dd class="field-odd"><p><strong>permutation</strong> – the index permutation list. Fermionic mode <code class="docutils literal notranslate"><span class="pre">i</span></code> is relabeled to
+<code class="docutils literal notranslate"><span class="pre">permutation[i]</span></code>, so the list must contain no duplicate entries and must be long
+enough to index every fermionic mode the operator acts upon (its length must be at
+least <a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.min_num_modes" title="qiskit_fermions.operators.MajoranaOperator.min_num_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">min_num_modes()</span></code></a>).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A new operator with its modes relabeled.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if <code class="docutils literal notranslate"><span class="pre">permutation</span></code> contains duplicate entries, or is too short to relabel
-    some mode the operator acts upon.</p>
+    some fermionic mode the operator acts upon.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1554,6 +1588,7 @@ order. When omitted, every group is built, in index order.</p>
 <li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.from_terms_with_groups"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.from_terms_with_groups()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_boundaries"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.get_boundaries()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_coeffs"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.get_coeffs()</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_majorana_support"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.get_majorana_support()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_modes"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.get_modes()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.get_support"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.get_support()</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_fermions.operators.MajoranaOperator.has_groups"><code class="docutils literal notranslate"><span class="pre">MajoranaOperator.has_groups()</span></code></a></li>

@@ -543,7 +543,9 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="qiskit_fermions.operators.OperatorTrait.get_support">
 <span class="sig-name descname"><span class="pre">get_support</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.OperatorTrait.get_support" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the set of mode indices which this operator acts upon.</p>
+<dd><p>Returns the set of fermionic modes which this operator acts upon.</p>
+<p>For Majorana operators, these are fermionic modes as well, not Majorana indices: Majorana
+index <code class="docutils literal notranslate"><span class="pre">m</span></code> belongs to fermionic mode <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">//</span> <span class="pre">2</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#frozenset" title="(in Python v3.15)">frozenset</a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a>]</p>
@@ -629,10 +631,9 @@ defaults to <code class="docutils literal notranslate"><span class="pre">1e-8</s
 <dt class="sig sig-object py" id="qiskit_fermions.operators.OperatorTrait.min_num_modes">
 <span class="sig-name descname"><span class="pre">min_num_modes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.OperatorTrait.min_num_modes" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the smallest number of modes that can host this operator.</p>
-<p>This is one more than the largest mode index which the operator acts upon (for Majorana
-operators: one more than the largest <em>fermionic</em> mode, i.e. <code class="docutils literal notranslate"><span class="pre">max_index</span> <span class="pre">//</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">1</span></code>), or
-<code class="docutils literal notranslate"><span class="pre">0</span></code> if the operator acts on no mode. It is not the number of distinct modes in
-<a class="reference internal" href="#qiskit_fermions.operators.OperatorTrait.get_support" title="qiskit_fermions.operators.OperatorTrait.get_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_support()</span></code></a>.</p>
+<p>This is one more than the largest fermionic mode which the operator acts upon (for Majorana
+operators: <code class="docutils literal notranslate"><span class="pre">max_index</span> <span class="pre">//</span> <span class="pre">2</span> <span class="pre">+</span> <span class="pre">1</span></code>), or <code class="docutils literal notranslate"><span class="pre">0</span></code> if the operator acts on no mode. It is not the
+number of distinct modes in <a class="reference internal" href="#qiskit_fermions.operators.OperatorTrait.get_support" title="qiskit_fermions.operators.OperatorTrait.get_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_support()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a></p>
@@ -691,7 +692,10 @@ operators: one more than the largest <em>fermionic</em> mode, i.e. <code class="
 <dl class="py method">
 <dt class="sig sig-object py" id="qiskit_fermions.operators.OperatorTrait.relabel_modes">
 <span class="sig-name descname"><span class="pre">relabel_modes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">permutation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.OperatorTrait.relabel_modes" title="Link to this definition">¶</a></dt>
-<dd><p>Relabels the modes of the operator.</p>
+<dd><p>Relabels the fermionic modes of the operator.</p>
+<p>Fermionic mode <code class="docutils literal notranslate"><span class="pre">i</span></code> is relabeled to <code class="docutils literal notranslate"><span class="pre">permutation[i]</span></code>, so <code class="docutils literal notranslate"><span class="pre">permutation</span></code> needs at least
+<a class="reference internal" href="#qiskit_fermions.operators.OperatorTrait.min_num_modes" title="qiskit_fermions.operators.OperatorTrait.min_num_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">min_num_modes()</span></code></a> entries. For Majorana operators, both Majorana operators of a mode
+move together.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>permutation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>)</p>

@@ -188,6 +188,8 @@
 
   
 
+  
+
 
 
   
@@ -201,6 +203,7 @@
    .. automethod:: from_terms_with_groups
    .. automethod:: get_boundaries
    .. automethod:: get_coeffs
+   .. automethod:: get_majorana_support
    .. automethod:: get_modes
    .. automethod:: get_support
    .. automethod:: has_groups
