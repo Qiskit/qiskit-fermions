@@ -239,6 +239,14 @@ impl MajoranaOperator {
         }
     }
 
+    /// Returns the set of Majorana indices the operator acts upon.
+    ///
+    /// Unlike [`get_support`](OperatorTrait::get_support), which reports fermionic modes, this
+    /// reports the stored Majorana indices themselves.
+    pub fn get_majorana_support(&self) -> HashSet<u32> {
+        self.modes.iter().copied().collect()
+    }
+
     pub fn max_rank(&self) -> u32 {
         self.boundaries
             .windows(2)
@@ -582,21 +590,36 @@ impl OperatorTrait for MajoranaOperator {
         out
     }
 
+    /// Returns the set of *fermionic modes* the operator acts upon.
+    ///
+    /// Majorana index `m` belongs to fermionic mode `m / 2`, so this reports `m / 2` for every
+    /// stored index, consistently with [`max_mode`](OperatorTrait::max_mode) and
+    /// [`relabel_modes`](OperatorTrait::relabel_modes). The Majorana indices themselves are reported
+    /// by [`MajoranaOperator::get_majorana_support`].
     fn get_support(&self) -> HashSet<u32> {
-        self.modes.iter().copied().collect()
+        self.modes.iter().map(|&idx| idx / 2).collect()
     }
 
     /// Returns the largest *fermionic mode* the operator acts upon, i.e. `max_index / 2`.
     ///
     /// Majorana index `m` belongs to fermionic mode `m / 2`, so this is deliberately **not** the
-    /// largest Majorana index, and thereby differs from the maximum of
-    /// [`get_support`](OperatorTrait::get_support), which reports the Majorana indices themselves.
-    /// It is the quantity the mappers bound-check against the number of qubits, and it cannot
-    /// overflow [`min_num_modes`](OperatorTrait::min_num_modes).
+    /// largest Majorana index. It is the quantity the mappers bound-check against the number of
+    /// qubits, and it cannot overflow [`min_num_modes`](OperatorTrait::min_num_modes).
     fn max_mode(&self) -> Option<u32> {
         self.modes.iter().copied().max().map(|max_maj| max_maj / 2)
     }
 
+    /// Relabels the *fermionic modes* of the operator.
+    ///
+    /// Mode `k` is relabeled to `permutation[k]`, which moves both of its Majorana operators
+    /// together: Majorana index `2k → 2p` and `2k + 1 → 2p + 1` with `p = permutation[k]`. A
+    /// permutation of individual Majorana operators that splits such a pair is not a relabeling of
+    /// modes but a Bogoliubov transformation, and is deliberately not offered here.
+    ///
+    /// # Panics
+    ///
+    /// Panics if a target mode exceeds `u32::MAX / 2`, whose Majorana indices are not
+    /// representable.
     fn relabel_modes(&self, permutation: Vec<u32>) -> Result<Self, CoherenceError> {
         if permutation.iter().collect::<HashSet<_>>().len() != permutation.len() {
             return Err(CoherenceError::DuplicateIndices);
@@ -608,8 +631,12 @@ impl OperatorTrait for MajoranaOperator {
             .iter()
             .map(|&idx| {
                 permutation
-                    .get(idx as usize)
-                    .copied()
+                    .get((idx / 2) as usize)
+                    .map(|&mode| {
+                        mode.checked_mul(2)
+                            .and_then(|even| even.checked_add(idx % 2))
+                            .expect("a Majorana index cannot exceed u32::MAX")
+                    })
                     .ok_or(CoherenceError::IndexMapTooSmall)
             })
             .collect::<Result<_, _>>()?;
@@ -1251,7 +1278,10 @@ mod tests {
             groups: None,
         };
 
-        assert_eq!(op.get_support(), HashSet::from([0, 1, 3, 4, 7]));
+        // fermionic modes: Majorana index `m` belongs to mode `m / 2`
+        assert_eq!(op.get_support(), HashSet::from([0, 1, 2, 3]));
+        assert_eq!(op.get_majorana_support(), HashSet::from([0, 1, 3, 4, 7]));
+        assert_eq!(op.max_mode(), op.get_support().into_iter().max());
     }
 
     #[test]
@@ -1263,18 +1293,32 @@ mod tests {
             groups: None,
         };
 
-        let permutation = vec![4, 2, 5, 3];
+        // mode 0 -> 2 and mode 1 -> 0: both Majorana operators of a mode move together
+        let permutation = vec![2, 0];
 
         let relabeled = op.relabel_modes(permutation).ok();
 
         let expected = MajoranaOperator {
             coeffs: vec![Complex64::new(1.0, 0.0), Complex64::new(1.0, 0.0)],
-            modes: vec![4, 2, 4, 4, 5, 3],
+            modes: vec![4, 5, 4, 4, 0, 1],
             boundaries: vec![0, 2, 6],
             groups: None,
         };
 
         assert_eq!(relabeled, Some(expected));
+    }
+
+    #[test]
+    #[should_panic(expected = "a Majorana index cannot exceed u32::MAX")]
+    fn test_relabel_modes_unrepresentable_target_panics() {
+        let op = MajoranaOperator {
+            coeffs: vec![Complex64::new(1.0, 0.0)],
+            modes: vec![1],
+            boundaries: vec![0, 1],
+            groups: None,
+        };
+
+        let _ = op.relabel_modes(vec![1 << 31]);
     }
 
     #[test]
@@ -1286,7 +1330,7 @@ mod tests {
             groups: None,
         };
 
-        let permutation = vec![4, 4, 2, 3];
+        let permutation = vec![1, 1];
 
         let relabeled = op.relabel_modes(permutation);
 
@@ -1302,7 +1346,8 @@ mod tests {
             groups: None,
         };
 
-        let permutation = vec![4, 2, 5];
+        // one entry per fermionic mode is needed, and the operator acts on modes 0 and 1
+        let permutation = vec![1];
 
         let relabeled = op.relabel_modes(permutation);
 
@@ -1569,13 +1614,13 @@ mod tests {
             groups: Some(vec![0, 1]),
         };
 
-        let relabeled = op.relabel_modes(vec![3, 2, 1, 0]).unwrap();
+        let relabeled = op.relabel_modes(vec![1, 0]).unwrap();
 
         assert_eq!(
             relabeled,
             MajoranaOperator {
                 coeffs: vec![Complex64::new(1.0, 0.0), Complex64::new(2.0, 0.0)],
-                modes: vec![3, 2, 1, 0],
+                modes: vec![2, 3, 0, 1],
                 boundaries: vec![0, 2, 4],
                 groups: Some(vec![0, 1]),
             }

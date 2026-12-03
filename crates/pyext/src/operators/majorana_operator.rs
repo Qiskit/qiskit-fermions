@@ -315,6 +315,7 @@ crate::declare_operator_iters!(
 ///
 ///    is_hermitian
 ///    get_support
+///    get_majorana_support
 ///    max_rank
 ///    min_num_modes
 ///    is_even
@@ -470,7 +471,11 @@ impl PyMajoranaOperator {
         self.inner.boundaries().to_vec()
     }
 
-    /// Returns the set of mode indices which this operator acts upon.
+    /// Returns the set of fermionic modes which this operator acts upon.
+    ///
+    /// Majorana index ``m`` belongs to fermionic mode ``m // 2``, so this reports fermionic modes
+    /// (consistently with :meth:`min_num_modes` and :meth:`relabel_modes`), not Majorana indices.
+    /// Use :meth:`get_majorana_support` for the Majorana indices themselves.
     ///
     /// .. doctest::
     ///
@@ -481,20 +486,41 @@ impl PyMajoranaOperator {
     ///     ...         (1, 3, 4, 7): 1,
     ///     ...     }
     ///     ... )
-    ///     >>> assert op.get_support() == {0, 1, 3, 4, 7}
+    ///     >>> assert op.get_support() == {0, 1, 2, 3}
     ///
     /// Returns:
-    ///     The set of mode indices which this operator acts upon.
+    ///     The set of fermionic modes which this operator acts upon.
     fn get_support(&self) -> HashSet<u32> {
         self.inner.get_support()
+    }
+
+    /// Returns the set of Majorana indices which this operator acts upon.
+    ///
+    /// Unlike :meth:`get_support`, which reports fermionic modes, this reports the Majorana
+    /// indices themselves.
+    ///
+    /// .. doctest::
+    ///
+    ///     >>> from qiskit_fermions.operators import MajoranaOperator
+    ///     >>> op = MajoranaOperator.from_dict(
+    ///     ...     {
+    ///     ...         (0, 4): 1,
+    ///     ...         (1, 3, 4, 7): 1,
+    ///     ...     }
+    ///     ... )
+    ///     >>> assert op.get_majorana_support() == {0, 1, 3, 4, 7}
+    ///
+    /// Returns:
+    ///     The set of Majorana indices which this operator acts upon.
+    fn get_majorana_support(&self) -> HashSet<u32> {
+        self.inner.get_majorana_support()
     }
 
     /// Returns the smallest number of fermionic modes that can host this operator.
     ///
     /// Majorana index ``m`` belongs to fermionic mode ``m // 2``, so this is ``max_index // 2 + 1``
     /// and counts fermionic modes (which is what determines, for example, the number of qubits a
-    /// mapping requires), not Majorana indices. Unlike :meth:`get_support`, it is therefore not
-    /// expressed in the Majorana indices themselves.
+    /// mapping requires), not Majorana indices.
     ///
     /// .. doctest::
     ///
@@ -1063,7 +1089,14 @@ impl PyMajoranaOperator {
         self.inner.is_even()
     }
 
-    /// Returns a new operator with relabeled modes.
+    /// Returns a new operator with relabeled fermionic modes.
+    ///
+    /// The permutation acts on fermionic modes, not on Majorana indices: relabeling mode ``k`` to
+    /// ``p`` moves both of its Majorana operators together, sending :math:`\gamma_k` to
+    /// :math:`\gamma_p` and :math:`\gamma'_k` to :math:`\gamma'_p` (that is, Majorana index ``2k``
+    /// to ``2p`` and ``2k + 1`` to ``2p + 1``). A permutation of individual Majorana operators that
+    /// splits such a pair is not a relabeling of modes but a Bogoliubov transformation, which this
+    /// method does not perform.
     ///
     /// .. doctest::
     ///
@@ -1072,24 +1105,24 @@ impl PyMajoranaOperator {
     ///     ...     (0, 1): 1,
     ///     ...     (0, 1, 2, 3): 1,
     ///     ... })
-    ///     >>> permutation = [5, 6, 4, 3]
+    ///     >>> permutation = [2, 0]
     ///     >>> relabeled = op.relabel_modes(permutation)
     ///     >>> print(format(relabeled))
-    ///       1.000000e0 +0.000000e0j * (γ'2 γ3)
-    ///       1.000000e0 +0.000000e0j * (γ'2 γ3 γ2 γ'1)
+    ///       1.000000e0 +0.000000e0j * (γ2 γ'2)
+    ///       1.000000e0 +0.000000e0j * (γ2 γ'2 γ0 γ'0)
     ///
     /// Args:
-    ///     permutation: the index permutation list. Mode ``i`` is relabeled to ``permutation[i]``,
-    ///         so the list must contain no duplicate entries and must be long enough to index every
-    ///         mode the operator acts upon (its length must exceed the operator's largest mode
-    ///         index).
+    ///     permutation: the index permutation list. Fermionic mode ``i`` is relabeled to
+    ///         ``permutation[i]``, so the list must contain no duplicate entries and must be long
+    ///         enough to index every fermionic mode the operator acts upon (its length must be at
+    ///         least :meth:`min_num_modes`).
     ///
     /// Returns:
     ///     A new operator with its modes relabeled.
     ///
     /// Raises:
     ///     ValueError: if ``permutation`` contains duplicate entries, or is too short to relabel
-    ///         some mode the operator acts upon.
+    ///         some fermionic mode the operator acts upon.
     fn relabel_modes(&self, permutation: Vec<u32>) -> PyResult<Self> {
         self.inner
             .relabel_modes(permutation)

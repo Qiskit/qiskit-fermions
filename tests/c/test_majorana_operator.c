@@ -114,29 +114,43 @@ static int test_min_num_modes(void) {
 }
 
 static int test_get_support(void) {
-    // Two terms deliberately share mode 2, and the modes are supplied out of order, so the
-    // test covers both de-duplication and the ascending-order guarantee.
-    uint32_t modes[3] = {2, 0, 2};
+    // Majorana indices 3 and 2 both belong to fermionic mode 1, and the indices are supplied out of
+    // order, so the test covers de-duplication, the ascending-order guarantee and the halving.
+    uint32_t modes[3] = {3, 0, 2};
     QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
     uint32_t boundaries[3] = {0, 2, 3};
     QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
 
     bool passed_all = true;
 
+    // fermionic modes
     uint32_t num_support = qf_maj_op_num_support(op);
     passed_all = passed_all && (num_support == 2);
 
     uint32_t support_out[2];
     qf_maj_op_get_support(op, support_out);
 
-    uint32_t expected[2] = {0, 2};
-    for (uint32_t i = 0; i < num_support; i++) {
+    uint32_t expected[2] = {0, 1};
+    for (uint32_t i = 0; i < num_support && i < 2; i++) {
         passed_all = passed_all && (support_out[i] == expected[i]);
+    }
+
+    // Majorana indices
+    uint32_t num_maj_support = qf_maj_op_num_majorana_support(op);
+    passed_all = passed_all && (num_maj_support == 3);
+
+    uint32_t maj_support_out[3];
+    qf_maj_op_get_majorana_support(op, maj_support_out);
+
+    uint32_t maj_expected[3] = {0, 2, 3};
+    for (uint32_t i = 0; i < num_maj_support && i < 3; i++) {
+        passed_all = passed_all && (maj_support_out[i] == maj_expected[i]);
     }
 
     // An operator without terms has an empty support, so the buffer is never written to.
     QfMajoranaOperator *empty = qf_maj_op_zero();
     passed_all = passed_all && (qf_maj_op_num_support(empty) == 0);
+    passed_all = passed_all && (qf_maj_op_num_majorana_support(empty) == 0);
 
     qf_maj_op_free(op);
     qf_maj_op_free(empty);
@@ -646,9 +660,10 @@ static int test_relabel_modes(void) {
     uint32_t modes2[4] = {0, 0, 2, 3};
     qf_maj_op_add_term(op, 4, modes2, &coeff);
 
-    uint32_t permutation[4] = {4, 2, 5, 3};
+    // one entry per fermionic mode: mode 0 -> 2 and mode 1 -> 0
+    uint32_t permutation[2] = {2, 0};
 
-    QfExitCode exit = qf_maj_op_relabel_modes(op, 4, permutation);
+    QfExitCode exit = qf_maj_op_relabel_modes(op, 2, permutation);
 
     if (exit != QfExitCode_Success) {
         qf_maj_op_free(op);
@@ -657,7 +672,7 @@ static int test_relabel_modes(void) {
 
     uint64_t num_terms = 2;
     uint64_t num_modes = 6;
-    uint32_t modes_exp[6] = {4, 2, 4, 4, 5, 3};
+    uint32_t modes_exp[6] = {4, 5, 4, 4, 0, 1};
     QkComplex64 coeffs_exp[2] = {{1.0, 0.0}, {1.0, 0.0}};
     uint32_t boundaries_exp[3] = {0, 2, 6};
     QfMajoranaOperator *expected =
@@ -682,9 +697,9 @@ static int test_relabel_modes_duplicate_err(void) {
     uint32_t modes2[4] = {0, 0, 2, 3};
     qf_maj_op_add_term(op, 4, modes2, &coeff);
 
-    uint32_t permutation[4] = {4, 4, 5, 3};
+    uint32_t permutation[2] = {1, 1};
 
-    QfExitCode exit = qf_maj_op_relabel_modes(op, 4, permutation);
+    QfExitCode exit = qf_maj_op_relabel_modes(op, 2, permutation);
 
     qf_maj_op_free(op);
 
@@ -699,9 +714,10 @@ static int test_relabel_modes_too_small_err(void) {
     uint32_t modes2[4] = {0, 0, 2, 3};
     qf_maj_op_add_term(op, 4, modes2, &coeff);
 
-    uint32_t permutation[4] = {4, 2, 5};
+    // the operator acts on fermionic modes 0 and 1, so one entry is too few
+    uint32_t permutation[1] = {1};
 
-    QfExitCode exit = qf_maj_op_relabel_modes(op, 3, permutation);
+    QfExitCode exit = qf_maj_op_relabel_modes(op, 1, permutation);
 
     qf_maj_op_free(op);
 

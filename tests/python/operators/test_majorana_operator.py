@@ -15,6 +15,7 @@ import pickle
 
 import numpy as np
 import pytest
+from qiskit_fermions.mappers.library import fermion_operator
 from qiskit_fermions.operators import MajoranaOperator, gamma
 from qiskit_fermions.operators.library import anti_commutator, commutator
 
@@ -69,13 +70,20 @@ class TestMajoranaOperator(OperatorContractTests):
     def test_get_support(self):
         cls = self.get_class()
         op = cls.from_dict({(0, 4): 1, (1, 3, 4, 7): 1})
-        assert op.get_support() == {0, 1, 3, 4, 7}
+        # fermionic modes: Majorana index `m` belongs to mode `m // 2`
+        assert op.get_support() == {0, 1, 2, 3}
+
+    def test_get_majorana_support(self):
+        cls = self.get_class()
+        op = cls.from_dict({(0, 4): 1, (1, 3, 4, 7): 1})
+        assert op.get_majorana_support() == {0, 1, 3, 4, 7}
+        assert cls.zero().get_majorana_support() == set()
 
     def test_min_num_modes(self):
         cls = self.get_class()
         op = cls.from_dict({(0, 4): 1, (1, 3, 4, 7): 1})
         # Majorana index 7 belongs to fermionic mode 3
-        assert op.min_num_modes() == max(op.get_support()) // 2 + 1 == 4
+        assert op.min_num_modes() == max(op.get_support()) + 1 == 4
         assert cls.from_dict({(6,): 1}).min_num_modes() == 4
         assert cls.from_dict({(7,): 1}).min_num_modes() == 4
         assert cls.zero().min_num_modes() == 0
@@ -432,23 +440,33 @@ class TestMajoranaOperator(OperatorContractTests):
         op = cls.from_dict({(0, 1): 1, (0, 0, 2, 3): 1})
 
         with subtests.test("valid"):
-            permutation = [4, 2, 5, 3]
+            # one entry per fermionic mode: mode 0 -> 2 and mode 1 -> 0, moving both Majorana
+            # operators of a mode together
+            permutation = [2, 0]
             relabeled = op.relabel_modes(permutation)
-            expected = cls.from_dict({(4, 2): 1, (4, 4, 5, 3): 1})
+            expected = cls.from_dict({(4, 5): 1, (4, 4, 0, 1): 1})
             assert relabeled.equiv(expected)
+
+        with subtests.test("agrees with the fermionic image"):
+            # relabeling commutes with the conversion to a `FermionOperator`
+            permutation = [2, 0, 1]
+            lhs = fermion_operator(op.relabel_modes(permutation))
+            rhs = fermion_operator(op).relabel_modes(permutation)
+            assert lhs.equiv(rhs)
 
         with (
             subtests.test("duplicate indices"),
             pytest.raises(ValueError, match="duplicate indices"),
         ):
-            permutation = [4, 4, 5, 3]
+            permutation = [1, 1]
             op.relabel_modes(permutation)
 
         with (
             subtests.test("index map too small"),
             pytest.raises(ValueError, match="does not account for the entire length"),
         ):
-            permutation = [4, 2, 5]
+            # the operator acts on fermionic modes 0 and 1
+            permutation = [1]
             op.relabel_modes(permutation)
 
     def test_split_out_groups(self, subtests):

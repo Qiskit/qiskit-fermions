@@ -13,6 +13,7 @@
 use crate::exit_codes::ExitCode;
 use crate::operators::leak_edges;
 use crate::pointers::{const_ptr_as_ref, mut_ptr_as_ref, slice_from_ptr};
+use std::collections::HashSet;
 
 use num_complex::Complex64;
 use qiskit_fermions_core::operators::majorana_operator::MajoranaOperator;
@@ -255,11 +256,11 @@ pub unsafe extern "C" fn qf_maj_op_get_boundaries(
 
 /// @ingroup qf_maj_op
 ///
-/// @brief Gets the size of the support of an operator.
+/// @brief Gets the size of the support of an operator, counted in fermionic modes.
 ///
 /// @param op A pointer to the Majorana operator whose support size to get.
 ///
-/// @return The number of distinct mode indices acted upon by the operator.
+/// @return The number of distinct fermionic modes acted upon by the operator.
 ///
 /// @rst
 ///
@@ -272,7 +273,7 @@ pub unsafe extern "C" fn qf_maj_op_get_boundaries(
 /// .. code-block:: c
 ///     :linenos:
 ///
-///     uint32_t modes[3] = {2, 0, 2};
+///     uint32_t modes[3] = {0, 3, 2};
 ///     QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
 ///     uint32_t boundaries[3] = {0, 2, 3};
 ///     QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
@@ -295,7 +296,7 @@ pub unsafe extern "C" fn qf_maj_op_num_support(op: *const MajoranaOperator) -> u
 
 /// @ingroup qf_maj_op
 ///
-/// @brief Gets the support of an operator, i.e. the Majorana mode indices acted upon by the operator.
+/// @brief Gets the support of an operator, i.e. the fermionic modes acted upon by the operator.
 ///
 /// @param op A pointer to the Majorana operator whose support to get.
 /// @param support_out A pointer to the integer array into which to write the support. It must be
@@ -303,7 +304,7 @@ pub unsafe extern "C" fn qf_maj_op_num_support(op: *const MajoranaOperator) -> u
 ///
 /// @rst
 ///
-/// The indices are written in **ascending** order, and every index appears exactly once no matter
+/// The modes are written in **ascending** order, and every mode appears exactly once no matter
 /// how many terms act upon it.
 ///
 /// .. note::
@@ -311,11 +312,10 @@ pub unsafe extern "C" fn qf_maj_op_num_support(op: *const MajoranaOperator) -> u
 ///    computed on demand rather than stored, so the caller provides the output buffer. Query its
 ///    required length with :c:func:`qf_maj_op_num_support` first.
 ///
-///
 /// .. note::
-///    These are the *Majorana* mode indices, not the fermionic ones: they are not divided
-///    by two. A Majorana operator on fermionic mode ``j`` therefore reports the indices
-///    ``2 * j`` and/or ``2 * j + 1``.
+///    These are *fermionic* modes, not Majorana indices: Majorana index ``m`` belongs to fermionic
+///    mode ``m / 2``. Use :c:func:`qf_maj_op_get_majorana_support` for the Majorana indices
+///    themselves.
 ///
 /// Example
 /// -------
@@ -323,7 +323,7 @@ pub unsafe extern "C" fn qf_maj_op_num_support(op: *const MajoranaOperator) -> u
 /// .. code-block:: c
 ///     :linenos:
 ///
-///     uint32_t modes[3] = {2, 0, 2};
+///     uint32_t modes[3] = {0, 3, 2};
 ///     QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
 ///     uint32_t boundaries[3] = {0, 2, 3};
 ///     QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
@@ -334,7 +334,7 @@ pub unsafe extern "C" fn qf_maj_op_num_support(op: *const MajoranaOperator) -> u
 ///     qf_maj_op_get_support(op, support_out);
 ///
 ///     assert(support_out[0] == 0);
-///     assert(support_out[1] == 2);
+///     assert(support_out[1] == 1);
 ///
 ///     free(support_out);
 ///
@@ -344,14 +344,120 @@ pub unsafe extern "C" fn qf_maj_op_get_support(op: *const MajoranaOperator, supp
     // SAFETY: Per documentation, the pointer is non-null and aligned.
     let op = unsafe { const_ptr_as_ref(op) };
 
-    // The support is gathered into a `HashSet`, whose iteration order is not reproducible. Sorting
-    // makes the output deterministic, which is what lets a caller index into it meaningfully.
-    let mut support: Vec<u32> = op.get_support().into_iter().collect();
-    support.sort_unstable();
+    // SAFETY: Per documentation, `support_out` is sized to hold the whole support.
+    unsafe { write_sorted(op.get_support(), support_out) };
+}
 
-    for (i, mode) in support.iter().enumerate() {
-        // SAFETY: Per documentation, `support_out` is sized to hold the whole support.
-        unsafe { support_out.add(i).write(*mode) };
+/// @ingroup qf_maj_op
+///
+/// @brief Gets the size of the Majorana support of an operator.
+///
+/// @param op A pointer to the Majorana operator whose Majorana support size to get.
+///
+/// @return The number of distinct Majorana indices acted upon by the operator.
+///
+/// @rst
+///
+/// Use this to size the output buffer of :c:func:`qf_maj_op_get_majorana_support`, which does not
+/// report a length of its own.
+///
+/// Example
+/// -------
+///
+/// .. code-block:: c
+///     :linenos:
+///
+///     uint32_t modes[3] = {0, 3, 2};
+///     QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
+///     uint32_t boundaries[3] = {0, 2, 3};
+///     QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
+///
+///     uint32_t num_support = qf_maj_op_num_majorana_support(op);
+///
+///     assert(num_support == 3);
+///
+/// @endrst
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn qf_maj_op_num_majorana_support(op: *const MajoranaOperator) -> u32 {
+    // SAFETY: Per documentation, the pointer is non-null and aligned.
+    let op = unsafe { const_ptr_as_ref(op) };
+
+    op.get_majorana_support()
+        .len()
+        .try_into()
+        .expect("the number of distinct Majorana indices cannot exceed u32::MAX")
+}
+
+/// @ingroup qf_maj_op
+///
+/// @brief Gets the Majorana support of an operator, i.e. the Majorana indices acted upon by it.
+///
+/// @param op A pointer to the Majorana operator whose Majorana support to get.
+/// @param support_out A pointer to the integer array into which to write the support. It must be
+///     sized to at least :c:func:`qf_maj_op_num_majorana_support` elements.
+///
+/// @rst
+///
+/// The indices are written in **ascending** order, and every index appears exactly once no matter
+/// how many terms act upon it. Unlike :c:func:`qf_maj_op_get_support`, these are the Majorana
+/// indices themselves, not divided by two: an operator on fermionic mode ``j`` reports the indices
+/// ``2 * j`` and/or ``2 * j + 1``.
+///
+/// .. note::
+///    Unlike the other getters, this does not hand out a pointer into the operator: the support is
+///    computed on demand rather than stored, so the caller provides the output buffer. Query its
+///    required length with :c:func:`qf_maj_op_num_majorana_support` first.
+///
+/// Example
+/// -------
+///
+/// .. code-block:: c
+///     :linenos:
+///
+///     uint32_t modes[3] = {0, 3, 2};
+///     QkComplex64 coeffs[2] = {{1.0, 0.0}, {1.0, 0.0}};
+///     uint32_t boundaries[3] = {0, 2, 3};
+///     QfMajoranaOperator *op = qf_maj_op_new(2, 3, coeffs, modes, boundaries);
+///
+///     uint32_t num_support = qf_maj_op_num_majorana_support(op);
+///     uint32_t *support_out = malloc(num_support * sizeof(uint32_t));
+///
+///     qf_maj_op_get_majorana_support(op, support_out);
+///
+///     assert(support_out[0] == 0);
+///     assert(support_out[1] == 2);
+///     assert(support_out[2] == 3);
+///
+///     free(support_out);
+///
+/// @endrst
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn qf_maj_op_get_majorana_support(
+    op: *const MajoranaOperator,
+    support_out: *mut u32,
+) {
+    // SAFETY: Per documentation, the pointer is non-null and aligned.
+    let op = unsafe { const_ptr_as_ref(op) };
+
+    // SAFETY: Per documentation, `support_out` is sized to hold the whole support.
+    unsafe { write_sorted(op.get_majorana_support(), support_out) };
+}
+
+/// Writes `indices` into `out` in ascending order.
+///
+/// The indices are gathered into a `HashSet`, whose iteration order is not reproducible. Sorting
+/// makes the output deterministic, which is what lets a caller index into it meaningfully.
+///
+/// # Safety
+///
+/// `out` must be valid for writing `indices.len()` elements.
+unsafe fn write_sorted(indices: HashSet<u32>, out: *mut u32) {
+    let mut sorted: Vec<u32> = indices.into_iter().collect();
+    sorted.sort_unstable();
+
+    for (i, index) in sorted.iter().enumerate() {
+        // SAFETY: Per the contract of this function, `out` holds `indices.len()` elements.
+        unsafe { out.add(i).write(*index) };
     }
 }
 
@@ -1503,11 +1609,11 @@ pub unsafe extern "C" fn qf_maj_op_num_terms(op: *const MajoranaOperator) -> usi
 
 /// @ingroup qf_maj_op
 ///
-/// @brief Relabels the modes of the provided operator.
+/// @brief Relabels the fermionic modes of the provided operator.
 ///
 /// @param op A pointer to the Majorana operator.
-/// @param num_modes The number of mode indices in the provided permutation list.
-/// @param permutation The index permutation list.
+/// @param num_modes The number of fermionic modes in the provided permutation list.
+/// @param permutation The index permutation list, with one entry per fermionic mode.
 ///
 /// @return An exit code.
 /// * ``QfExitCode_Success`` upon success
@@ -1515,6 +1621,11 @@ pub unsafe extern "C" fn qf_maj_op_num_terms(op: *const MajoranaOperator) -> usi
 /// * ``QfExitCode_IndexError`` for any other index errors, such as invalid indices.
 ///
 /// @rst
+///
+/// Fermionic mode ``k`` is relabeled to ``p = permutation[k]``, which moves both of its Majorana
+/// operators together: Majorana index ``2 * k`` becomes ``2 * p`` and ``2 * k + 1`` becomes
+/// ``2 * p + 1``. The permutation therefore needs at least :c:func:`qf_maj_op_min_num_modes`
+/// entries.
 ///
 /// Example
 /// -------
@@ -1527,9 +1638,9 @@ pub unsafe extern "C" fn qf_maj_op_num_terms(op: *const MajoranaOperator) -> usi
 ///     QkComplex64 coeff = {1.0, 0.0};
 ///     qf_maj_op_add_term(op, 4, modes, &coeff);
 ///
-///     uint32_t permutation[4] = {3, 2, 1, 0};
+///     uint32_t permutation[2] = {1, 0};
 ///
-///     QfExitCode exit = qf_maj_op_relabel_modes(op, 4, permutation);
+///     QfExitCode exit = qf_maj_op_relabel_modes(op, 2, permutation);
 ///
 ///     assert(exit == QfExitCode_Success);
 ///
