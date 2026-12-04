@@ -340,9 +340,8 @@ class RelabelModes(FermionicDAGCircuitPass):
                 raise NotImplementedError(
                     "The optimization model defined by build_excitation_span_minimization_model "
                     "assumes fermionic mode excitations defined in terms of `FermionOperator` "
-                    "instances. Handling time evolution gates of operators of type {} is not "
-                    "implemented.",
-                    type(hamil),
+                    "instances. Handling time evolution gates of operators of type "
+                    f"{type(hamil).__name__} is not implemented."
                 )
 
             # The operator's mode indices are local to the gate: a synthesis method narrows each
