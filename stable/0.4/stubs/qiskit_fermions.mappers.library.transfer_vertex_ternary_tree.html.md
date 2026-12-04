@@ -2,7 +2,7 @@
 
 ### transfer_vertex_ternary_tree(op, encoding, num_qubits)
 
-Map a [`TransferVertexOperator`](qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator) to a `SparseObservable` under
+Map a [`TransferVertexOperator`](qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under
 a ternary-tree encoding.
 
 * **Parameters:**

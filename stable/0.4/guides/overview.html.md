@@ -46,7 +46,7 @@ These guides provide you with concrete examples for different specific use cases
 
 ## Transpiling fermionic circuits
 
-Guides explaining how a [`FermionicCircuit`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) becomes a `QuantumCircuit`.
+Guides explaining how a [`FermionicCircuit`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) becomes a [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit).
 
 - [Transpile fermionic circuits](transpilation.html.md#transpilation-explanation)
 - [Synthesize an Evolution gate in fermionic space](fermionic_synthesis.html.md#fermionic-synthesis-explanation)

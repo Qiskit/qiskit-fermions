@@ -4,10 +4,10 @@
 
 Sets the user-provided [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout) in the transpiler.
 
-Bases: `GenericPass`[`DAGCircuit`, `DAGCircuit`]
+Bases: [`GenericPass`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.GenericPass)[[`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit), [`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)]
 
 This pass simply populates the `f2q_layout` field of the
-`property_set`, with the value of [`layout`](#qiskit_fermions.transpiler.passes.CustomF2QLayout.layout).
+[`property_set`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState#property_set), with the value of [`layout`](#qiskit_fermions.transpiler.passes.CustomF2QLayout.layout).
 
 #### NOTE
 It is the user’s responsibility to ensure that subsequently used transpilation passes (and
@@ -24,7 +24,7 @@ Initializing this transpiler pass can be done with the arguments listed below.
 #### layout *: [F2QLayout](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout)*
 
 The user-provided mapping of [`FermionicRegister`](qiskit_fermions.circuit.FermionicRegister.html.md#qiskit_fermions.circuit.FermionicRegister) to
-`QuantumRegister`.
+[`QuantumRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister).
 
 ### Methods
 
@@ -33,12 +33,12 @@ The user-provided mapping of [`FermionicRegister`](qiskit_fermions.circuit.Fermi
 Runs this analysis pass.
 
 * **Parameters:**
-  **dag** (*DAGCircuit*) – the DAG circuit representation of a [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit).
+  **dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)) – the DAG circuit representation of a [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit).
 * **Returns:**
   The unchanged input. But the `property_set` of this transpilation pipeline will
   be updated.
 * **Return type:**
-  *DAGCircuit*
+  [*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
 
 ### Inherited Methods
 
@@ -48,12 +48,12 @@ Execute optimization task for input Qiskit IR.
 
 * **Parameters:**
   * **passmanager_ir** (*IR*) – Qiskit IR to optimize.
-  * **state** (*PassManagerState*) – State associated with workflow execution by the pass manager itself.
-  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[**Task* *,* *IR_OUT* *,* *PropertySet* *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – A callback function which is called per execution of optimization task.
+  * **state** ([*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)) – State associated with workflow execution by the pass manager itself.
+  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[*[*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *,* *IR_OUT* *,* [*PropertySet*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet) *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – A callback function which is called per execution of optimization task.
 * **Returns:**
   Optimized Qiskit IR and state of the workflow.
 * **Return type:**
-  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*IR_OUT*, *PassManagerState*]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*IR_OUT*, [*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)]
 
 #### name()
 
@@ -67,9 +67,9 @@ Name of the pass.
 Update workflow status.
 
 * **Parameters:**
-  * **state** (*PassManagerState*) – Pass manager state to update.
+  * **state** ([*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)) – Pass manager state to update.
   * **run_state** (*RunState*) – Completion status of current task.
 * **Returns:**
   Updated pass manager state.
 * **Return type:**
-  *PassManagerState*
+  [*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)

@@ -90,7 +90,7 @@ Returns the inverse of this gate, whose unitary is $U^\dagger$.
 
 * **Parameters:**
   **annotated** ([*bool*](https://docs.python.org/3/builtins/functions.html#bool)) – ignored. The inverse of this gate is another [`OrbitalRotation`](#qiskit_fermions.circuit.library.OrbitalRotation), so it
-  never needs to be an `AnnotatedOperation`.
+  never needs to be an [`AnnotatedOperation`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.AnnotatedOperation).
 * **Returns:**
   An [`OrbitalRotation`](#qiskit_fermions.circuit.library.OrbitalRotation) gate with the adjoint unitary and the same synthesis.
 * **Return type:**

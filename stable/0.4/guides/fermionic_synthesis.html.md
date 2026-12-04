@@ -12,7 +12,7 @@ fermionic gates. Both sides of the rewrite stay in fermionic space, which is wha
 from the fermion-to-qubit synthesis that follows: the operator’s
 [`groups`](../stubs/qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait.groups) (see [Group operator terms: use the operator structure](grouping.html.md#grouping-explanation)) survive
 it, whereas a fermion-to-qubit mapping returns a
-`SparseObservable`, which has no concept of grouping.
+[`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable), which has no concept of grouping.
 
 Two knobs select the method. `Evolution.synthesis` sets it on one gate, and the
 [`F2FSynthesis`](../stubs/qiskit_fermions.transpiler.passes.F2FSynthesis.html.md#qiskit_fermions.transpiler.passes.F2FSynthesis) transpiler pass sets it across a whole circuit. Both take an
@@ -103,7 +103,7 @@ False
 
 Such a factor is a valid fermionic operator, and this package will build the gate for it, so nothing
 complains until the mapped operator reaches
-`PauliEvolutionGate`, which requires real coefficients and raises
+[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), which requires real coefficients and raises
 `ValueError: Operator contains complex coefficients, which are not supported`. Checking the
 grouping up front turns that late failure into an answer available before any circuit is built.
 
@@ -183,7 +183,7 @@ factors it emits are `atomic` and so carry no definition of their own.
 
 #### NOTE
 Pass `apply=False` to only *select* the method and leave the expansion to something else, such
-as Qiskit’s `Decompose` (naming the gate as
+as Qiskit’s [`Decompose`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.Decompose) (naming the gate as
 `Decompose("Evolution")` restricts it to the evolutions, leaving the other fermionic gates to
 their own synthesis plugins).
 
@@ -325,7 +325,7 @@ that concrete, since number operators commute with each other:
 Both circuits are exact, so the second spends 80% more entangling gates for nothing. The diagonal
 Coulomb operators of a [`UCJ`](../stubs/qiskit_fermions.circuit.library.UCJ.html.md#qiskit_fermions.circuit.library.UCJ) have this shape, which is why
 [`F2FSynthesis.filter`](../stubs/qiskit_fermions.transpiler.passes.F2FSynthesis.html.md#qiskit_fermions.transpiler.passes.F2FSynthesis.filter) exists: it takes a predicate over the
-`DAGOpNode` and leaves the rejected gates untouched, so one pass can raise
+[`DAGOpNode`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode) and leaves the rejected gates untouched, so one pass can raise
 the order on the gates that benefit and leave the rest at first order.
 
 A circuit holding both kinds of evolution shows what that saves. The predicate below accepts a gate

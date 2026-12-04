@@ -2,11 +2,11 @@
 
 ### transfer_vertex_jordan_wigner(op, num_qubits)
 
-Map a [`TransferVertexOperator`](qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator) to a `SparseObservable` under
+Map a [`TransferVertexOperator`](qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under
 the Jordan-Wigner transformation. <sup>[1](#id3)</sup>
 
 Fermionic mode $j$ is mapped to qubit $j$ of the resulting
-`SparseObservable`, following Qiskit’s little-endian qubit ordering.
+[`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable), following Qiskit’s little-endian qubit ordering.
 
 * **Parameters:**
   * **op** – the transfer-vertex operator to map.
@@ -15,7 +15,7 @@ Fermionic mode $j$ is mapped to qubit $j$ of the resulting
     identity).
 * **Returns:**
   The mapped qubit operator. The result is not guaranteed to be fully simplified; call
-  `simplify()` to combine any remaining duplicate
+  [`simplify()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#simplify) to combine any remaining duplicate
   terms. Duplicates are merged as the result is assembled, to bound the memory required, so
   the exact number of terms returned may vary with the number of threads used. This does not
   affect the operator that the result represents.

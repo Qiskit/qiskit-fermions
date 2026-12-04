@@ -2,7 +2,7 @@
 
 ### edge_vertex_ternary_tree(op, encoding, num_qubits)
 
-Map an [`EdgeVertexOperator`](qiskit_fermions.operators.EdgeVertexOperator.html.md#qiskit_fermions.operators.EdgeVertexOperator) to a `SparseObservable` under a
+Map an [`EdgeVertexOperator`](qiskit_fermions.operators.EdgeVertexOperator.html.md#qiskit_fermions.operators.EdgeVertexOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under a
 ternary-tree encoding.
 
 #### NOTE

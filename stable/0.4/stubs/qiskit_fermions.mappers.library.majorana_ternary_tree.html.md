@@ -2,7 +2,7 @@
 
 ### majorana_ternary_tree(op, encoding, num_qubits)
 
-Map a [`MajoranaOperator`](qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator) to a `SparseObservable` under a
+Map a [`MajoranaOperator`](qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator) to a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) under a
 ternary-tree encoding.
 
 Each Majorana operator’s image is a single Pauli string, whatever the tree, so a term that is a

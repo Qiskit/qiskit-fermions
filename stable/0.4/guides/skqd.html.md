@@ -238,14 +238,14 @@ why SKQD sampling works in the momentum basis and not the position basis.
 
 The SKQD reference $\lvert \psi_0 \rangle$ is the superposition of all excitations of the
 electrons closest to the Fermi level into the nearest empty momentum modes. The [SKQD](https://arxiv.org/abs/2501.09702) publication
-builds it with a hand-written network of `XXPlusYYGate`s.
+builds it with a hand-written network of [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)s.
 It looks strongly correlated (it
 has hundreds of nonzero computational-basis amplitudes), but a network of number-conserving two-mode
 rotations is a single-particle (fermionic Gaussian) operation, so the state it produces is a
 single Slater determinant. That means you can prepare it with one [`PrepareSlaterDeterminant`](../stubs/qiskit_fermions.circuit.library.PrepareSlaterDeterminant.html.md#qiskit_fermions.circuit.library.PrepareSlaterDeterminant)
 gate, given the single-particle rotation the network implements.
 
-Because each `XXPlusYYGate` acts as a Givens rotation on a
+Because each [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) acts as a Givens rotation on a
 pair of modes, that rotation can be built directly in the single-particle picture (one Givens
 matrix per gate) instead of emitting the two-qubit gates by hand. The gates form a brickwork of nearest-neighbor rotations that fans out
 from the Fermi level in expanding layers, spreading each near-Fermi electron across the empty modes
@@ -296,7 +296,7 @@ same gate is applied once on the alpha modes `0..norb` and once on the beta mode
 >>> reference_preparation = PrepareSlaterDeterminant(occupation, reference_rotation)
 ```
 
-This declarative gate replaces the hand-coded `XXPlusYYGate`
+This declarative gate replaces the hand-coded [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)
 network; the transpiler generates the Givens-rotation synthesis.
 
 ## 4. Assemble the Krylov circuits
@@ -358,7 +358,7 @@ the exact simulation in step 6, and a measurement is not a unitary operation. St
 Prefer measuring the *fermionic* circuit over the transpiled one. A fermionic measurement names the
 mode it reads, so layout and routing carry it along with the qubit that mode ended up on, and the
 sampled bitstring is indexed by mode. Measuring the transpiled circuit instead leaves you to undo
-`final_index_layout()` yourself, and silently returns
+[`final_index_layout()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.TranspileLayout#final_index_layout) yourself, and silently returns
 permuted results if you forget. This relies on the occupation-basis Jordan-Wigner encoding the
 preset uses, where each mode is carried by one qubit.
 
@@ -408,9 +408,9 @@ of the time-evolution operator.
 
 #### NOTE
 Splitting the Hamiltonian keeps these depths modest. The one-body evolution is a genuine
-orbital rotation, so it synthesizes to an `XXPlusYYGate`
+orbital rotation, so it synthesizes to an [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)
 brickwork on adjacent qubits. Each half step of the on-site interaction is a single
-`RZZGate` coupling the impurity’s two spin
+[`RZZGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.RZZGate) coupling the impurity’s two spin
 modes; the cheap term that the second-order product sandwiches around the rotation. Handing the whole
 Hamiltonian to one [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate instead would Pauli-Trotterize the one-body part term
 by term, propagating long Jordan-Wigner `Z`-strings across the (long-range) impurity-bath
@@ -469,7 +469,7 @@ Pooling the samples from all five Krylov circuits, the support is tiny: a few hu
 bitstrings out of the $\binom{8}{4}^2 = 4900$ determinants in the `(4, 4)` sector. This
 concentration, a direct consequence of the momentum-basis sparsity established in step 2, makes the subsequent classical diagonalization tractable.
 
-Plotting the counts with `qiskit.visualization.plot_histogram()` makes the sparsity visible. A few
+Plotting the counts with [`qiskit.visualization.plot_histogram()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.visualization.plot_histogram) makes the sparsity visible. A few
 configurations dominate, led by the reference determinant.
 
 ```pycon
@@ -496,7 +496,7 @@ symmetry. Configuration recovery is designed to undo the damage of hardware nois
 sampled bitstrings into the wrong particle-number sector; the sampling here is noiseless, so
 there is nothing to repair on that front.
 
-The solver consumes the sampled counts as a `BitArray`, built
+The solver consumes the sampled counts as a [`BitArray`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.primitives.BitArray), built
 directly from the pooled `counts` of step 6. Pass `num_bits` explicitly: without it, the width
 is inferred from the widest sampled bitstring, which is narrower than `2 * norb` whenever no
 sample occupies the last mode, and the solver then rejects the array. The solver diagonalizes in

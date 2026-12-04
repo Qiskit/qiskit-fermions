@@ -4,9 +4,9 @@
 
 The base class for all fermionic gates.
 
-Bases: [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction), `Gate`
+Bases: [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction), [`Gate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate)
 
-This is the unitary fermionic instruction: it adds the `Gate` interface
+This is the unitary fermionic instruction: it adds the [`Gate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate) interface
 on top of [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction), from which it inherits [`num_modes`](#qiskit_fermions.circuit.FermionicGate.num_modes). Almost every
 fermionic operation belongs here; subclass [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction) directly only for one
 that cannot be a gate, such as a measurement. As such, this class (mostly) serves as a type (for
@@ -22,7 +22,7 @@ does not break down. A gate that is [`atomic`](#qiskit_fermions.circuit.Fermioni
 Both are chosen when the gate is built and are read-only afterwards.
 
 #### CAUTION
-Since this is a subclass of `Gate` the documentation of its methods
+Since this is a subclass of [`Gate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate) the documentation of its methods
 may refer to qubits. Those references should be interpreted as referring to fermions in
 the context of instances of this subclass.
 
@@ -268,7 +268,7 @@ Copy of the instruction.
   a copy of the current instruction, with the name updated if it
   was provided
 * **Return type:**
-  qiskit.circuit.Instruction
+  [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
 
 #### inverse(annotated=False)
 
@@ -298,7 +298,7 @@ if the inverse is defined as a standard gate.
 
 #### is_parameterized()
 
-Return whether the `Instruction` contains compile-time parameters.
+Return whether the `Instruction` contains [compile-time parameters](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#circuit-compile-time-parameters).
 
 #### power(exponent, annotated=False)
 
@@ -330,7 +330,7 @@ Creates an instruction with `self` repeated $n$ times.
 * **Returns:**
   Containing the definition.
 * **Return type:**
-  qiskit.circuit.Instruction
+  [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
 * **Raises:**
   **CircuitError** – If n < 1.
 
@@ -345,7 +345,7 @@ It does not invert any gate.
   a new instruction with
   : sub-instructions reversed.
 * **Return type:**
-  qiskit.circuit.Instruction
+  [qiskit.circuit.Instruction](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Instruction)
 
 #### soft_compare(other)
 

@@ -22,7 +22,7 @@ operator type without one raises a [`TypeError`](https://docs.python.org/3/built
   * [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if `num_qubits` is too small to hold the operator’s support.
   * [**OverflowError**](https://docs.python.org/3/builtins/exceptions.html#OverflowError) – if `num_qubits` is negative or does not fit in 32 bits.
 * **Return type:**
-  *SparseObservable*
+  [*SparseObservable*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable)
 
 ```pycon
 >>> from qiskit_fermions.mappers.library import jordan_wigner

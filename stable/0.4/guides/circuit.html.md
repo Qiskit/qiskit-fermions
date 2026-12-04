@@ -238,7 +238,7 @@ total evolution time.
 [`measure_all()`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.measure_all) reads every mode out into a classical bit
 of its own, pairing mode `i` with bit `i`. Use
 [`measure()`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.measure) with your own
-`ClassicalRegister` to read out only some of them.
+[`ClassicalRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.ClassicalRegister) to read out only some of them.
 
 ```pycon
 >>> measured = trotter_step.measure_all(inplace=False)
@@ -252,14 +252,14 @@ longer be applied to a state vector, so keep an unmeasured circuit around if you
 also want to simulate it.
 
 Measuring here, rather than on the transpiled
-`QuantumCircuit`, is what keeps the sampled bitstrings easy
+[`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit), is what keeps the sampled bitstrings easy
 to read. A fermionic measurement names the mode it reads, so every stage that
 moves modes around ([`RelabelModes`](../stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md#qiskit_fermions.transpiler.passes.RelabelModes) at the fermionic level, layout and
 routing at the qubit level) carries the measurement along with it, and the
 bitstring stays indexed by the mode you asked about.
 
 #### NOTE
-Unlike `measure_all()`, no
+Unlike [`measure_all()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#measure_all), no
 [`barrier()`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.barrier) is inserted before the measurements. Call
 [`barrier()`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.barrier) yourself first if you want one there.
 
@@ -272,7 +272,7 @@ qubit and the bit is that mode’s occupation; see [`FermionicMeasure`](../stubs
 
 To implement the quantum algorithm represented by your
 [`FermionicCircuit`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) it must be transpiled to a
-`QuantumCircuit`. You can learn how to do this in the
+[`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit). You can learn how to do this in the
 [Transpile fermionic circuits](transpilation.html.md#transpilation-explanation) guide.
 
 ## Next steps

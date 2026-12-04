@@ -111,10 +111,10 @@ Qiskit 2.6.
 ### Python API Features
 
 - Added `HopEvolutionSynthesis`, a plugin for Qiskit’s
-  `HighLevelSynthesis` that synthesizes the
-  `PauliEvolutionGate` of a hop between two qubits (the image of a
+  [`HighLevelSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.HighLevelSynthesis) that synthesizes the
+  [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate) of a hop between two qubits (the image of a
   fermionic hop between adjacent modes under the Jordan-Wigner mapping) as a single
-  `XXPlusYYGate`. The gate is the exact evolution, native to
+  [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate). The gate is the exact evolution, native to
   common basis-gate sets, and cheaper in two-qubit gates than the generic synthesis. Any other
   gate is left to the next synthesis method.
 
@@ -205,10 +205,10 @@ Qiskit 2.6.
   `HopEvolutionSynthesis` ahead of the methods that its
   `hls_config` lists for `PauliEvolution`, or ahead of the default method if none is given.
   This is unconditional, in the same way that the preset has always lowered an orbital rotation
-  to `XXPlusYYGate`s: a method that the given configuration lists
+  to [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)s: a method that the given configuration lists
   (including `"default"`) only applies to what is not a hop. The given configuration is extended
   and not modified. For a hop with a complex amplitude, the
-  `XXPlusYYGate` replaces a product-formula approximation, so the
+  [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate) replaces a product-formula approximation, so the
   circuit is both shorter and exact where it was previously only accurate up to the Trotter error.
   To opt out, assemble a pipeline from the individual stages instead of using the preset.
 
@@ -250,7 +250,7 @@ Qiskit 2.6.
   encoding that can map an [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) handles the gate.
   A pipeline assembled by hand also needs the
   `HopEvolutionSynthesis` in its `qubit` stage to
-  obtain `XXPlusYYGate`s, as the Jordan-Wigner preset has.
+  obtain [`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate)s, as the Jordan-Wigner preset has.
   The `minimize_2q_gate_count` argument of the Slater plugin, the peeling of disjoint
   unit-orbitals, was removed: it has no effect any more and warns.
 
@@ -313,7 +313,7 @@ synthesis plugin is part of the preset Jordan-Wigner pass manager.
 ### Python API Features
 
 - Added [`FermionicCircuit.barrier()`](stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.barrier), which re-exposes
-  `barrier()` on the fermionic layer:
+  [`barrier()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#barrier) on the fermionic layer:
   ```default
   circuit.barrier()                                        # every mode
   circuit.barrier(circuit.register[1], circuit.register[2])
@@ -355,15 +355,15 @@ synthesis plugin is part of the preset Jordan-Wigner pass manager.
   ```
 
   Measure the [`FermionicCircuit`](stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) rather than the transpiled
-  `QuantumCircuit`: a fermionic measurement names the mode it reads, so every
+  [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit): a fermionic measurement names the mode it reads, so every
   stage that moves modes around ([`RelabelModes`](stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md#qiskit_fermions.transpiler.passes.RelabelModes), and the qubit stage’s layout and routing)
   carries the measurement with it, and the sampled bitstrings stay indexed by the original mode.
   Measuring after transpilation instead requires undoing
-  `final_index_layout()`, and the `permutation` metadata if
+  [`final_index_layout()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.TranspileLayout#final_index_layout), and the `permutation` metadata if
   [`RelabelModes`](stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md#qiskit_fermions.transpiler.passes.RelabelModes) ran, by hand.
 
   #### NOTE
-  Unlike `measure_all()`, no barrier is inserted
+  Unlike [`measure_all()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit#measure_all), no barrier is inserted
   before the measurements. Call [`barrier()`](stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.barrier) first if you want one.
 
   A measured circuit can no longer be applied to a state vector, since a measurement is not unitary,
@@ -490,7 +490,7 @@ every removed API with its replacement, and are worth reading in full before upg
 
 - How an [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate gets decomposed in fermionic space is now configurable through its
   new keyword-only `synthesis` argument, mirroring the `synthesis` argument of Qiskit’s
-  `PauliEvolutionGate`. The available methods live in the new
+  [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate). The available methods live in the new
   [`qiskit_fermions.circuit.library.synthesis`](pydoc/qiskit_fermions.circuit.library.synthesis.html.md#module-qiskit_fermions.circuit.library.synthesis) module, which provides the
   `FermionicEvolutionSynthesis` interface and its
   first-order [`FermionicLieTrotter`](stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter)
@@ -501,7 +501,7 @@ every removed API with its replacement, and are worth reading in full before upg
   is a choice, taken to obtain cheaper factors or to expose structure (such as mutually commuting
   [`groups`](stubs/qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait.groups)) that the later stage can exploit.
   Because both sides of the rewrite stay in fermionic space, that structure survives it, which is
-  what these methods can exploit and Qiskit’s `EvolutionSynthesis` cannot.
+  what these methods can exploit and Qiskit’s [`EvolutionSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.EvolutionSynthesis) cannot.
 
   The default is unchanged: leaving `synthesis` at `None` uses
   [`FermionicLieTrotter`](stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter), which reproduces exactly
@@ -606,7 +606,7 @@ every removed API with its replacement, and are worth reading in full before upg
 
   The pass expands each selected gate into the factors its method emits, so no separate expansion
   step is needed. Pass `apply=False` to only select the method and leave the expansion to
-  something else, such as Qiskit’s `Decompose`; note that a gate
+  something else, such as Qiskit’s [`Decompose`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.Decompose); note that a gate
   which is never expanded reaches the fermion-to-qubit stage whole, where it is mapped without
   `Evolution.synthesis` ever being read.
 
@@ -683,7 +683,7 @@ every removed API with its replacement, and are worth reading in full before upg
 
 - [`QDriftTrotterization`](stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html.md#qiskit_fermions.transpiler.passes.QDriftTrotterization) now records how many draws its `filter_trivial` mode discarded.
   When at least one [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate was actually filtered, the returned circuit’s
-  `metadata` carries `filter_trivial.discarded` and
+  [`metadata`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit#metadata) carries `filter_trivial.discarded` and
   `filter_trivial.emitted`, each holding one count per filtered gate in circuit order. Their
   ratio estimates the acceptance probability, which is the factor by which the filtering inflated
   the coefficients of the terms it retained. Neither field is present when no gate was filtered,
@@ -929,7 +929,7 @@ every removed API with its replacement, and are worth reading in full before upg
   for Linux](https://learn.microsoft.com/en-us/windows/wsl/).
 
   Calling a simulation entry point without ffsim installed now raises
-  `MissingOptionalLibraryError`.
+  [`MissingOptionalLibraryError`](https://quantum.cloud.ibm.com/docs/api/qiskit/exceptions#qiskit.exceptions.MissingOptionalLibraryError).
 
 - The `qiskit_fermions.linalg.fci` module has been removed along with the kernel, including its
   `FciLinearOperator` class and the `slater_determinant_statevector` and
@@ -969,7 +969,7 @@ every removed API with its replacement, and are worth reading in full before upg
 
   Since ffsim is now the gate’s input type rather than an optional accelerator, constructing a
   [`UCC`](stubs/qiskit_fermions.circuit.library.UCC.html.md#qiskit_fermions.circuit.library.UCC) requires the `ffsim` extra (`pip install "qiskit-fermions[ffsim]"`) and raises
-  `MissingOptionalLibraryError` without it. ffsim does not support
+  [`MissingOptionalLibraryError`](https://quantum.cloud.ibm.com/docs/api/qiskit/exceptions#qiskit.exceptions.MissingOptionalLibraryError) without it. ffsim does not support
   Windows, so the gate is unavailable there; use WSL.
 
 - The [`UCJ`](stubs/qiskit_fermions.circuit.library.UCJ.html.md#qiskit_fermions.circuit.library.UCJ) gate is now constructed from one of ffsim’s UCJ operators, which is its only
@@ -1000,7 +1000,7 @@ every removed API with its replacement, and are worth reading in full before upg
   Since ffsim is now the gate’s input type rather than an optional accelerator, constructing a
   [`UCJ`](stubs/qiskit_fermions.circuit.library.UCJ.html.md#qiskit_fermions.circuit.library.UCJ) requires the `ffsim` extra
   (`pip install "qiskit-fermions[ffsim]"`) and raises
-  `MissingOptionalLibraryError` without it. ffsim does not support
+  [`MissingOptionalLibraryError`](https://quantum.cloud.ibm.com/docs/api/qiskit/exceptions#qiskit.exceptions.MissingOptionalLibraryError) without it. ffsim does not support
   Windows, so the gate is unavailable there; use WSL.
 
 - Unpickling an operator whose pickled group indices do not number one per term now raises a
@@ -1081,7 +1081,7 @@ every removed API with its replacement, and are worth reading in full before upg
   The mapped operator is unchanged: canonicalization only merges duplicate terms, so the result
   represents exactly the same observable as before. It is, however, no longer guaranteed to be
   fully simplified, and the number of terms it holds may vary with the thread count. Call
-  `simplify()` (`qk_obs_canonicalize` in C) if you
+  [`simplify()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#simplify) (`qk_obs_canonicalize` in C) if you
   need every duplicate combined.
 
 - Fixed [`QDriftTrotterization`](stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html.md#qiskit_fermions.transpiler.passes.QDriftTrotterization) discarding the `Evolution.synthesis` method of the
@@ -1127,7 +1127,7 @@ every removed API with its replacement, and are worth reading in full before upg
 - `Evolution.inverse()` is now implemented directly, returning an [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) that evolves
   the same operator for the negated time and preserves the gate’s `synthesis`
   method. Previously the inherited implementation recursed through the gate’s definition and returned
-  a plain `Gate`, discarding both the operator and the synthesis method.
+  a plain [`Gate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate), discarding both the operator and the synthesis method.
 
 <a id="release-notes-0-2-0-performance-improvements"></a>
 

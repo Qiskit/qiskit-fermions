@@ -41,9 +41,9 @@ upon. These are the entry points of the `qiskit_fermions.transpiler.synthesis` g
 ## Qubit-stage synthesis
 
 The plugins above map fermionic instructions to qubit ones. The following is instead a plugin of
-Qiskit’s `HighLevelSynthesis` for the qubit stage, which recognizes
+Qiskit’s [`HighLevelSynthesis`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.HighLevelSynthesis) for the qubit stage, which recognizes
 the Jordan-Wigner image of a fermionic hop and synthesizes it exactly around a single
-`XXPlusYYGate`. The Jordan-Wigner preset registers it.
+[`XXPlusYYGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.XXPlusYYGate). The Jordan-Wigner preset registers it.
 
 ## Additional helper functions
 

@@ -4,7 +4,7 @@
 
 A transpilation pass breaking gates down into smaller ones in fermionic space.
 
-Bases: `GenericPass`[`DAGCircuit`, `DAGCircuit`]
+Bases: [`GenericPass`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.GenericPass)[[`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit), [`DAGCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)]
 
 Some gates can be rewritten into a circuit of smaller fermionic gates before they reach the
 fermion-to-qubit stage, which then maps and synthesizes those. This pass does that for the gates
@@ -87,7 +87,7 @@ restrict the pass to the gates that benefit.
 Expanding an operator that carries no [`groups`](qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait.groups)
 splits it term by term, and a lone hopping term $a^\dagger_i a_j$ is not Hermitian, so
 its exponential is not unitary. Nothing complains until the mapped operator reaches
-`PauliEvolutionGate`, which raises `ValueError: Operator
+[`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), which raises `ValueError: Operator
 contains complex coefficients, which are not supported`. Assigning conjugate-paired groups
 is what makes each factor Hermitian; see
 `groups_are_hermitian()`.
@@ -101,7 +101,7 @@ Initializing this transpiler pass can be done with the arguments listed below.
     `False`, the gate is only tagged with the plugin (unless it is atomic, which is
     never touched) and something else has to expand it later. See [`apply`](#qiskit_fermions.transpiler.passes.F2FSynthesis.apply).
   * **filter** (*Callable* *[* *[**DAGOpNode* *]* *,* [*bool*](https://docs.python.org/3/builtins/functions.html#bool) *]*  *|* *None*) – an optional predicate deciding which nodes to break down. It is called with the
-    `DAGOpNode` of a gate whose type is in [`methods`](#qiskit_fermions.transpiler.passes.F2FSynthesis.methods),
+    [`DAGOpNode`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode) of a gate whose type is in [`methods`](#qiskit_fermions.transpiler.passes.F2FSynthesis.methods),
     and the node is left untouched unless it returns `True`. If `None` (the default),
     every such node is selected.
 * **Raises:**
@@ -148,15 +148,15 @@ equivalent gate merely carrying the plugin. All other nodes are left untouched. 
 is modified in place.
 
 * **Parameters:**
-  **dag** (*DAGCircuit*) – the input circuit with fermion-based instructions. Only
-  `DAGOpNode` with [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate) instances as their
-  `op` are supported, plus
+  **dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)) – the input circuit with fermion-based instructions. Only
+  [`DAGOpNode`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode) with [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate) instances as their
+  [`op`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode#op) are supported, plus
   `Barrier` and [`FermionicMeasure`](qiskit_fermions.circuit.library.FermionicMeasure.html.md#qiskit_fermions.circuit.library.FermionicMeasure), which are
   carried through untouched (a measurement keeps the classical bit it writes into).
 * **Returns:**
   The output circuit which is still acting on a fermionic register.
 * **Return type:**
-  *DAGCircuit*
+  [*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)
 
 ### Inherited Methods
 
@@ -166,12 +166,12 @@ Execute optimization task for input Qiskit IR.
 
 * **Parameters:**
   * **passmanager_ir** (*IR*) – Qiskit IR to optimize.
-  * **state** (*PassManagerState*) – State associated with workflow execution by the pass manager itself.
-  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[**Task* *,* *IR_OUT* *,* *PropertySet* *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – A callback function which is called per execution of optimization task.
+  * **state** ([*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)) – State associated with workflow execution by the pass manager itself.
+  * **callback** ([*Callable*](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) *[* *[*[*Task*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.Task) *,* *IR_OUT* *,* [*PropertySet*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PropertySet) *,* [*float*](https://docs.python.org/3/builtins/functions.html#float) *,* [*int*](https://docs.python.org/3/builtins/functions.html#int) *]* *,* *None* *]*  *|* *None*) – A callback function which is called per execution of optimization task.
 * **Returns:**
   Optimized Qiskit IR and state of the workflow.
 * **Return type:**
-  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*IR_OUT*, *PassManagerState*]
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[*IR_OUT*, [*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)]
 
 #### name()
 
@@ -185,9 +185,9 @@ Name of the pass.
 Update workflow status.
 
 * **Parameters:**
-  * **state** (*PassManagerState*) – Pass manager state to update.
+  * **state** ([*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)) – Pass manager state to update.
   * **run_state** (*RunState*) – Completion status of current task.
 * **Returns:**
   Updated pass manager state.
 * **Return type:**
-  *PassManagerState*
+  [*PassManagerState*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.passmanager.PassManagerState)

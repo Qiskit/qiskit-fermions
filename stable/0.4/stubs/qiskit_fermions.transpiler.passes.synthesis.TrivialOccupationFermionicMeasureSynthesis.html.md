@@ -8,7 +8,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Under an occupation-basis encoding, the occupation of fermionic mode $i$ is the
 computational-basis value of the single qubit that mode is mapped onto. A mode measurement
-therefore lowers to exactly one qubit `Measure`, writing into the
+therefore lowers to exactly one qubit [`Measure`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Measure), writing into the
 very classical bit the [`FermionicMeasure`](qiskit_fermions.circuit.library.FermionicMeasure.html.md#qiskit_fermions.circuit.library.FermionicMeasure) was given.
 
 #### WARNING
@@ -25,10 +25,10 @@ This transpilation pass plugin makes the following assumptions:
 Runs this transpilation plugin.
 
 * **Parameters:**
-  * **in_node** (*DAGOpNode*) – the input fermion-based circuit instruction. When this plugin gets called, the
+  * **in_node** ([*DAGOpNode*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode)) – the input fermion-based circuit instruction. When this plugin gets called, the
     `in_node.op` attribute must be of type [`FermionicMeasure`](qiskit_fermions.circuit.library.FermionicMeasure.html.md#qiskit_fermions.circuit.library.FermionicMeasure).
-  * **out_dag** (*DAGCircuit*) – the output qubit-based circuit.
-  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[**QuantumRegister* *,* *QuantumRegister* *]*) – the global transpilation [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout)
+  * **out_dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit)) – the output qubit-based circuit.
+  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *,* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *]*) – the global transpilation [`F2QLayout`](qiskit_fermions.transpiler.F2QLayout.html.md#qiskit_fermions.transpiler.F2QLayout)
     setting.
 * **Return type:**
   None
@@ -44,8 +44,8 @@ arguments.
         mode register, in which case a mode has no single qubit whose measurement would yield
         its occupation.
 * **Parameters:**
-  * **in_node** (*DAGOpNode*)
-  * **out_dag** (*DAGCircuit*)
-  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[**QuantumRegister* *,* *QuantumRegister* *]*)
+  * **in_node** ([*DAGOpNode*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGOpNode))
+  * **out_dag** ([*DAGCircuit*](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.dagcircuit.DAGCircuit))
+  * **f2q_layout** ([*dict*](https://docs.python.org/3/builtins/stdtypes.html#dict) *[*[*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *,* [*QuantumRegister*](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) *]*)
 * **Return type:**
   None

@@ -4,15 +4,15 @@
 
 A measurement of a single fermionic mode, writing its outcome into one classical bit.
 
-Bases: [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction), `Measure`
+Bases: [`FermionicInstruction`](qiskit_fermions.circuit.FermionicInstruction.html.md#qiskit_fermions.circuit.FermionicInstruction), [`Measure`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Measure)
 
-This is the fermionic counterpart of `Measure`, and the one
+This is the fermionic counterpart of [`Measure`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Measure), and the one
 instruction on a [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) that is not a [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate): a measurement is
-not unitary, and `Gate` admits no classical bits. Place it with
+not unitary, and [`Gate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.Gate) admits no classical bits. Place it with
 [`FermionicCircuit.measure()`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.measure) or [`FermionicCircuit.measure_all()`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.measure_all) rather than constructing
 it directly.
 
-It subclasses `Measure` so that the circuit drawers, which dispatch
+It subclasses [`Measure`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.Measure) so that the circuit drawers, which dispatch
 on `isinstance(op, Measure)`, render it with the usual measurement symbol rather than as a
 generic boxed instruction.
 

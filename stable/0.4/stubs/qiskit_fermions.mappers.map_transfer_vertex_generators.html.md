@@ -13,9 +13,9 @@ generator, this allows mapping to arbitrary output types.
 #### NOTE
 The output type `T` must support multiplication by a scalar via `__mul__`.
 If `compose=None` it must also support composition of two instances via `__and__`.
-`SparseObservable` does not, which is why the example below
-names `compose()` explicitly; a type with an
-`__and__` (such as `SparsePauliOp`) can rely on the default.
+[`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) does not, which is why the example below
+names [`compose()`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable#compose) explicitly; a type with an
+`__and__` (such as [`SparsePauliOp`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparsePauliOp)) can rely on the default.
 
 #### NOTE
 The mapping written out below is a deliberately minimal illustration of this function, not a
