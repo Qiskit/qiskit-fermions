@@ -3,7 +3,7 @@
 > Qiskit Fermions extends Qiskit with tools for working with fermionic systems: operator data structures, a framework and library for converting operators between representations and to qubit operators (for example Jordan-Wigner and ternary-tree encodings), and a framework and library for synthesizing fermionic quantum circuits. The core is written in Rust and exposed through first-party Python and C APIs.
 
 
-2026, Qiskit addons team
+2026, Qiskit Fermions team
 
 ## Pages in this subsection
 
