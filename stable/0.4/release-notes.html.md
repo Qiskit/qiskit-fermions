@@ -45,6 +45,15 @@
   rotations on the same modes in a different order, for example `(0, 1)` followed by `(1, 0)`,
   were merged into a single rotation that prepares a different state.
 
+- [`MergeSlaterDeterminantPreparation`](stubs/qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation.html.md#qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation) now places the
+  fused [`PrepareSlaterDeterminant`](stubs/qiskit_fermions.circuit.library.PrepareSlaterDeterminant.html.md#qiskit_fermions.circuit.library.PrepareSlaterDeterminant) on the correct modes
+  when it runs after [`RelabelModes`](stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md#qiskit_fermions.transpiler.passes.RelabelModes). Previously, the
+  relabeling was applied a second time to the fused gate, so the circuit prepared a different
+  state. This also affected a circuit relabeled with
+  [`RelabelModes`](stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md#qiskit_fermions.transpiler.passes.RelabelModes) and then transpiled with
+  [`generate_preset_jw_pass_manager()`](stubs/qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager.html.md#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager), whose optimization
+  stage runs the merge.
+
 - The [`OperatorTrait`](stubs/qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait) protocol now declares `__truediv__` and `__itruediv__` instead of
   `__div__` and `__idiv__`, matching what every operator class implements. Type checkers now
   accept `op / x` and `op /= x` on values annotated as [`OperatorTrait`](stubs/qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait), and the
