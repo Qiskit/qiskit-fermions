@@ -202,6 +202,10 @@ identifiers, so never build and upload an artifact from the release branch befor
 - A Zenodo record for `X.Y.Z` exists, with the authors from `CITATION.cff` rather than GitHub's
   contributor list (Zenodo's fallback when it cannot read the file). If none appeared, check the
   Errors tab of the repository's entry in Zenodo's GitHub settings.
+- That record is a new version of the existing project, not a separate one: it is listed on the page
+  that [10.5281/zenodo.25013011](https://doi.org/10.5281/zenodo.25013011) resolves to. That DOI is
+  shared by all releases, and it is the one that `CITATION.cff`, the README and the documentation
+  cite.
 - Documentation builds pass on both `main` and `stable/X.Y`, the release notes page of
   `stable/X.Y/` is headed `X.Y.Z` (after the republish), and `stable/X.Y/` appears on the Pages
   index. `main`'s page shows `X.Y.Z` only for the first tag of a series.

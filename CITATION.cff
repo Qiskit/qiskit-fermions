@@ -1,11 +1,13 @@
 # Read by GitHub's "Cite this repository" widget and by Zenodo, which archives every GitHub release.
 # Deliberately carries no `version` or `date-released`: Zenodo takes both from the release, and
-# fields here would go stale between releases. Authorship policy: see CONTRIBUTING.md.
+# fields here would go stale between releases. For the same reason, `doi` is the DOI shared by all
+# releases rather than that of any one release. Authorship policy: see CONTRIBUTING.md.
 cff-version: 1.2.0
 message: >-
   If you use this software in your research, please cite it as below.
 type: software
 title: Qiskit Fermions
+doi: 10.5281/zenodo.25013011
 abstract: >-
   qiskit-fermions extends the Qiskit SDK with tools for working on fermionic systems: data
   structures for fermionic operators, a framework and library of operator conversion methods

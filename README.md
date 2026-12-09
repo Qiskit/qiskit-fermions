@@ -4,6 +4,7 @@
   [![Release](https://img.shields.io/pypi/v/qiskit-fermions?label=Release&logo=pypi&logoColor=white)](https://pypi.org/project/qiskit-fermions/)
   [![License](https://img.shields.io/github/license/Qiskit/qiskit-fermions?label=License)](LICENSE.txt)
   [![Docs](https://img.shields.io/badge/%F0%9F%93%84%20Docs-stable-blue.svg)](https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions)
+  [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25013011-blue.svg)](https://doi.org/10.5281/zenodo.25013011)
   [![Qiskit](https://img.shields.io/badge/Qiskit%20-%20%3E%3D2.5.0%2C%3C2.7%20-%20%236133BD?logo=Qiskit)](https://github.com/Qiskit/qiskit)
   [![Python](https://img.shields.io/badge/python-3.11%7C3.12%7C3.13%7C3.14-blue.svg)](https://www.python.org/)
   [![rustc](https://img.shields.io/badge/rustc-1.95+-blue.svg)](https://rust-lang.github.io/rfcs/2495-min-rust-version.html)
@@ -160,8 +161,11 @@ If you use this package in your research, please cite it. Its citation metadata 
 [CITATION.cff](CITATION.cff) file in this project's repository. GitHub's "Cite this repository"
 button, in the sidebar of the repository page, exports it as BibTeX or APA.
 
-Each release is archived on [Zenodo](https://zenodo.org/) with its own DOI. Cite the release you
-used, so that your results can be reproduced with exactly that version.
+Each release is archived on Zenodo with its own DOI. Cite the release you used, so that your results
+can be reproduced with exactly that version. All releases share the DOI
+[10.5281/zenodo.25013011](https://doi.org/10.5281/zenodo.25013011), which always resolves to the
+latest one. Its Zenodo page lists the DOI of every release, and it is the one to use for citing the
+package as a whole.
 
 ----------------------------------------------------------------------------------------------------
 
