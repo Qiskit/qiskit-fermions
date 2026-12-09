@@ -264,7 +264,7 @@ the ref changes.</p>
 <h1>Qiskit Fermions documentation previews</h1>
 {sections}
 <footer>
-<p>Copyright &#169; {year}, Qiskit addons team</p>
+<p>Copyright &#169; {year}, Qiskit Fermions team</p>
 </footer>
 </main>
 </body>
