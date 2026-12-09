@@ -2,11 +2,11 @@
 
 # Release Notes
 
-<a id="release-notes-upcoming-release-stable-0-4"></a>
+<a id="release-notes-0-4-2"></a>
 
-## Upcoming release (`stable/0.4`)
+## 0.4.2
 
-<a id="release-notes-upcoming-release-stable-0-4-python-api-features"></a>
+<a id="release-notes-0-4-2-python-api-features"></a>
 
 ### Python API Features
 
@@ -14,7 +14,7 @@
   [`equiv()`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution.equiv) method, which compares two
   evolutions up to an absolute tolerance on both the operator and the time.
 
-<a id="release-notes-upcoming-release-stable-0-4-bug-fixes"></a>
+<a id="release-notes-0-4-2-bug-fixes"></a>
 
 ### Bug Fixes
 
