@@ -2,30 +2,40 @@
 
 This describes how to cut a release of `qiskit-fermions`. It assumes push access to the
 [upstream repository](https://github.com/Qiskit/qiskit-fermions) and that the `pypi` deployment
-environment is configured for trusted publishing.
+environment is configured for trusted publishing. The pattern follows Qiskit's.
 
-Each released minor version gets:
+Each minor version `X.Y` is a **series** of releases:
 
-- a `X.Y.Z` tag, which is what actually triggers publication (`.github/workflows/release.yml`);
 - a long-lived `stable/X.Y` branch, which receives backported fixes and publishes its own
-  documentation to `stable/X.Y/` on the GitHub Pages site.
+  documentation to `stable/X.Y/` on the GitHub Pages site;
+- a `X.Y.Z` tag per release, which is what actually triggers publication
+  (`.github/workflows/release.yml`).
 
-The tag and the branch are created from the **same commit**, and that is load-bearing — see
-[Why the ordering matters](#why-the-ordering-matters).
+Only the **first** tag of a series is created on `main`, from the same commit as the `stable/X.Y`
+branch. It may be a pre-release (`X.Y.0a1`, `X.Y.0rc1`) or the final `X.Y.0`. Every later tag of the
+series (the final release after a pre-release, and every patch release) is created on `stable/X.Y`
+only. See [Release notes](#release-notes) for what this means for `reno`.
 
-## Cutting a new minor release
+## Cutting a new minor release (the first tag of a series)
 
 ### 1. Prepare the release commit
 
 On a branch off `main`:
 
 ```bash
-make version-bump VERSION=X.Y.Z
+git fetch upstream --tags
+make version-bump VERSION=X.Y.Z   # or X.Y.0rc1, X.Y.0a1, ...
 ```
 
 This rewrites `python/qiskit_fermions/VERSION.txt` and the `[workspace.package]` version in
-`Cargo.toml`, and refreshes `Cargo.lock`. **Stage `Cargo.lock` as well** — it is committed, and
-`make lint` runs `cargo metadata --locked`, which fails if it disagrees with `Cargo.toml`.
+`Cargo.toml`, and refreshes `Cargo.lock`. **Stage `Cargo.lock` as well**: it is committed, and
+`make lint` runs `cargo metadata --locked`, which fails if it disagrees with `Cargo.toml`. It also
+reports on `earliest_version` in `releasenotes/config.yaml`, which stays unchanged here, because the
+series has no tag yet (see [`earliest_version`](#earliest_version)).
+
+Move the series' notes from the top level of `releasenotes/notes/` into `releasenotes/notes/X.Y/`,
+and add a `prelude` note there. This is the only release of a series whose prelude is added on
+`main`.
 
 Open a pull request and merge it. Note the resulting commit on `main`; every later step refers to it
 as `$REL`.
@@ -42,8 +52,7 @@ Do this *before* pushing the tag. Pushing the branch is also what creates `stabl
 site: a tag push builds the documentation but deliberately does not publish it (see the ref-to-prefix
 mapping in `.github/workflows/docs_deploy.yml`).
 
-This also activates the backport tooling, which is dormant until a `stable/*` branch exists
-(`.mergify.yml`, `.github/workflows/backport.yml`).
+Update the backport target in `.mergify.yml` to the new branch.
 
 ### 3. Push the tag
 
@@ -57,44 +66,125 @@ GitHub release, and **publishes to PyPI, which cannot be undone**.
 
 At this point `X.Y.Z`, `main`, and `stable/X.Y` all point at the same commit.
 
-### 4. Post-release housekeeping on `main`
-
-In a follow-up pull request against `main`:
+The documentation that step 2 published was built before the tag existed, so its release notes page
+files the new notes under "Upcoming release". Republish it now that the tag exists:
 
 ```bash
+gh workflow run docs_deploy.yml --repo Qiskit/qiskit-fermions --ref stable/X.Y
+```
+
+### 4. Post-release housekeeping on `main`
+
+In a follow-up pull request against `main` ("open development for X.Y+1"):
+
+```bash
+git fetch upstream --tags
 make version-bump VERSION=X.Y+1.0.dev0   # e.g. 0.2.0.dev0; stage Cargo.lock
 ```
 
-For the *first* release only, also uncomment `earliest_version` in `releasenotes/config.yaml`. It
-must be applied to `stable/X.Y` as well — see below.
+Fetch the tags first: this bump also sets `earliest_version` to the tag pushed in step 3.
 
-Optionally move the release's notes into `releasenotes/notes/X.Y/` to keep the top level tidy. This
-is cosmetic; `reno` recurses into subdirectories and the path never changes which release a note
-belongs to.
+## Later releases of a series (from `stable/X.Y`)
+
+This covers the final release after a pre-release (e.g. `0.1.0` after `0.1.0rc1`) and every patch
+release. `main` is not touched: its version and its `earliest_version` stay as they are.
+
+### 1. Make sure the notes are in place
+
+Every note of the release must be on `stable/X.Y`, normally because it came with its backport (see
+[Backporting a fix](#backporting-a-fix)). Notes that were added on `main` at the top level of
+`releasenotes/notes/` and backported from there are moved into `releasenotes/notes/X.Y/` by a pull
+request against `main` that is itself backported, so that the files keep the same paths on both
+branches. A later edit of a note, such as a typo fix, then backports cleanly.
+
+### 2. Prepare the release commit on `stable/X.Y`
+
+On a branch off `stable/X.Y`:
+
+```bash
+git fetch upstream --tags
+make version-bump VERSION=X.Y.Z   # stage Cargo.lock
+```
+
+This sets `earliest_version` to the first tag of the series, which it normally is already.
+
+For a final release after a pre-release, also add its `prelude` note in `releasenotes/notes/X.Y/`.
+Add it on the stable branch **only**: a prelude added on `main` would also appear in the notes of
+the next minor release (see [Release notes](#release-notes)). A patch release usually needs no
+prelude.
+
+Open a pull request against `stable/X.Y` and merge it. Note the resulting commit; the next step
+refers to it as `$REL`.
+
+### 3. Push the tag and republish the documentation
+
+```bash
+git tag X.Y.Z $REL
+git push upstream X.Y.Z
+gh workflow run docs_deploy.yml --repo Qiskit/qiskit-fermions --ref stable/X.Y
+```
+
+The same caution as for a new minor applies: the tag publishes to PyPI. The merge in step 2 already
+published the documentation of `stable/X.Y`, but before the tag existed, which is why it is
+republished.
+
+## Release notes
+
+Release notes are tracked with `reno` from the `0.1.0` release on. `reno` files a note under the
+first release tag reachable from the commit that added the file, and it only knows the tags in the
+history of the branch it builds. Moving a note into another directory never changes its release:
+`reno` identifies a note by the hash suffix of its file name and follows renames.
+
+Since later tags of a series exist on `stable/X.Y` only, the two kinds of branch show different
+pages:
+
+- **`stable/X.Y` is the record of its series.** Its release notes page shows every release of the
+  series under its own heading.
+- **`main` is a preview of the next minor release.** It never sees the later tags of a series, so it
+  files their notes (backported fixes, for instance) under the next minor's first tag, and when the
+  next stable branch is created from `main`, the notes come along. A fix that is backported to
+  `X.Y.Z` is therefore also listed in the notes of the next minor release. Qiskit accepts the same
+  duplication. It is harmless for a fix, but not for a prelude, which is why the prelude of a later
+  release is added on the stable branch only.
+
+### `earliest_version`
+
+`earliest_version` in `releasenotes/config.yaml` sets the oldest release that the notes page of a
+branch includes. `make version-bump` sets it from the tags reachable from `HEAD`:
+
+| Bump | `earliest_version` | Example |
+|---|---|---|
+| a dev version, opening development on `main` | the first tag of the newest earlier series | `0.3.0.dev0` gives `0.2.0rc1` |
+| any other version of series `X.Y` | the first tag of series `X.Y` | `0.2.0` or `0.2.1` gives `0.2.0rc1` |
+| no such tag is reachable | unchanged | the first tag of a new series |
+
+So `main` shows the series that was branched off last and the upcoming release, and a stable branch
+shows its own series. Both rules name the same tag for `main` and the newest stable branch, so a
+change to the setting on `main` backports cleanly to that branch. This is what Qiskit does, with the
+setting in its `.. release-notes::` directive rather than in the `reno` configuration.
+
+The value must be a tag that is reachable from the branch being built. Otherwise the documentation
+build fails outright with `ValueError: earliest-version set to unknown revision`. That is why the
+tool only picks tags from the history of `HEAD`, and why you fetch the tags before a bump: a missing
+tag leaves the value unchanged, and the tool says so.
 
 ## Backporting a fix
 
 Label the pull request against `main` with `stable backport potential`. Mergify opens the backport
 pull request against `stable/X.Y`, and `backport.yml` copies the labels and milestone across.
 
-A backported fix **must carry its release note on the stable branch**. `reno` files a note under the
-first release tag reachable from the commit that added the file, so a note that exists only on `main`
-is filed under the next minor rather than the patch release.
-
-To publish a patch release, bump the version on `stable/X.Y` and push a `X.Y.Z+1` tag from that
-branch. Steps 2 and 4 do not apply — the branch already exists, and `main`'s version is untouched.
+A backported fix **must carry its release note on the stable branch**, or the release that ships the
+fix does not mention it. Add the note in `releasenotes/notes/X.Y/` already in the pull request
+against `main`, so that it has the same path on both branches. On `main` the note is filed under the
+next minor release either way (see [Release notes](#release-notes)).
 
 ## Why the ordering matters
 
 Two constraints are easy to get wrong and neither fails loudly at the point of the mistake.
 
-**`earliest_version` requires a reachable tag.** `releasenotes/config.yaml` sets
-`earliest_version`, and `reno` resolves it against the history of whatever branch is being built. If
-the tag is not an ancestor of that branch, the documentation build fails outright with
-`ValueError: earliest-version set to unknown revision`. Because the tag and `stable/X.Y` are both
-created from `$REL`, the tag is reachable from `main` *and* from the stable branch, and the setting
-works on both. Enabling it before the tag exists breaks every documentation build, which is why it
-belongs in the post-release pull request rather than the release one.
+**`earliest_version` requires a reachable tag.** See [`earliest_version`](#earliest_version). The
+first tag of a series is created from the same commit as `stable/X.Y`, so it is reachable from
+`main` *and* from the stable branch, and both can use it.
 
 **A publishable artifact must be built from the tag.** `python/qiskit_fermions/version.py` appends a
 `+<sha>` local version identifier whenever `HEAD` carries no tag. PyPI rejects local version
@@ -105,9 +195,10 @@ identifiers, so never build and upload an artifact from the release branch befor
 
 - Wheel and sdist jobs green, and the GitHub release is marked as a pre-release only if the tag
   carries a pre-release suffix.
-- `pip install qiskit-fermions==X.Y.Z` reports exactly `X.Y.Z` — no `+<sha>` suffix.
-- Documentation builds pass on both `main` and `stable/X.Y`, the release notes page is headed
-  `X.Y.Z`, and `stable/X.Y/` appears on the Pages index.
+- `pip install qiskit-fermions==X.Y.Z` reports exactly `X.Y.Z`, with no `+<sha>` suffix.
+- Documentation builds pass on both `main` and `stable/X.Y`, the release notes page of
+  `stable/X.Y/` is headed `X.Y.Z` (after the republish), and `stable/X.Y/` appears on the Pages
+  index. `main`'s page shows `X.Y.Z` only for the first tag of a series.
 
 A locally built release notes page headed `0.0.0` just means the checkout has no tags; fetch them
 (`git fetch --tags`) and rebuild.

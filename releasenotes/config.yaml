@@ -2,7 +2,12 @@
 encoding: utf8
 default_branch: main
 unreleased_version_title: "Upcoming release"
-earliest_version: 0.1.0
+# The oldest release that the notes page of this branch includes. Do not edit it by hand:
+# `make version-bump` sets it from the release tags reachable from HEAD. On `main` it is the first
+# tag of the newest earlier series (`main` previews the next release), on `stable/X.Y` the first tag
+# of series X.Y. It must be reachable from the branch, or the docs build fails. See
+# `docs/release-process.md`.
+earliest_version: 0.4.0
 sections:
   - [features, Python API Features]
   - [features_c, C API Features]

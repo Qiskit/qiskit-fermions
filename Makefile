@@ -299,8 +299,9 @@ coverageclean:
 # ==============================================================================
 .PHONY: version-bump
 
-# Set the project version across Python (VERSION.txt) and Rust (Cargo.toml), then refresh
-# Cargo.lock.  Pass the new version in PEP 440 form, e.g.
+# Set the project version across Python (VERSION.txt) and Rust (Cargo.toml), set reno's
+# `earliest_version` from the reachable release tags (fetch them first), then refresh Cargo.lock.
+# Pass the new version in PEP 440 form, e.g.
 #
 #     make version-bump VERSION=0.2.0.dev0
 #     make version-bump VERSION=1.0.0rc1
