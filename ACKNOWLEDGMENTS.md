@@ -19,4 +19,25 @@ tells them apart in parentheses after the name, for example `- Jane Doe (IBM Res
 
 In alphabetical order by family name:
 
+- Alberto Baiardi
+- Stefano Barison
+- Davide Cugini
+- Timothée Dao
+- Kaelyn Ferris
+- Laurin Fischer
+- Bryce Fuller
+- Julien Gacon
+- Anthony Gandon
+- Jim Garrison
+- Tanvi Gujarati
+- Gavin Jones
+- Matteo Manica
+- Mario Motta
+- Samuele Piccinelli
+- Julian Schuhmacher
+- Ibrahim Shehzad
+- Kevin Sung
+- Michael Williams De La Bastida
+- Henry Zou
+
 <!-- vim: set tw=100: -->
