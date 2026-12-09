@@ -61,11 +61,15 @@ git tag X.Y.Z $REL
 git push upstream X.Y.Z
 ```
 
-Verify `$REL` first: this triggers `release.yml`, which builds the wheels and sdist, creates the
-GitHub release, and **publishes to PyPI, which cannot be undone**. The GitHub release in turn makes
-Zenodo archive the tagged source and mint a version DOI for it, which cannot be undone either. Zenodo
-takes the record's metadata from `CITATION.cff` and its version from the tag. Expect pre-releases to
-be archived as well: Zenodo documents no exception for them, and records for them have been reported.
+Verify `$REL` first: this triggers `release.yml`, which builds the wheels and sdist, **publishes to
+PyPI, which cannot be undone**, and then creates the GitHub release. The GitHub release in turn
+makes Zenodo archive the tagged source and mint a version DOI for it, which cannot be undone either.
+Zenodo takes the record's metadata from `CITATION.cff` and its version from the tag. Expect
+pre-releases to be archived as well: Zenodo documents no exception for them, and records for them
+have been reported.
+
+If only the GitHub release fails, the package is already on PyPI. Delete any draft release that the
+job left behind and re-run the failed job; never re-tag.
 
 At this point `X.Y.Z`, `main`, and `stable/X.Y` all point at the same commit.
 
