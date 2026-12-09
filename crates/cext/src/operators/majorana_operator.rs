@@ -1373,7 +1373,7 @@ pub unsafe extern "C" fn qf_maj_op_max_rank(op: *const MajoranaOperator) -> u32 
 ///     assert(qf_maj_op_is_even(op));
 ///
 ///     uint32_t modes2[1] = {2};
-///     qf_maj_op_add_term(op, 2, modes2, &coeff);
+///     qf_maj_op_add_term(op, 1, modes2, &coeff);
 ///
 ///     assert(!qf_maj_op_is_even(op));
 ///
