@@ -1822,7 +1822,7 @@ example) operator simplification or normal-ordering can result in a different ma
 <span class="linenos"> 6</span><span class="n">assert</span><span class="p">(</span><span class="n">qf_maj_op_is_even</span><span class="p">(</span><span class="n">op</span><span class="p">));</span>
 <span class="linenos"> 7</span>
 <span class="linenos"> 8</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">modes2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">2</span><span class="p">};</span>
-<span class="linenos"> 9</span><span class="n">qf_maj_op_add_term</span><span class="p">(</span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">modes2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">coeff</span><span class="p">);</span>
+<span class="linenos"> 9</span><span class="n">qf_maj_op_add_term</span><span class="p">(</span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">modes2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">coeff</span><span class="p">);</span>
 <span class="linenos">10</span>
 <span class="linenos">11</span><span class="n">assert</span><span class="p">(</span><span class="o">!</span><span class="n">qf_maj_op_is_even</span><span class="p">(</span><span class="n">op</span><span class="p">));</span>
 </pre></div>
@@ -2066,7 +2066,7 @@ quadratic part. Allocating here therefore pays that cost once rather than twice.
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/04</div>
+              Last updated on 2026/12/09</div>
           </div>
           <div class="right-details">
             
