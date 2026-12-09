@@ -99,11 +99,7 @@ Synthesis has two stages, each a **stevedore entry-point** plugin framework with
 
 ## Versioning
 
-<<<<<<< HEAD
-`VERSION.txt` (committed) is the source of truth for Python; `make version-bump VERSION=...` syncs it with the Rust `Cargo.toml` workspace version and refreshes `Cargo.lock` via `tools/set_version.py`. `version.py` appends a git sha for dev builds and is excluded from coverage. Use PEP 440 forms (`0.2.0.dev0`, `1.0.0rc1`, `1.0.0`).
-=======
-The version lives in three committed places that must agree: `VERSION.txt` (read at import time by `version.py`), the static `[project]` version in `pyproject.toml` (the package metadata `maturin` builds from) and the Rust `Cargo.toml` workspace version. `make version-bump VERSION=...` writes all three and refreshes `Cargo.lock` via `tools/set_version.py`; never edit one by hand. It also sets reno's `earliest_version` in `releasenotes/config.yaml` from the release tags reachable from `HEAD` (so fetch the tags first): a dev bump on `main` picks the first tag of the newest earlier series, any other bump the first tag of its own series, and with no such tag the value is kept, because reno fails on a tag that is not an ancestor of the branch. `version.py` appends a git sha to `__version__` for dev builds (the package metadata never carries it) and is excluded from coverage. Use PEP 440 forms (`0.2.0.dev0`, `1.0.0rc1`, `1.0.0`).
->>>>>>> 1378eb0 (build: derive reno's earliest_version from the release tags (#469))
+`VERSION.txt` (committed) is the source of truth for Python; `make version-bump VERSION=...` syncs it with the Rust `Cargo.toml` workspace version and refreshes `Cargo.lock` via `tools/set_version.py`. It also sets reno's `earliest_version` in `releasenotes/config.yaml` from the release tags reachable from `HEAD` (so fetch the tags first): a dev bump on `main` picks the first tag of the newest earlier series, any other bump the first tag of its own series, and with no such tag the value is kept, because reno fails on a tag that is not an ancestor of the branch. `version.py` appends a git sha for dev builds and is excluded from coverage. Use PEP 440 forms (`0.2.0.dev0`, `1.0.0rc1`, `1.0.0`).
 
 **Release branches:** `0.1.0` was the first tagged release. `main` is the development branch for the next minor; each released minor gets a long-lived `stable/X.Y` branch, tagged and branched from the same commit, which only receives backported fixes. Backports are opened by Mergify from the `stable backport potential` label (see `.mergify.yml`).
 

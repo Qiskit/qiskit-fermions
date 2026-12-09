@@ -50,14 +50,10 @@ import sys
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION_TXT = os.path.join(ROOT_DIR, "python", "qiskit_fermions", "VERSION.txt")
 CARGO_TOML = os.path.join(ROOT_DIR, "Cargo.toml")
-<<<<<<< HEAD
-=======
-PYPROJECT_TOML = os.path.join(ROOT_DIR, "pyproject.toml")
 RENO_CONFIG = os.path.join(ROOT_DIR, "releasenotes", "config.yaml")
 
 # The ordering of pre-release kinds; a final release sorts after all of them.
 _PRE_ORDER = {"a": 0, "b": 1, "rc": 2}
->>>>>>> 1378eb0 (build: derive reno's earliest_version from the release tags (#469))
 
 # A deliberately strict subset of PEP 440: release segment with an optional pre-release
 # (a/b/rc) and/or dev segment.  We do not support epochs, post-releases, or local versions here
@@ -224,13 +220,8 @@ def main() -> int:
     write_version_txt(version)
     write_cargo_toml(semver)
 
-<<<<<<< HEAD
     print(f"VERSION.txt -> {version}")
     print(f"Cargo.toml  -> {semver}")
-=======
-    print(f"VERSION.txt    -> {version}")
-    print(f"pyproject.toml -> {version}")
-    print(f"Cargo.toml     -> {semver}")
 
     earliest = select_earliest_version(version, reachable_release_tags())
     if earliest is None:
@@ -242,7 +233,6 @@ def main() -> int:
         print(f"releasenotes/config.yaml -> earliest_version: {earliest}")
     else:
         print(f"releasenotes/config.yaml -> earliest_version: {earliest} (unchanged)")
->>>>>>> 1378eb0 (build: derive reno's earliest_version from the release tags (#469))
     print("Remember to run the build (e.g. `make pyext-dev`) to refresh Cargo.lock.")
     return 0
 

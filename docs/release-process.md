@@ -27,22 +27,15 @@ git fetch upstream --tags
 make version-bump VERSION=X.Y.Z   # or X.Y.0rc1, X.Y.0a1, ...
 ```
 
-<<<<<<< HEAD
 This rewrites `python/qiskit_fermions/VERSION.txt` and the `[workspace.package]` version in
-`Cargo.toml`, and refreshes `Cargo.lock`. **Stage `Cargo.lock` as well** — it is committed, and
-`make lint` runs `cargo metadata --locked`, which fails if it disagrees with `Cargo.toml`.
-=======
-This rewrites `python/qiskit_fermions/VERSION.txt`, the `[project]` version in `pyproject.toml` and
-the `[workspace.package]` version in `Cargo.toml`, and refreshes `Cargo.lock`. **Stage `Cargo.lock`
-as well**: it is committed, and `make lint` runs `cargo metadata --locked`, which fails if it
-disagrees with `Cargo.toml`. It also reports on `earliest_version` in `releasenotes/config.yaml`,
-which stays unchanged here, because the series has no tag yet (see
-[`earliest_version`](#earliest_version)).
+`Cargo.toml`, and refreshes `Cargo.lock`. **Stage `Cargo.lock` as well**: it is committed, and
+`make lint` runs `cargo metadata --locked`, which fails if it disagrees with `Cargo.toml`. It also
+reports on `earliest_version` in `releasenotes/config.yaml`, which stays unchanged here, because the
+series has no tag yet (see [`earliest_version`](#earliest_version)).
 
 Move the series' notes from the top level of `releasenotes/notes/` into `releasenotes/notes/X.Y/`,
 and add a `prelude` note there. This is the only release of a series whose prelude is added on
 `main`.
->>>>>>> 1378eb0 (build: derive reno's earliest_version from the release tags (#469))
 
 Open a pull request and merge it. Note the resulting commit on `main`; every later step refers to it
 as `$REL`.
