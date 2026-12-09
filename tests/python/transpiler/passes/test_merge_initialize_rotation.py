@@ -33,6 +33,7 @@ from qiskit_fermions.operators.fermion_action import ann, cre
 from qiskit_fermions.transpiler import FermionicCircuitToDAG
 from qiskit_fermions.transpiler.passes import (
     MergeSlaterDeterminantPreparation,
+    RelabelModes,
 )
 
 from ...utils import random_unitary, reference_pass_manager
@@ -399,6 +400,54 @@ def test_merge_on_permuted_wires_reorders_payload():
     np.testing.assert_array_equal(node.op.occupation, occupation[init_perm])
     np.testing.assert_allclose(
         node.op.rotation_unitary, unitary[np.ix_(rotation_perm, rotation_perm)]
+    )
+
+
+@pytest.mark.parametrize(
+    ("occupation", "rotations", "permutation"),
+    [
+        # pattern 1, with one and with two occupied modes
+        ([1, 0, 0, 0], [(range(4), 1)], [2, 0, 3, 1]),
+        ([1, 0, 1, 0], [(range(4), 2)], [2, 0, 3, 1]),
+        # pattern 3: the relabeling permutes the modes within each spin half
+        ([1, 0, 0, 0, 1, 0], [(range(3), 3), (range(3, 6), 4)], [1, 2, 0, 5, 3, 4]),
+    ],
+)
+def test_merge_after_relabel_modes_preserves_state(occupation, rotations, permutation):
+    """A merge that follows a RelabelModes places the fused gate on the relabeled modes.
+
+    RelabelModes permutes the order of the bits in the register, so the position of a bit in the
+    register no longer matches its index in the DAG. The oracle is the circuit relabeled by hand: the
+    same gates with their occupation and unitary permuted into the new mode order, transpiled without
+    any fusion. The permutations are asymmetric, since a symmetric one can hide a permutation that is
+    applied twice.
+    """
+    num_modes = len(occupation)
+    order = np.argsort(permutation)  # the old mode that ends up at each new mode
+    circ = FermionicCircuit(num_modes)
+    by_hand = FermionicCircuit(num_modes)
+    circ.append(InitializeModes(occupation), circ.modes)
+    by_hand.append(InitializeModes([occupation[i] for i in order]), by_hand.modes)
+    for modes, seed in rotations:
+        modes = list(modes)
+        unitary = random_unitary(len(modes), seed=seed)
+        circ.append(OrbitalRotation(unitary), [circ.modes[m] for m in modes])
+        new_modes = [permutation[m] for m in modes]
+        sort = np.argsort(new_modes)
+        by_hand.append(
+            OrbitalRotation(unitary[np.ix_(sort, sort)]),
+            [by_hand.modes[new_modes[k]] for k in sort],
+        )
+
+    passes = [RelabelModes(permutation=permutation), MergeSlaterDeterminantPreparation()]
+    relabeled = RelabelModes(permutation=permutation).run(FermionicCircuitToDAG().run(circ))
+    assert all(
+        name == "PrepareSlaterDeterminant"
+        for name, _ in _nodes(MergeSlaterDeterminantPreparation().run(relabeled))
+    )
+    _assert_equal_up_to_global_phase(
+        _reference_pass_manager().run(by_hand),
+        reference_pass_manager(passes, optimization_level=0).run(circ),
     )
 
 
