@@ -145,14 +145,16 @@ class MergeSlaterDeterminantPreparation(FermionicDAGCircuitPass):
             consumed.update(consumed_rotations)
 
         out_dag = dag.copy_empty_like()
-        (register,) = out_dag.qregs.values()
         for node in dag.topological_op_nodes():
             if node in consumed:
                 # an OrbitalRotation already folded into a PrepareSlaterDeterminant at its init
                 continue
             if node in replacements:
                 for gate, modes in replacements[node]:
-                    out_dag.apply_operation_back(gate, qargs=[register[m] for m in modes])
+                    # The modes are DAG bit indices (see `_modes`), so place the gate on the DAG's
+                    # own bits. The register may hold them in a different order (`RelabelModes`
+                    # permutes it), so indexing the register would permute the wires a second time.
+                    out_dag.apply_operation_back(gate, qargs=[out_dag.qubits[m] for m in modes])
                 continue
             # Forward ``cargs``: a copied-through node may carry classical bits (a
             # ``FermionicMeasure`` carries the bit it writes into), and ``apply_operation_back``
