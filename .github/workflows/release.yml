@@ -15,66 +15,23 @@ jobs:
       artifact-prefix: "deploy-"
       default-action: "build"
 
-  github:
-    name: Publish to GitHub
-    runs-on: ubuntu-latest
-    needs:
-      - build
-    # Creating a release needs write access to repository contents.  This currently also works without
-    # the block (the repository's default workflow token is read/write), but stating it explicitly
-    # keeps the job working if that default is ever tightened to read-only.
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout tag
-        uses: actions/checkout@v7
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
-        with:
-          pattern: deploy-*
-          path: deploy
-          merge-multiple: true
-      # We must set `prerelease` explicitly rather than let the action infer it.  Its automatic
-      # detection uses SemVer rules, under which every `0.x` version is "unstable" -- so a plain
-      # `0.1.0` would be published as a pre-release.  It also would not recognize our PEP 440
-      # spelling of a pre-release (`0.1.0rc1`, no hyphen) as unstable in the first place.  So derive
-      # the flag from the tag: a trailing non-numeric suffix (`a`/`b`/`rc`, per `tools/set_version.py`)
-      # means pre-release, and a bare `X.Y.Z` means stable.
-      - name: Determine release stability from the tag
-        id: stability
-        env:
-          TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          if [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            prerelease=false
-          else
-            prerelease=true
-          fi
-          echo "Tag '$TAG' -> prerelease=$prerelease"
-          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
-      - name: Publish release
-        uses: ghalactic/github-release-from-tag@v6
-        with:
-          prerelease: ${{ steps.stability.outputs.prerelease }}
-          generateReleaseNotes: "true"
-          assets: |
-            - path: deploy/*
-
+  # PyPI is published before the GitHub release.  Both are irrevocable in effect: a PyPI filename
+  # can never be reused, and publishing the GitHub release makes Zenodo mint a DOI.  But only the
+  # GitHub release can be retried in isolation.  If PyPI fails, nothing has been published yet; if
+  # the GitHub release fails, the package is already installable and re-running the `github` job
+  # finishes the release.  The opposite order could leave a release (and a DOI) advertising a
+  # version that never reached PyPI, and a re-run would stop at the already existing release.
   pypi:
     name: Publish to pypi
     runs-on: ubuntu-latest
     needs:
       - build
-      - github
     environment:
       name: pypi
       url: https://pypi.org/p/qiskit-fermions
     permissions:
       id-token: write
     steps:
-      - name: Checkout tag
-        uses: actions/checkout@v7
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
@@ -89,3 +46,61 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: deploy
+
+  github:
+    name: Publish to GitHub
+    runs-on: ubuntu-latest
+    needs:
+      - build
+      - pypi
+    # Creating a release needs write access to repository contents.  This currently also works without
+    # the block (the repository's default workflow token is read/write), but stating it explicitly
+    # keeps the job working if that default is ever tightened to read-only.
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          pattern: deploy-*
+          path: deploy
+          merge-multiple: true
+      - name: Generate checksums
+        working-directory: deploy
+        run: sha256sum -- * > checksums.sha256
+      # `gh release create` publishes a stable release unless told otherwise, so derive the flag from
+      # the tag: a trailing non-numeric suffix (`a`/`b`/`rc`, per `tools/set_version.py`) means
+      # pre-release, and a bare `X.Y.Z` means stable.
+      - name: Determine release stability from the tag
+        id: stability
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            prerelease=false
+          else
+            prerelease=true
+          fi
+          echo "Tag '$TAG' -> prerelease=$prerelease"
+          echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
+      # With assets attached, `gh release create` creates a draft, uploads the assets, and only then
+      # publishes, so a failed upload leaves a deletable draft rather than a published release (and a
+      # Zenodo DOI) without assets.  `--verify-tag` makes the job fail rather than create a missing
+      # tag.  `--title` pins the title to the bare version, as on the existing releases.  "Latest" is
+      # left to GitHub's default (by date and version), so a patch release on an older `stable/X.Y`
+      # does not take it from a newer series.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+          PRERELEASE: ${{ steps.stability.outputs.prerelease }}
+        run: >-
+          gh release create "$TAG"
+          --repo "$REPO"
+          --title "$TAG"
+          --generate-notes
+          --verify-tag
+          --prerelease="$PRERELEASE"
+          deploy/*
