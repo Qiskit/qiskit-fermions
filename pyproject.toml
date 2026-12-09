@@ -252,6 +252,12 @@ NDArray = "NDArray"
 [tool.typos.files]
 extend-exclude = ["crates/qiskit-pyo3-ffi"]
 
+# Personal names are not words: skip the list items of ACKNOWLEDGMENTS.md (one person each) rather
+# than collecting an exception for every name, while still checking the file's prose.
+[tool.typos.type.acknowledgments]
+extend-glob = ["ACKNOWLEDGMENTS.md"]
+extend-ignore-re = ["(?m)^- .*$"]
+
 # `pyext` is built abi3 (see the `abi3-py311` feature of `pyo3` in the workspace `Cargo.toml`, which
 # maturin reads to tag the wheel), so cibuildwheel collapses each platform down to a single
 # `cp311-abi3` wheel.
