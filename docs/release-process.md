@@ -62,7 +62,10 @@ git push upstream X.Y.Z
 ```
 
 Verify `$REL` first: this triggers `release.yml`, which builds the wheels and sdist, creates the
-GitHub release, and **publishes to PyPI, which cannot be undone**.
+GitHub release, and **publishes to PyPI, which cannot be undone**. The GitHub release in turn makes
+Zenodo archive the tagged source and mint a version DOI for it, which cannot be undone either. Zenodo
+takes the record's metadata from `CITATION.cff` and its version from the tag. Expect pre-releases to
+be archived as well: Zenodo documents no exception for them, and records for them have been reported.
 
 At this point `X.Y.Z`, `main`, and `stable/X.Y` all point at the same commit.
 
@@ -196,6 +199,9 @@ identifiers, so never build and upload an artifact from the release branch befor
 - Wheel and sdist jobs green, and the GitHub release is marked as a pre-release only if the tag
   carries a pre-release suffix.
 - `pip install qiskit-fermions==X.Y.Z` reports exactly `X.Y.Z`, with no `+<sha>` suffix.
+- A Zenodo record for `X.Y.Z` exists, with the authors from `CITATION.cff` rather than GitHub's
+  contributor list (Zenodo's fallback when it cannot read the file). If none appeared, check the
+  Errors tab of the repository's entry in Zenodo's GitHub settings.
 - Documentation builds pass on both `main` and `stable/X.Y`, the release notes page of
   `stable/X.Y/` is headed `X.Y.Z` (after the republish), and `stable/X.Y/` appears on the Pages
   index. `main`'s page shows `X.Y.Z` only for the first tag of a series.

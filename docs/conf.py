@@ -27,9 +27,9 @@ logging.getLogger("qiskit").setLevel(logging.WARNING)
 sys.path.insert(0, os.path.abspath(".."))
 
 project = "Qiskit Fermions"
-project_copyright = "2026, Qiskit addons team"
+project_copyright = "2026, Qiskit Fermions team"
 description = "An extension of Qiskit for working with fermionic systems"
-author = "Qiskit addons team"
+author = "Qiskit Fermions team"
 language = "en"
 release = metadata_version("qiskit-fermions")
 
