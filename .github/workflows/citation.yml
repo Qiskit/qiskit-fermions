@@ -1,7 +1,7 @@
-name: Citation preview
+name: Citation metadata
 
 # Note the `paths` filter: this workflow does not report a status at all on pull requests that don't
-# touch `CITATION.bib`.  That makes it unsuitable as a required status check (a required check that is
+# touch `CITATION.cff`.  That makes it unsuitable as a required status check (a required check that is
 # never reported blocks merging forever), which is why it is deliberately not part of
 # `branch-protection.yml`.
 
@@ -10,74 +10,31 @@ on:
     branches:
       - main
       - 'stable/**'
-    paths: ['CITATION.bib', '.github/workflows/citation.yml']
+    paths: ['CITATION.cff', '.github/workflows/citation.yml']
   pull_request:
     branches:
       - main
       - 'stable/**'
-    paths: ['CITATION.bib', '.github/workflows/citation.yml']
+    paths: ['CITATION.cff', '.github/workflows/citation.yml']
 
 concurrency:
   group: ${{ github.repository }}-${{ github.ref }}-${{ github.head_ref }}-${{ github.workflow }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-preview:
+  validate:
     if: github.repository_owner == 'Qiskit'
-    name: build citation preview
+    name: validate CITATION.cff
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - name: Check for non-ASCII characters
-        run: |
-          # Fail immediately if there are any non-ASCII characters in
-          # the BibTeX source.  We prefer "escaped codes" rather than
-          # UTF-8 characters in order to ensure the bibliography will
-          # display correctly even in documents that do not contain
-          # \usepackage[utf8]{inputenc}.
-          if [ -f "CITATION.bib" ]; then
-          python3 -c 'open("CITATION.bib", encoding="ascii").read()'
-          fi
-      - name: Install LaTeX
-        run: |
-          if [ -f "CITATION.bib" ]; then
-          sudo apt-get update
-          sudo apt-get install -y texlive-latex-base texlive-publishers
-          fi
-      - name: Run LaTeX
-        run: |
-          if [ -f "CITATION.bib" ]; then
-          arr=(${GITHUB_REPOSITORY//\// })
-          export REPO=${arr[1]}
-          cat <<- EOF > citation-preview.tex
-          \documentclass[preprint,aps,physrev,notitlepage]{revtex4-2}
-          \usepackage{hyperref}
-          \begin{document}
-          \title{\texttt{$REPO} BibTeX test}
-          \maketitle
-          \noindent
-          \texttt{$REPO}
-          \cite{$REPO}
-          \bibliography{CITATION}
-          \end{document}
-          EOF
-          pdflatex citation-preview
-          fi
-      - name: Run BibTeX
-        run: |
-          if [ -f "CITATION.bib" ]; then
-          bibtex citation-preview
-          fi
-      - name: Re-run LaTeX
-        run: |
-          if [ -f "CITATION.bib" ]; then
-          pdflatex citation-preview
-          pdflatex citation-preview
-          fi
-      - name: Upload PDF
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: citation-preview.pdf
-          path: citation-preview.pdf
+      # Both GitHub's "Cite this repository" widget and Zenodo read this file, and both silently fall
+      # back to guessed metadata when it does not parse.  Also print the BibTeX and Zenodo renderings
+      # so that a reviewer can see what each consumer will show.  `pipx` ships with the runner image.
+      - name: Validate against the CFF schema
+        run: pipx run --spec cffconvert==2.0.0 cffconvert --validate
+      - name: Show the BibTeX rendering
+        run: pipx run --spec cffconvert==2.0.0 cffconvert -f bibtex
+      - name: Show the Zenodo rendering
+        run: pipx run --spec cffconvert==2.0.0 cffconvert -f zenodo

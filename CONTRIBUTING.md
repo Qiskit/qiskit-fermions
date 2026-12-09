@@ -41,4 +41,18 @@ Please refer to [`docs/README.md`](docs/README.md).
 
 Please refer to [`docs/release-process.md`](docs/release-process.md).
 
+## Authorship and citation
+
+The authors listed in [`CITATION.cff`](CITATION.cff) appear in this package's citation and in its
+Zenodo records. They are the people who have made substantial, sustained contributions to the
+design, implementation, or maintenance of the package, followed by the "Qiskit Fermions
+contributors". That last entry stands for everyone else who has contributed, whether through code,
+documentation, reviews, or issues. Commits are recorded in the repository's history and its
+[list of contributors](https://github.com/Qiskit/qiskit-fermions/graphs/contributors?all=1); reviews
+and issues are recorded on GitHub, with the pull requests and issues they belong to.
+
+If you believe your contributions qualify you as a named author, open an issue or a pull request
+that adds you before the "Qiskit Fermions contributors" entry, both in `CITATION.cff` and in the
+`authors` of `pyproject.toml`.
+
 <!-- vim: set tw=100: -->

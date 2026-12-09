@@ -13,6 +13,11 @@ readme = "README.md"
 description = "A toolkit for working with fermionic systems"
 license = "Apache-2.0"
 license-files = ["LICENSE.txt"]
+# Kept in sync with the authors in `CITATION.cff` (see "Authorship and citation" in CONTRIBUTING.md).
+authors = [
+    { name = "Max Rossmannek" },
+    { name = "Qiskit Fermions contributors" },
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
