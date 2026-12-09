@@ -1,0 +1,29 @@
+# Read by GitHub's "Cite this repository" widget and by Zenodo, which archives every GitHub release.
+# Deliberately carries no `version` or `date-released`: Zenodo takes both from the release, and
+# fields here would go stale between releases. Authorship policy: see CONTRIBUTING.md.
+cff-version: 1.2.0
+message: >-
+  If you use this software in your research, please cite it as below.
+type: software
+title: Qiskit Fermions
+abstract: >-
+  qiskit-fermions extends the Qiskit SDK with tools for working on fermionic systems: data
+  structures for fermionic operators, a framework and library of operator conversion methods
+  (including fermion-to-qubit encodings), and a framework and library for synthesizing fermionic
+  circuits into qubit-based circuits.
+authors:
+  - family-names: Rossmannek
+    given-names: Max
+    orcid: "https://orcid.org/0000-0003-1725-9345"
+    affiliation: IBM Research
+  - name: Qiskit Fermions contributors
+repository-code: "https://github.com/Qiskit/qiskit-fermions"
+url: "https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions"
+license: Apache-2.0
+keywords:
+  - quantum computing
+  - qiskit
+  - fermions
+  - fermion-to-qubit encodings
+  - quantum chemistry
+  - condensed matter physics
