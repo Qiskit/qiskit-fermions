@@ -11,4 +11,4 @@
 
 ## Released documentation
 
-- [Qiskit Fermions on the IBM Quantum Platform](https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions): documentation of released versions, which the platform publishes with its own `llms.txt`
+- [Qiskit Fermions on the IBM Quantum Platform](https://quantum.cloud.ibm.com/docs/tools/qiskit-fermions): documentation of released versions, which the platform publishes with its own `llms.txt`
