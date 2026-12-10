@@ -14,11 +14,170 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
+import rustworkx as rx
+from qiskit.transpiler import CouplingMap
 from qiskit_fermions.mappers import TernaryTree, TernaryTreeEncoding
 from qiskit_fermions.mappers.library import majorana_operator
-from qiskit_fermions.mappers.optimization import hatt_tree
+from qiskit_fermions.mappers.optimization import bonsai_tree, hatt_tree
 from qiskit_fermions.operators import EdgeVertexOperator, FermionOperator, MajoranaOperator
+
+
+def spec_of(tree: TernaryTree) -> list[tuple[int, str] | None]:
+    """Returns the parent-and-label specification of ``tree``, rebuilt from ``children``.
+
+    Two trees are compared with ``==``; this is for the tests that look at where nodes ended up.
+    """
+    spec: list[tuple[int, str] | None] = [None] * tree.num_nodes
+    for node in range(tree.num_nodes):
+        for label, child in tree.children(node).items():
+            spec[child] = (node, label)
+    return spec
+
+
+class TestBonsaiOracles:
+    """Cases whose output is fully determined, so they need no external reference data."""
+
+    @pytest.mark.parametrize("num_nodes", [2, 3, 5, 6, 19])
+    def test_path_graph_is_rooted_at_its_center(self, num_nodes):
+        # A path has a unique spanning tree (itself), so nothing here is a matter of choice except
+        # the root, and the center minimizes eccentricity. An even-length path ties, and the pinned
+        # rule takes the lower index.
+        edges = [(i, i + 1) for i in range(num_nodes - 1)]
+        tree, virtual = bonsai_tree(edges, num_nodes=num_nodes)
+
+        assert virtual == [], "a path is its own spanning tree"
+        assert tree.num_nodes == num_nodes
+        assert tree.num_legs == 2 * num_nodes + 1
+        assert tree.root == (num_nodes - 1) // 2
+
+    def test_star_forces_exactly_two_virtual_edges(self):
+        # The center can take only three of the five leaves as children, so two must be attached
+        # through virtual edges, which are tree edges the graph does not provide. Leaves 4 and 5 are
+        # then each two hops from every free link, so the lowest-index rule attaches both to leaf 1.
+        edges = [(0, i) for i in range(1, 6)]
+        tree, virtual = bonsai_tree(edges, num_nodes=6)
+
+        assert tree.root == 0
+        assert virtual == [(1, 4), (1, 5)]
+        assert spec_of(tree)[4][0] == spec_of(tree)[5][0] == 1
+
+
+class TestCouplingMapAdapter:
+    """The adapter is the only logic the Python layer adds, so it gets its own tests."""
+
+    def test_coupling_map_matches_its_undirected_edge_list(self):
+        # A CouplingMap is *directed* and reports both directions of every connection. Counting a
+        # neighbor twice would consume two of a node's three links for one physical connection, so
+        # the two must agree.
+        coupling = CouplingMap.from_heavy_hex(3)
+        assert len(coupling.get_edges()) == 40, "test premise: the map is directed"
+
+        undirected = sorted({tuple(sorted(edge)) for edge in coupling.get_edges()})
+        assert len(undirected) == 20
+
+        from_map = bonsai_tree(coupling)
+        from_list = bonsai_tree(undirected, num_nodes=coupling.size())
+        assert spec_of(from_map[0]) == spec_of(from_list[0])
+        assert from_map[1] == from_list[1]
+
+    def test_matches_rustworkx_heavy_hex(self):
+        # The same graph via rustworkx, which is where the guide gets it from.
+        graph = rx.generators.heavy_hex_graph(3)
+        edges = [tuple(sorted(edge)) for edge in graph.edge_list()]
+        tree, virtual = bonsai_tree(edges, num_nodes=graph.num_nodes())
+
+        assert tree.num_nodes == 19
+        # Eccentricity 5 is attained at nodes 4, 15 and 16, and the lowest index wins.
+        assert tree.root == 4
+        assert virtual == [], "every node has degree at most 3, so the graph is spanned exactly"
+        # Far shallower than the Jordan-Wigner chain on the same device.
+        assert tree.max_weight == 6
+        assert TernaryTree.chain(19, "Z").max_weight == 19
+
+    def test_num_nodes_inferred_from_an_edge_list(self):
+        tree, _ = bonsai_tree([(0, 1), (1, 2)])
+        assert tree.num_nodes == 3
+
+    def test_num_nodes_overrides_a_coupling_maps_size(self):
+        # An explicit count wins over the map's own size; one beyond it adds an isolated node.
+        coupling = CouplingMap.from_line(3)
+        with pytest.raises(ValueError, match="not connected"):
+            bonsai_tree(coupling, num_nodes=4)
+
+    def test_heterogeneous(self):
+        coupling = CouplingMap.from_heavy_hex(3)
+        homogeneous, _ = bonsai_tree(coupling)
+        heterogeneous, _ = bonsai_tree(coupling, heterogeneous=True)
+
+        assert spec_of(homogeneous) != spec_of(heterogeneous), "the labels should differ"
+        # Only labels changed, so every node keeps its parent.
+        assert [entry and entry[0] for entry in spec_of(homogeneous)] == [
+            entry and entry[0] for entry in spec_of(heterogeneous)
+        ]
+
+    @pytest.mark.parametrize(
+        "edges, root", [([(0, -1)], None), ([(0, 1)], -1), ([(0, 2**32)], None)]
+    )
+    def test_index_outside_u32_is_an_overflow_error(self, edges, root):
+        with pytest.raises(OverflowError):
+            bonsai_tree(edges, num_nodes=2, root=root)
+
+    def test_non_integer_index_is_rejected_not_truncated(self):
+        with pytest.raises(TypeError):
+            bonsai_tree([(0, 1.9), (1, 2.2)], num_nodes=3)
+
+    def test_numpy_integers_are_accepted(self):
+        edges = [(np.int64(0), np.uint8(1)), (np.int32(1), 2)]
+        assert bonsai_tree(edges)[0] == bonsai_tree([(0, 1), (1, 2)])[0]
+
+    def test_edges_need_not_be_tuples(self):
+        # Edge lists often come as nested lists or as a NumPy array with one row per edge.
+        expected = bonsai_tree([(0, 1), (1, 2)])
+        assert bonsai_tree([[0, 1], [1, 2]]) == expected
+        assert bonsai_tree(np.array([[0, 1], [1, 2]])) == expected
+        with pytest.raises(ValueError):
+            bonsai_tree([(0, 1, 2)])
+
+    def test_growth_resumes_after_a_virtual_edge(self):
+        # Root 0 keeps its neighbors 2, 3 and 4. Node 5 is attached to node 2 through a virtual
+        # edge, and the chain 5-6-7-1 then grows from it along real edges, so one virtual edge is
+        # all the graph needs.
+        edges = [(0, 2), (0, 3), (0, 4), (0, 5), (5, 6), (6, 7), (7, 1)]
+        tree, virtual = bonsai_tree(edges, root=0)
+        assert virtual == [(2, 5)]
+        parents = [entry and entry[0] for entry in spec_of(tree)]
+        assert (parents[5], parents[6], parents[7], parents[1]) == (2, 5, 6, 7)
+
+    def test_explicit_root(self):
+        edges = [(i, i + 1) for i in range(6)]
+        tree, _ = bonsai_tree(edges, num_nodes=7, root=0)
+        assert tree.root == 0
+        # Rooting a path at its end is the worst case, which is why the default centers it.
+        assert tree.max_weight == 7
+
+
+class TestErrors:
+    def test_rejects_disconnected_graph(self):
+        with pytest.raises(ValueError, match="not connected"):
+            bonsai_tree([(0, 1)], num_nodes=4)
+
+    def test_rejects_empty_graph(self):
+        with pytest.raises(ValueError, match="at least one node"):
+            bonsai_tree([], num_nodes=0)
+
+    def test_rejects_edge_out_of_range(self):
+        with pytest.raises(ValueError, match="outside a graph"):
+            bonsai_tree([(0, 9)], num_nodes=3)
+
+    def test_rejects_root_out_of_range(self):
+        with pytest.raises(ValueError, match="not a node"):
+            bonsai_tree([(0, 1), (1, 2)], num_nodes=3, root=9)
+
+    def test_requires_num_nodes_for_an_empty_edge_list(self):
+        with pytest.raises(ValueError, match="num_nodes must be given"):
+            bonsai_tree([])
 
 
 def hopping_hamiltonian(num_modes: int) -> FermionOperator:

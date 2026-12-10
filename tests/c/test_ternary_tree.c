@@ -858,7 +858,223 @@ static int test_tree_edit_errors(void) {
     return result;
 }
 
-// HATT: a tree grown around the term structure of a Hamiltonian.
+// What `qf_ternary_tree_bonsai` writes: the tree and its virtual edges, both owned by the caller.
+typedef struct {
+    QfTernaryTree *tree;
+    uint32_t *virtual_edges;
+    uint64_t num_virtual_edges;
+} BonsaiOutput;
+
+// Calls `qf_ternary_tree_bonsai` into `out`, which starts empty, so `bonsai_free` is always safe.
+static QfExitCode bonsai(uint32_t num_nodes, uint64_t num_edges, const uint32_t *sources,
+                         const uint32_t *targets, int32_t root, bool heterogeneous,
+                         BonsaiOutput *out) {
+    out->tree = NULL;
+    out->virtual_edges = NULL;
+    out->num_virtual_edges = 0;
+    return qf_ternary_tree_bonsai(num_nodes, num_edges, sources, targets, root, heterogeneous,
+                                  &out->tree, &out->virtual_edges, &out->num_virtual_edges);
+}
+
+static void bonsai_free(BonsaiOutput *out) {
+    qf_edges_free(out->virtual_edges, out->num_virtual_edges);
+    qf_ternary_tree_free(out->tree);
+}
+
+// Bonsai grows a spanning tree of a coupling graph. A path graph has a unique spanning tree, so the
+// output is fully determined, which makes it an exact oracle needing no external data.
+static int test_bonsai_path_graph(void) {
+    uint32_t sources[6] = {0, 1, 2, 3, 4, 5};
+    uint32_t targets[6] = {1, 2, 3, 4, 5, 6};
+
+    BonsaiOutput grown;
+    int outcome = Ok;
+    if (bonsai(7, 6, sources, targets, -1, false, &grown) != QfExitCode_Success) {
+        outcome = RuntimeError;
+    } else if (grown.num_virtual_edges != 0 || grown.virtual_edges == NULL) {
+        // A path is its own spanning tree, so nothing has to be faked with SWAPs; the empty edge
+        // array is still a valid allocation to free.
+        outcome = EqualityError;
+    } else if (qf_ternary_tree_num_nodes(grown.tree) != 7 ||
+               qf_ternary_tree_max_weight(grown.tree) != 4) {
+        // Rooting at the center makes the tree shallower: weight 4 against the chain's 7.
+        outcome = EqualityError;
+    }
+    bonsai_free(&grown);
+    return outcome;
+}
+
+// A star with five leaves cannot be spanned within three links per node, so exactly two leaves must
+// be attached through virtual edges. Another exact count.
+static int test_bonsai_star_needs_virtual_edges(void) {
+    uint32_t centers[5] = {0, 0, 0, 0, 0};
+    uint32_t leaves[5] = {1, 2, 3, 4, 5};
+
+    BonsaiOutput grown;
+    if (bonsai(6, 5, centers, leaves, -1, false, &grown) != QfExitCode_Success) {
+        bonsai_free(&grown);
+        return RuntimeError;
+    }
+
+    // The center adopts leaves 1, 2 and 3. Leaves 4 and 5 are then each two hops from every free
+    // link, so the lowest-index rule attaches both to leaf 1, in that order. Edge i is the pair of
+    // entries 2 i and 2 i + 1 of the flat array.
+    const uint32_t expected[4] = {1, 4, 1, 5};
+    int outcome = Ok;
+    if (grown.num_virtual_edges != 2) {
+        outcome = EqualityError;
+    } else {
+        for (int i = 0; i < 4; i++) {
+            if (grown.virtual_edges[i] != expected[i]) {
+                outcome = EqualityError;
+            }
+        }
+    }
+    bonsai_free(&grown);
+    return outcome;
+}
+
+// After a virtual edge, growth resumes along the attached node's own real edges. Root 0 keeps its
+// neighbors 2, 3 and 4; node 5 is attached to node 2 through a virtual edge, and the chain 5-6-7-1
+// then grows from it, so that one virtual edge is all the graph needs.
+static int test_bonsai_resumes_after_a_virtual_edge(void) {
+    uint32_t sources[7] = {0, 0, 0, 0, 5, 6, 7};
+    uint32_t targets[7] = {2, 3, 4, 5, 6, 7, 1};
+
+    BonsaiOutput grown;
+    int outcome = Ok;
+    if (bonsai(8, 7, sources, targets, 0, false, &grown) != QfExitCode_Success) {
+        outcome = RuntimeError;
+    } else if (grown.num_virtual_edges != 1 || grown.virtual_edges[0] != 2 ||
+               grown.virtual_edges[1] != 5) {
+        outcome = EqualityError;
+    }
+    bonsai_free(&grown);
+    return outcome;
+}
+
+// A Bonsai tree must be usable as an encoding, and the root and labeling arguments must be honored.
+static int test_bonsai_options_and_mapping(void) {
+    // The 19-node heavy-hex graph, as rustworkx.generators.heavy_hex_graph(3) produces it.
+    const uint32_t sources[20] = {0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6, 7, 7, 8, 8, 10, 10, 11, 11};
+    const uint32_t targets[20] = {9,  13, 13, 14, 14, 9,  15, 15, 16, 12,
+                                  16, 17, 17, 18, 12, 18, 14, 16, 15, 17};
+
+    BonsaiOutput grown;
+    if (bonsai(19, 20, sources, targets, -1, false, &grown) != QfExitCode_Success) {
+        bonsai_free(&grown);
+        return RuntimeError;
+    }
+
+    int outcome = Ok;
+    const QfTernaryTree *tree = grown.tree;
+    // Every node has degree at most 3 here, so the graph is spanned exactly.
+    if (grown.num_virtual_edges != 0) {
+        outcome = EqualityError;
+    }
+    // The root has eccentricity 5, so no leg is deeper than 6 qubits, against the 19 of a chain.
+    if (qf_ternary_tree_max_weight(tree) != 6) {
+        outcome = EqualityError;
+    }
+
+    // The tree compiles into a working encoding.
+    QfTernaryTreeEncoding *encoding;
+    if (qf_ternary_tree_encoding_new(tree, NULL, &encoding) != QfExitCode_Success) {
+        outcome = RuntimeError;
+    } else {
+        qf_ternary_tree_encoding_free(encoding);
+    }
+
+    // The labeling argument reaches the labeling: node 5, off the all-Z path, has a single child,
+    // which homogeneous localization hangs off X and heterogeneous localization off Z.
+    const QfPauliLabel y_z[2] = {QfPauliLabel_Y, QfPauliLabel_Z};
+    const QfPauliLabel x_y[2] = {QfPauliLabel_X, QfPauliLabel_Y};
+    if (!has_free_labels(tree, 5, y_z, 2)) {
+        outcome = EqualityError;
+    }
+    BonsaiOutput heterogeneous;
+    if (bonsai(19, 20, sources, targets, -1, true, &heterogeneous) != QfExitCode_Success) {
+        outcome = RuntimeError;
+    } else if (!has_free_labels(heterogeneous.tree, 5, x_y, 2)) {
+        outcome = EqualityError;
+    }
+    bonsai_free(&heterogeneous);
+    bonsai_free(&grown);
+    if (outcome != Ok) {
+        return outcome;
+    }
+
+    // An explicit root is honored, and rooting a path at its end is the worst case.
+    uint32_t path_sources[6] = {0, 1, 2, 3, 4, 5};
+    uint32_t path_targets[6] = {1, 2, 3, 4, 5, 6};
+    BonsaiOutput rooted;
+    if (bonsai(7, 6, path_sources, path_targets, 0, true, &rooted) != QfExitCode_Success) {
+        outcome = RuntimeError;
+    } else if (qf_ternary_tree_max_weight(rooted.tree) != 7) {
+        outcome = EqualityError;
+    }
+    bonsai_free(&rooted);
+    return outcome;
+}
+
+// Bad graphs are reported rather than aborting.
+static int test_bonsai_errors(void) {
+    uint32_t zero[1] = {0};
+    uint32_t one[1] = {1};
+    uint32_t nine[1] = {9};
+    uint32_t path_sources[2] = {0, 1};
+    uint32_t path_targets[2] = {1, 2};
+
+    // A failed call writes no output, so the empty `BonsaiOutput` it started from stays empty.
+    BonsaiOutput failed;
+    // No nodes; an edge out of range; a disconnected graph (nodes 2 and 3 are unreachable); a root
+    // out of range.
+    if (bonsai(0, 1, zero, one, -1, false, &failed) != QfExitCode_ValueError ||
+        bonsai(3, 1, zero, nine, -1, false, &failed) != QfExitCode_ValueError ||
+        bonsai(4, 1, zero, one, -1, false, &failed) != QfExitCode_ValueError ||
+        bonsai(3, 2, path_sources, path_targets, 9, false, &failed) != QfExitCode_ValueError ||
+        failed.tree != NULL || failed.virtual_edges != NULL) {
+        return EqualityError;
+    }
+
+    // Any negative root picks the least-eccentricity node, which on this path is its center.
+    BonsaiOutput grown;
+    int outcome = Ok;
+    if (bonsai(3, 2, path_sources, path_targets, -7, false, &grown) != QfExitCode_Success) {
+        outcome = RuntimeError;
+    } else if (qf_ternary_tree_max_weight(grown.tree) != 2) {
+        outcome = EqualityError;
+    }
+    bonsai_free(&grown);
+    if (outcome != Ok) {
+        return outcome;
+    }
+
+    // Null pointers: any of the three outputs, or either endpoint array of a non-empty edge list.
+    QfTernaryTree *tree = NULL;
+    uint32_t *virtual_edges = NULL;
+    uint64_t num_virtual_edges = 0;
+    if (qf_ternary_tree_bonsai(3, 2, path_sources, path_targets, -1, false, NULL, &virtual_edges,
+                               &num_virtual_edges) != QfExitCode_NullPointerError ||
+        qf_ternary_tree_bonsai(3, 2, path_sources, path_targets, -1, false, &tree, NULL,
+                               &num_virtual_edges) != QfExitCode_NullPointerError ||
+        qf_ternary_tree_bonsai(3, 2, path_sources, path_targets, -1, false, &tree, &virtual_edges,
+                               NULL) != QfExitCode_NullPointerError ||
+        bonsai(3, 2, NULL, path_targets, -1, false, &failed) != QfExitCode_NullPointerError ||
+        bonsai(3, 2, path_sources, NULL, -1, false, &failed) != QfExitCode_NullPointerError ||
+        tree != NULL || virtual_edges != NULL) {
+        return EqualityError;
+    }
+
+    // A single node needs no edges, so empty, null arrays are fine there.
+    BonsaiOutput single;
+    outcome =
+        bonsai(1, 0, NULL, NULL, -1, false, &single) == QfExitCode_Success ? Ok : EqualityError;
+    bonsai_free(&single);
+    return outcome;
+}
+
+// HATT: a tree grown from a Hamiltonian rather than from a graph.
 static int test_hatt_tree(void) {
     int outcome = Ok;
 
@@ -956,6 +1172,11 @@ int test_ternary_tree(void) {
     num_failed += RUN_TEST(test_tree_edits);
     num_failed += RUN_TEST(test_tree_edit_errors);
     num_failed += RUN_TEST(test_hatt_tree);
+    num_failed += RUN_TEST(test_bonsai_path_graph);
+    num_failed += RUN_TEST(test_bonsai_star_needs_virtual_edges);
+    num_failed += RUN_TEST(test_bonsai_resumes_after_a_virtual_edge);
+    num_failed += RUN_TEST(test_bonsai_options_and_mapping);
+    num_failed += RUN_TEST(test_bonsai_errors);
     num_failed += RUN_TEST(test_chain_matches_jordan_wigner);
     num_failed += RUN_TEST(test_balanced_tree_is_shallower);
     num_failed += RUN_TEST(test_arbitrary_tree);
