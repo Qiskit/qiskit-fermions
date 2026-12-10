@@ -3,7 +3,7 @@
 
   [![Release](https://img.shields.io/pypi/v/qiskit-fermions?label=Release&logo=pypi&logoColor=white)](https://pypi.org/project/qiskit-fermions/)
   [![License](https://img.shields.io/github/license/Qiskit/qiskit-fermions?label=License)](LICENSE.txt)
-  [![Docs](https://img.shields.io/badge/%F0%9F%93%84%20Docs-stable-blue.svg)](https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions)
+  [![Docs](https://img.shields.io/badge/%F0%9F%93%84%20Docs-stable-blue.svg)](https://quantum.cloud.ibm.com/docs/tools/qiskit-fermions)
   [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25013011-blue.svg)](https://doi.org/10.5281/zenodo.25013011)
   [![Qiskit](https://img.shields.io/badge/Qiskit%20-%20%3E%3D2.5.0%2C%3C2.7%20-%20%236133BD?logo=Qiskit)](https://github.com/Qiskit/qiskit)
   [![Python](https://img.shields.io/badge/python-3.11%7C3.12%7C3.13%7C3.14-blue.svg)](https://www.python.org/)
@@ -35,7 +35,7 @@ Additionally, `qiskit-fermions` integrates with other tools of the ecosystem, su
 
 ### Documentation
 
-[Documentation](https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions) for this package is
+[Documentation](https://quantum.cloud.ibm.com/docs/tools/qiskit-fermions) for this package is
 available on IBM Quantum Platform.
 
 You can also preview the docs of the development branch on

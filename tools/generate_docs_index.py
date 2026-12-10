@@ -80,10 +80,10 @@ LLMS_TXT = "llms.txt"
 PREVIEW_LABEL = "ci: preview docs"
 PREVIEW_LABEL_URL = f"https://github.com/{REPO}/labels/ci%3A%20preview%20docs"
 
-#: Where the *released* documentation lives.  This is the `addons` landing page rather than the
+#: Where the *released* documentation lives.  This is the `tools` landing page rather than the
 #: `api/qiskit-fermions` API reference: the sidebar points a reader at the documentation as a whole, and
 #: the API reference is one page within it.
-RELEASED_DOCS_URL = "https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions"
+RELEASED_DOCS_URL = "https://quantum.cloud.ibm.com/docs/tools/qiskit-fermions"
 
 #: Written alongside the index; see the module docstring for why this file is essential.
 NOJEKYLL = ".nojekyll"
