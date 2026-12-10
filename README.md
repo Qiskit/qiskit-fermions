@@ -169,6 +169,13 @@ package as a whole.
 
 ----------------------------------------------------------------------------------------------------
 
+### Acknowledgments
+
+We thank everyone whose discussions, advice, and feedback have shaped this package. They are listed
+in the [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) file in this project's repository.
+
+----------------------------------------------------------------------------------------------------
+
 ### License
 
 [Apache License 2.0](LICENSE.txt)
