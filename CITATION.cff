@@ -20,7 +20,7 @@ authors:
     affiliation: IBM Research
   - name: Qiskit Fermions contributors
 repository-code: "https://github.com/Qiskit/qiskit-fermions"
-url: "https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions"
+url: "https://quantum.cloud.ibm.com/docs/tools/qiskit-fermions"
 license: Apache-2.0
 keywords:
   - quantum computing
