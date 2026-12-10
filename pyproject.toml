@@ -52,7 +52,7 @@ dependencies = [
 # Rendered as the sidebar links on the PyPI project page.
 [project.urls]
 Homepage = "https://github.com/Qiskit/qiskit-fermions"
-Documentation = "https://quantum.cloud.ibm.com/docs/addons/qiskit-fermions"
+Documentation = "https://quantum.cloud.ibm.com/docs/tools/qiskit-fermions"
 Repository = "https://github.com/Qiskit/qiskit-fermions"
 Issues = "https://github.com/Qiskit/qiskit-fermions/issues"
 
