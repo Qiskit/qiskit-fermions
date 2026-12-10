@@ -576,4 +576,4 @@ for detailed instructions.
 
 Once the bitstring samples have been obtained, these can be used in combination
 with the Hamiltonian coefficients to perform SQD post-processing, as explained in the [SQD addon
-tutorials](https://quantum.cloud.ibm.com/docs/addons/qiskit-addon-sqd/guides/overview).
+tutorials](https://quantum.cloud.ibm.com/docs/tools/qiskit-addon-sqd/guides/overview).

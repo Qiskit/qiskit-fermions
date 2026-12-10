@@ -487,7 +487,7 @@ configurations dominate, led by the reference determinant.
 
 The sampled bitstrings are the input to the classical half of SKQD. The Hamiltonian is projected onto
 the subspace the sampled configurations span and diagonalized there. This is passed to the
-[qiskit-addon-sqd](https://quantum.cloud.ibm.com/docs/addons/qiskit-addon-sqd) package, whose
+[qiskit-addon-sqd](https://quantum.cloud.ibm.com/docs/tools/qiskit-addon-sqd) package, whose
 [`diagonalize_fermionic_hamiltonian()`](https://quantum.cloud.ibm.com/docs/api/qiskit-addon-sqd/fermion#diagonalize_fermionic_hamiltonian) runs the full sample-based
 quantum diagonalization loop. It builds a subspace from batches of the sampled configurations,
 diagonalizes the Hamiltonian in it, and iteratively refines the subspace by using configuration
@@ -575,7 +575,7 @@ This guide ran the whole SKQD pipeline on a noiseless statevector simulator. On 
 transpiled `circuits` would be executed and measured in place of the statevector sampling in step
 6, with the resulting counts feeding the step-7 diagonalization unchanged. Refer to the [Qiskit
 documentation](https://quantum.cloud.ibm.com/docs/guides/intro-to-patterns) for help running circuits,
-and to the [SQD addon tutorials](https://quantum.cloud.ibm.com/docs/addons/qiskit-addon-sqd/guides/overview) for information about the
+and to the [SQD addon tutorials](https://quantum.cloud.ibm.com/docs/tools/qiskit-addon-sqd/guides/overview) for information about the
 subspace-diagonalization post-processing, including its behavior on noisy samples, where
 configuration recovery does the most work.
 
