@@ -108,7 +108,12 @@ from ._deprecated_givens import (
     GivensDecompositionOrbitalRotationSynthesis,
     GivensDecompositionSlaterDeterminantSynthesis,
 )
-from .evolution import MapperFnEvolutionSynthesis, group_wise, simplify
+from .evolution import (
+    MapperArgumentChangedWarning,
+    MapperFnEvolutionSynthesis,
+    group_wise,
+    simplify,
+)
 from .f2q_synthesis import F2QSynthesis, F2QSynthesisConfig
 from .fermionic_measure import TrivialOccupationFermionicMeasureSynthesis
 from .hop_evolution import HopEvolutionSynthesis
@@ -123,6 +128,7 @@ __all__ = [
     "GivensDecompositionOrbitalRotationSynthesis",
     "GivensDecompositionSlaterDeterminantSynthesis",
     "HopEvolutionSynthesis",
+    "MapperArgumentChangedWarning",
     "MapperFnEvolutionSynthesis",
     "TrivialOccupationFermionicMeasureSynthesis",
     "TrivialOccupationInitializeModesSynthesis",
