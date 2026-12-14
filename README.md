@@ -39,7 +39,9 @@ Additionally, `qiskit-fermions` integrates with other tools of the ecosystem, su
 available on IBM Quantum Platform.
 
 You can also preview the docs of the development branch on
-[Github pages](https://qiskit.github.io/qiskit-fermions/dev/index.html).
+[GitHub Pages](https://qiskit.github.io/qiskit-fermions/dev/index.html). Previews of the development
+branch and of labeled pull requests are published there by CI; see
+[`docs/README.md`](docs/README.md#previews).
 
 ----------------------------------------------------------------------------------------------------
 
@@ -152,6 +154,9 @@ The developer guide is located at
 in the root of this project's repository.
 By participating, you are expected to uphold Qiskit's
 [code of conduct](https://github.com/Qiskit/qiskit/blob/main/CODE_OF_CONDUCT.md).
+
+We use [GitHub issues](https://github.com/Qiskit/qiskit-fermions/issues/new/choose)
+for tracking requests and bugs.
 
 ----------------------------------------------------------------------------------------------------
 
