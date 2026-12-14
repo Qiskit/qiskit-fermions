@@ -274,7 +274,9 @@ over terms and their composition:
 ...         case _:
 ...             raise ValueError(f"not a nearest-neighbor transfer operator: {action}")
 >>>
->>> def flow_set_encoding(operator, num_qubits):
+>>> def flow_set_encoding(operator, num_modes):
+...     # one qubit per mode, plus the trailing ancilla
+...     num_qubits = num_modes + 1
 ...     return map_transfer_vertex_generators(
 ...         operator,
 ...         lambda action: flow_set_action(action, num_qubits),
@@ -284,16 +286,21 @@ over terms and their composition:
 ```
 
 #### IMPORTANT
-The [`MapperFnEvolutionSynthesis.mapper_fn`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn) expects the signature `(operator, num_qubits)`,
-and the return type must be a [`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable), which makes
-the function directly usable as a transpiler plugin. See [step 6](#flowsets-transpile).
+The [`MapperFnEvolutionSynthesis.mapper_fn`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn) expects the signature `(operator, num_modes)`,
+with the number of fermionic modes, and the return type must be a
+[`SparseObservable`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable) on as many qubits as the encoding needs for that
+many modes. Here, that is $N_f + 1$, so the function decides where the ancilla goes. This
+makes the function directly usable as a transpiler plugin. See
+[step 6](#flowsets-transpile).
 
 Applying it to the Hamiltonian from step 1 gives the encoded operator on
 $N_f + 1 = 5$ qubits:
 
 ```pycon
 >>> num_qubits = num_sites + 1
->>> encoded = flow_set_encoding(hamiltonian, num_qubits)
+>>> encoded = flow_set_encoding(hamiltonian, num_sites)
+>>> encoded.num_qubits == num_qubits
+True
 >>> for label, indices, coeff in sorted(encoded.to_sparse_list()):
 ...     print(f"{label:3s} {str(indices):12s} {coeff.real:+.2f}")
     []           +1.50
@@ -323,7 +330,7 @@ weights present in each group:
 
 ```pycon
 >>> for index, group in enumerate(hamiltonian.split_out_groups()):
-...     weights = {len(indices) for _, indices, _ in flow_set_encoding(group, num_qubits).to_sparse_list()}
+...     weights = {len(indices) for _, indices, _ in flow_set_encoding(group, num_sites).to_sparse_list()}
 ...     print(index, sorted(weights))
 0 [1]
 1 [3]
@@ -427,7 +434,7 @@ True
 >>>
 >>> def intertwines(operator):
 ...     """Whether both mappings of `operator` agree through the isometry."""
-...     flow = to_matrix(flow_set_encoding(operator, num_qubits))
+...     flow = to_matrix(flow_set_encoding(operator, num_sites))
 ...     reference = to_matrix(transfer_vertex_jordan_wigner(operator, num_sites).simplify())
 ...     return np.allclose(flow @ isometry, isometry @ reference)
 >>>
@@ -448,7 +455,7 @@ of the unconstrained global parity:
 
 ```pycon
 >>> jw_matrix = to_matrix(transfer_vertex_jordan_wigner(hamiltonian, num_sites).simplify())
->>> flow_matrix = to_matrix(flow_set_encoding(hamiltonian, num_qubits))
+>>> flow_matrix = to_matrix(flow_set_encoding(hamiltonian, num_sites))
 >>>
 >>> jw_spectrum = np.linalg.eigvalsh(jw_matrix)
 >>> flow_spectrum = np.linalg.eigvalsh(flow_matrix)
@@ -551,7 +558,9 @@ The encoding is now ready to be used by the transpiler. Two more pieces are need
 * **A layout.** The default [`TrivialF2QLayout`](../stubs/qiskit_fermions.transpiler.passes.TrivialF2QLayout.html.md#qiskit_fermions.transpiler.passes.TrivialF2QLayout) assumes one qubit per mode, which is
   wrong in this situation. [`CustomF2QLayout`](../stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md#qiskit_fermions.transpiler.passes.CustomF2QLayout) associates the fermionic register with a
   [`QuantumRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) of a different size, which is how ancilla qubits
-  enter the pipeline.
+  enter the pipeline. Where the ancilla sits is up to the mapper: it is given the number of modes
+  and returns its operator on $N_f + 1$ qubits, ancilla last. A register with more qubits
+  than the mapper uses is padded with idle qubits after them.
 * **A synthesis plugin.** [`MapperFnEvolutionSynthesis`](../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis) takes the mapper function
   directly, maps the [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate’s Hamiltonian with it, and emits a
   [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), preserving the $e^{-itH}$
@@ -563,14 +572,20 @@ The encoding is now ready to be used by the transpiler. Two more pieces are need
 Since every comparison below reruns this pipeline, it is worth wrapping once:
 
 ```pycon
+>>> import warnings
 >>> from qiskit.circuit import QuantumRegister
 >>> from qiskit.passmanager import MultiStagePassManager
 >>> from qiskit_fermions.transpiler import FermionicCircuitToDAG, QuantumDAGToCircuit
 >>> from qiskit_fermions.transpiler.passes import (
 ...     CustomF2QLayout,
 ...     F2QSynthesis,
+...     MapperArgumentChangedWarning,
 ...     MapperFnEvolutionSynthesis,
 ... )
+>>>
+>>> # `flow_set_encoding` takes the number of modes, so the reminder that this argument
+>>> # changed meaning in qiskit-fermions 0.5 is not needed
+>>> warnings.filterwarnings("ignore", category=MapperArgumentChangedWarning)
 >>>
 >>> def flow_set_pass_manager(mode_register, product_formula=None):
 ...     '''Build the pipeline mapping `mode_register` with the flow-set encoding.'''

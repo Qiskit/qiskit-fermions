@@ -75,6 +75,40 @@
   indices: Majorana index `m` is reported as mode `m // 2`. Use the new
   [`MajoranaOperator.get_majorana_support()`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator.get_majorana_support) for the Majorana indices.
 
+- The second argument that [`MapperFnEvolutionSynthesis`](stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis) passes to its
+  [`mapper_fn`](stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn) is now the number of modes of the fermionic
+  register that the operator acts on. Before, it was the number of qubits of the
+  [`QuantumRegister`](https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister) that the register is laid out on. The two differ only
+  when a register is laid out on more qubits than modes, for example with
+  [`CustomF2QLayout`](stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md#qiskit_fermions.transpiler.passes.CustomF2QLayout). [`jordan_wigner()`](stubs/qiskit_fermions.mappers.library.jordan_wigner.html.md#qiskit_fermions.mappers.library.jordan_wigner) and other mappers whose result has one qubit
+  per mode are therefore unaffected. A mapper that computes a width or qubit positions from this
+  argument, such as an encoding with ancilla qubits, must be updated to derive them from the
+  number of modes instead:
+  ```default
+  # before
+  def with_ancillas(operator, num_qubits):
+      num_modes = num_qubits // 2
+      ...
+
+  # after
+  def with_ancillas(operator, num_modes):
+      num_qubits = 2 * num_modes
+      ...
+  ```
+
+  The mapper returns its operator on as many qubits as the encoding needs for that many modes.
+  If the register is wider, the plugin pads the operator with the identity, so the surplus qubits
+  stay idle, and it raises a `ValueError` if the operator is wider than the register. Whenever
+  the number of modes differs from the number of qubits of the register, the plugin emits a
+  `MapperArgumentChangedWarning`. Once your mapper has been updated, silence it with:
+  ```default
+  from qiskit_fermions.transpiler.passes import MapperArgumentChangedWarning
+  warnings.filterwarnings("ignore", category=MapperArgumentChangedWarning)
+  ```
+
+  This warning class is transitional: it, and the warning itself, may be removed in any future
+  release without a further deprecation period.
+
 <a id="release-notes-upcoming-release-main-c-api-upgrade-notes"></a>
 
 ### C API Upgrade Notes

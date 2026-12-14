@@ -534,6 +534,40 @@ instead.</p></li>
 indices: Majorana index <code class="docutils literal notranslate"><span class="pre">m</span></code> is reported as mode <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">//</span> <span class="pre">2</span></code>. Use the new
 <a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator.get_majorana_support" title="qiskit_fermions.operators.MajoranaOperator.get_majorana_support"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MajoranaOperator.get_majorana_support()</span></code></a> for the Majorana indices.</p></li>
 </ul>
+<ul>
+<li><p>The second argument that <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis" title="qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">MapperFnEvolutionSynthesis</span></code></a> passes to its
+<a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn" title="qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn"><code class="xref py py-attr docutils literal notranslate"><span class="pre">mapper_fn</span></code></a> is now the number of modes of the fermionic
+register that the operator acts on. Before, it was the number of qubits of the
+<a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumRegister</span></code></a> that the register is laid out on. The two differ only
+when a register is laid out on more qubits than modes, for example with
+<a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html#qiskit_fermions.transpiler.passes.CustomF2QLayout" title="qiskit_fermions.transpiler.passes.CustomF2QLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomF2QLayout</span></code></a>. <a class="reference internal" href="stubs/qiskit_fermions.mappers.library.jordan_wigner.html#qiskit_fermions.mappers.library.jordan_wigner" title="qiskit_fermions.mappers.library.jordan_wigner"><code class="xref py py-func docutils literal notranslate"><span class="pre">jordan_wigner()</span></code></a> and other mappers whose result has one qubit
+per mode are therefore unaffected. A mapper that computes a width or qubit positions from this
+argument, such as an encoding with ancilla qubits, must be updated to derive them from the
+number of modes instead:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># before</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">with_ancillas</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">):</span>
+    <span class="n">num_modes</span> <span class="o">=</span> <span class="n">num_qubits</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="o">...</span>
+
+<span class="c1"># after</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">with_ancillas</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">):</span>
+    <span class="n">num_qubits</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">num_modes</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>The mapper returns its operator on as many qubits as the encoding needs for that many modes.
+If the register is wider, the plugin pads the operator with the identity, so the surplus qubits
+stay idle, and it raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> if the operator is wider than the register. Whenever
+the number of modes differs from the number of qubits of the register, the plugin emits a
+<code class="docutils literal notranslate"><span class="pre">MapperArgumentChangedWarning</span></code>. Once your mapper has been updated, silence it with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.transpiler.passes</span><span class="w"> </span><span class="kn">import</span> <span class="n">MapperArgumentChangedWarning</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">MapperArgumentChangedWarning</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This warning class is transitional: it, and the warning itself, may be removed in any future
+release without a further deprecation period.</p>
+</li>
+</ul>
 </section>
 <section id="c-api-upgrade-notes">
 <span id="release-notes-upcoming-release-main-c-api-upgrade-notes"></span><h3>C API Upgrade Notes<a class="headerlink" href="#c-api-upgrade-notes" title="Link to this heading">¶</a></h3>
@@ -928,7 +962,7 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/10</div>
+              Last updated on 2026/12/14</div>
           </div>
           <div class="right-details">
             

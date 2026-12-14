@@ -713,7 +713,9 @@ over terms and their composition:</p>
 <span class="gp">... </span>        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
 <span class="gp">... </span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"not a nearest-neighbor transfer operator: </span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">flow_set_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">flow_set_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="c1"># one qubit per mode, plus the trailing ancilla</span>
+<span class="gp">... </span>    <span class="n">num_qubits</span> <span class="o">=</span> <span class="n">num_modes</span> <span class="o">+</span> <span class="mi">1</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">map_transfer_vertex_generators</span><span class="p">(</span>
 <span class="gp">... </span>        <span class="n">operator</span><span class="p">,</span>
 <span class="gp">... </span>        <span class="k">lambda</span> <span class="n">action</span><span class="p">:</span> <span class="n">flow_set_action</span><span class="p">(</span><span class="n">action</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">),</span>
@@ -724,14 +726,19 @@ over terms and their composition:</p>
 </div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>The <a class="reference internal" href="../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn" title="qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn"><code class="xref py py-attr docutils literal notranslate"><span class="pre">MapperFnEvolutionSynthesis.mapper_fn</span></code></a> expects the signature <code class="docutils literal notranslate"><span class="pre">(operator,</span> <span class="pre">num_qubits)</span></code>,
-and the return type must be a <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseObservable</span></code></a>, which makes
-the function directly usable as a transpiler plugin. See <a class="reference internal" href="#flowsets-transpile"><span class="std std-ref">step 6</span></a>.</p>
+<p>The <a class="reference internal" href="../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn" title="qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.mapper_fn"><code class="xref py py-attr docutils literal notranslate"><span class="pre">MapperFnEvolutionSynthesis.mapper_fn</span></code></a> expects the signature <code class="docutils literal notranslate"><span class="pre">(operator,</span> <span class="pre">num_modes)</span></code>,
+with the number of fermionic modes, and the return type must be a
+<a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseObservable</span></code></a> on as many qubits as the encoding needs for that
+many modes. Here, that is <span class="math">\(N_f + 1\)</span>, so the function decides where the ancilla goes. This
+makes the function directly usable as a transpiler plugin. See
+<a class="reference internal" href="#flowsets-transpile"><span class="std std-ref">step 6</span></a>.</p>
 </div>
 <p>Applying it to the Hamiltonian from step 1 gives the encoded operator on
 <span class="math">\(N_f + 1 = 5\)</span> qubits:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">num_qubits</span> <span class="o">=</span> <span class="n">num_sites</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">encoded</span> <span class="o">=</span> <span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">encoded</span> <span class="o">=</span> <span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">encoded</span><span class="o">.</span><span class="n">num_qubits</span> <span class="o">==</span> <span class="n">num_qubits</span>
+<span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">coeff</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">encoded</span><span class="o">.</span><span class="n">to_sparse_list</span><span class="p">()):</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">3s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span><span class="si">:</span><span class="s2">12s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">coeff</span><span class="o">.</span><span class="n">real</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="go">    []           +1.50</span>
@@ -758,7 +765,7 @@ delocalizing the parity.</p>
 <p>Grouping by flow set exposes the asymmetry the construction buys. List the Pauli
 weights present in each group:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">hamiltonian</span><span class="o">.</span><span class="n">split_out_groups</span><span class="p">()):</span>
-<span class="gp">... </span>    <span class="n">weights</span> <span class="o">=</span> <span class="p">{</span><span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">)</span><span class="o">.</span><span class="n">to_sparse_list</span><span class="p">()}</span>
+<span class="gp">... </span>    <span class="n">weights</span> <span class="o">=</span> <span class="p">{</span><span class="nb">len</span><span class="p">(</span><span class="n">indices</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">indices</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">)</span><span class="o">.</span><span class="n">to_sparse_list</span><span class="p">()}</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">weights</span><span class="p">))</span>
 <span class="go">0 [1]</span>
 <span class="go">1 [3]</span>
@@ -851,7 +858,7 @@ give the same result as evolving it in the fermionic space first and mapping aft
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">intertwines</span><span class="p">(</span><span class="n">operator</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""Whether both mappings of `operator` agree through the isometry."""</span>
-<span class="gp">... </span>    <span class="n">flow</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="n">flow</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">))</span>
 <span class="gp">... </span>    <span class="n">reference</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">transfer_vertex_jordan_wigner</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">)</span><span class="o">.</span><span class="n">simplify</span><span class="p">())</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">flow</span> <span class="o">@</span> <span class="n">isometry</span><span class="p">,</span> <span class="n">isometry</span> <span class="o">@</span> <span class="n">reference</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
@@ -870,7 +877,7 @@ agrees between the two encodings even though the encodings differ. As a corollar
 agree, with every Jordan-Wigner eigenvalue appearing twice in the larger space, once for each value
 of the unconstrained global parity:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">jw_matrix</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">transfer_vertex_jordan_wigner</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">)</span><span class="o">.</span><span class="n">simplify</span><span class="p">())</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">flow_matrix</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">flow_matrix</span> <span class="o">=</span> <span class="n">to_matrix</span><span class="p">(</span><span class="n">flow_set_encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">jw_spectrum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">jw_matrix</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">flow_spectrum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigvalsh</span><span class="p">(</span><span class="n">flow_matrix</span><span class="p">)</span>
@@ -963,7 +970,9 @@ is ignored.</p>
 <li><p><strong>A layout.</strong> The default <a class="reference internal" href="../stubs/qiskit_fermions.transpiler.passes.TrivialF2QLayout.html#qiskit_fermions.transpiler.passes.TrivialF2QLayout" title="qiskit_fermions.transpiler.passes.TrivialF2QLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">TrivialF2QLayout</span></code></a> assumes one qubit per mode, which is
 wrong in this situation. <a class="reference internal" href="../stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html#qiskit_fermions.transpiler.passes.CustomF2QLayout" title="qiskit_fermions.transpiler.passes.CustomF2QLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomF2QLayout</span></code></a> associates the fermionic register with a
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumRegister</span></code></a> of a different size, which is how ancilla qubits
-enter the pipeline.</p></li>
+enter the pipeline. Where the ancilla sits is up to the mapper: it is given the number of modes
+and returns its operator on <span class="math">\(N_f + 1\)</span> qubits, ancilla last. A register with more qubits
+than the mapper uses is padded with idle qubits after them.</p></li>
 <li><p><strong>A synthesis plugin.</strong> <a class="reference internal" href="../stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html#qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis" title="qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">MapperFnEvolutionSynthesis</span></code></a> takes the mapper function
 directly, maps the <a class="reference internal" href="../stubs/qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution" title="qiskit_fermions.circuit.library.Evolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Evolution</span></code></a> gate’s Hamiltonian with it, and emits a
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PauliEvolutionGate</span></code></a>, preserving the <span class="math">\(e^{-itH}\)</span>
@@ -973,14 +982,20 @@ qubits after the mapping: Qiskit’s <a class="reference external" href="https:/
 step 7 replaces it with one that knows about flow sets.</p></li>
 </ul>
 <p>Since every comparison below reruns this pipeline, it is worth wrapping once:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumRegister</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumRegister</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.passmanager</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiStagePassManager</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.transpiler</span><span class="w"> </span><span class="kn">import</span> <span class="n">FermionicCircuitToDAG</span><span class="p">,</span> <span class="n">QuantumDAGToCircuit</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.transpiler.passes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 <span class="gp">... </span>    <span class="n">CustomF2QLayout</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">F2QSynthesis</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">MapperArgumentChangedWarning</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">MapperFnEvolutionSynthesis</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># `flow_set_encoding` takes the number of modes, so the reminder that this argument</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># changed meaning in qiskit-fermions 0.5 is not needed</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">MapperArgumentChangedWarning</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">flow_set_pass_manager</span><span class="p">(</span><span class="n">mode_register</span><span class="p">,</span> <span class="n">product_formula</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">'''Build the pipeline mapping `mode_register` with the flow-set encoding.'''</span>
@@ -1571,7 +1586,7 @@ qubit encodings (2026), <a class="reference external" href="https://arxiv.org/ab
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/10</div>
+              Last updated on 2026/12/14</div>
           </div>
           <div class="right-details">
             

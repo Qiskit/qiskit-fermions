@@ -685,9 +685,11 @@ independently callable.</p>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""The auxiliary qubit paired with fermionic mode `mode`."""</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">num_sites</span> <span class="o">+</span> <span class="n">mode</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_action</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_action</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""Map one generalized transfer operator to its Verstraete-Cirac Pauli."""</span>
-<span class="gp">... </span>    <span class="n">num_sites</span> <span class="o">=</span> <span class="n">width</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="gp">... </span>    <span class="c1"># one site per mode, and one ancilla per site after all the sites</span>
+<span class="gp">... </span>    <span class="n">num_sites</span> <span class="o">=</span> <span class="n">num_modes</span>
+<span class="gp">... </span>    <span class="n">width</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">num_sites</span>
 <span class="gp">... </span>    <span class="n">ancilla</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">ancilla_qubit</span><span class="p">,</span> <span class="n">num_sites</span><span class="o">=</span><span class="n">num_sites</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">generator</span>
 <span class="gp">... </span>    <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">k</span><span class="p">:</span>  <span class="c1"># vertex operator V_j = Z_j</span>
@@ -713,26 +715,31 @@ independently callable.</p>
 <span class="gp">... </span>    <span class="n">v_k</span> <span class="o">=</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">from_sparse_list</span><span class="p">([(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">)],</span> <span class="n">num_qubits</span><span class="o">=</span><span class="n">width</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span> <span class="o">*</span> <span class="n">v_j</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">v_k</span><span class="p">)</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">operator</span><span class="p">))</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""Map a TransferVertexOperator to a qubit observable, Verstraete-Cirac style."""</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">map_transfer_vertex_generators</span><span class="p">(</span>
 <span class="gp">... </span>        <span class="n">operator</span><span class="p">,</span>
-<span class="gp">... </span>        <span class="n">partial</span><span class="p">(</span><span class="n">vc_action</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="n">cols</span><span class="p">),</span>
-<span class="gp">... </span>        <span class="n">identity</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">width</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">partial</span><span class="p">(</span><span class="n">vc_action</span><span class="p">,</span> <span class="n">num_modes</span><span class="o">=</span><span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="n">cols</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">identity</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">num_modes</span><span class="p">),</span>
 <span class="gp">... </span>        <span class="n">compose</span><span class="o">=</span><span class="n">SparseObservable</span><span class="o">.</span><span class="n">compose</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="p">)</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="c1"># bind the lattice width once; the transpiler only ever passes (operator, width)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># bind the lattice width once; the transpiler only ever passes (operator, num_modes)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">encoding</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">vc_encoding</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">num_qubits</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">num_sites</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">num_qubits</span>
 <span class="go">18</span>
 </pre></div>
 </div>
+<p>The encoding is given the number of modes, not the number of qubits, and decides the width of its
+result itself. That is how the transpiler calls it: with the number of modes of the register,
+padding the result with idle qubits to the width of the register. An encoding that is given the
+width instead would have to recover the number of sites from it (as <code class="docutils literal notranslate"><span class="pre">width</span> <span class="pre">//</span> <span class="pre">2</span></code>), and that
+number would be wrong as soon as a register holds more qubits than the encoding needs.</p>
 <p>The point of grouping before mapping can be seen immediately: each flow set encodes to a
 single Pauli shape, uniform across the whole set.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
-<span class="gp">... </span>    <span class="n">observable</span> <span class="o">=</span> <span class="n">encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="o">.</span><span class="n">split_out_groups</span><span class="p">()[</span><span class="n">index</span><span class="p">],</span> <span class="n">num_qubits</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">observable</span> <span class="o">=</span> <span class="n">encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="o">.</span><span class="n">split_out_groups</span><span class="p">()[</span><span class="n">index</span><span class="p">],</span> <span class="n">num_sites</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">shapes</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">label</span> <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">observable</span><span class="o">.</span><span class="n">to_sparse_list</span><span class="p">()})</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">shapes</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="go">east      ['XXZ']</span>
@@ -756,7 +763,8 @@ argument selects how the resulting
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PauliEvolutionGate</span></code></a> is decomposed. Compare
 <a class="reference internal" href="1d_fermi_hubbard.html#flowsets-transpile"><span class="std std-ref">step 6 of the 1D guide</span></a>, which builds the same pipeline for a
 single ancilla.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumRegister</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantumRegister</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.passmanager</span><span class="w"> </span><span class="kn">import</span> <span class="n">MultiStagePassManager</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.synthesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">LieTrotter</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.circuit</span><span class="w"> </span><span class="kn">import</span> <span class="n">FermionicCircuit</span>
@@ -766,8 +774,13 @@ single ancilla.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.transpiler.passes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
 <span class="gp">... </span>    <span class="n">CustomF2QLayout</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">F2QSynthesis</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">MapperArgumentChangedWarning</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="n">MapperFnEvolutionSynthesis</span><span class="p">,</span>
 <span class="gp">... </span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># `encoding` takes the number of modes, so the reminder that this argument changed</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># meaning in qiskit-fermions 0.5 is not needed</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="n">MapperArgumentChangedWarning</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">total_time</span> <span class="o">=</span> <span class="mf">1.0</span>
 <span class="gp">&gt;&gt;&gt;</span>
@@ -821,6 +834,40 @@ way into the circuit:</p>
 <p>That is the baseline: the encoding and the grouping are both in place, but
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LieTrotter</span></code></a> synthesizes each flow set term by term, and the
 depth grows with the lattice.</p>
+<p>Because the encoding is given the number of modes, the register can also be wider than the
+encoding needs, for example to leave room for qubits that a later stage uses. Widen it by giving
+<a class="reference internal" href="../stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html#qiskit_fermions.transpiler.passes.CustomF2QLayout" title="qiskit_fermions.transpiler.passes.CustomF2QLayout"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomF2QLayout</span></code></a> a larger <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/circuit#qiskit.circuit.QuantumRegister" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">QuantumRegister</span></code></a>. The encoding still
+places the ancilla of mode <span class="math">\(j\)</span> on qubit <span class="math">\(N + j\)</span>, and the surplus qubits stay idle, so
+each emitted operator is the narrow one padded with the identity:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">emitted_operators</span><span class="p">(</span><span class="n">num_qubits</span><span class="p">):</span>
+<span class="gp">... </span><span class="w">    </span><span class="sd">"""The width of the lowered circuit and the operators of its gates."""</span>
+<span class="gp">... </span>    <span class="n">synthesis</span> <span class="o">=</span> <span class="n">F2QSynthesis</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="n">synthesis</span><span class="o">.</span><span class="n">methods</span><span class="p">[</span><span class="s2">"Evolution"</span><span class="p">]</span> <span class="o">=</span> <span class="n">MapperFnEvolutionSynthesis</span><span class="p">(</span><span class="n">encoding</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">layout</span> <span class="o">=</span> <span class="n">CustomF2QLayout</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="p">{</span><span class="n">flow_set_circuit</span><span class="o">.</span><span class="n">register</span><span class="p">:</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="n">num_qubits</span><span class="p">,</span> <span class="s2">"q"</span><span class="p">)}</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span>    <span class="n">pass_manager</span> <span class="o">=</span> <span class="n">MultiStagePassManager</span><span class="p">(</span>
+<span class="gp">... </span>        <span class="nb">input</span><span class="o">=</span><span class="n">FermionicCircuitToDAG</span><span class="p">(),</span>
+<span class="gp">... </span>        <span class="n">layout</span><span class="o">=</span><span class="n">layout</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="n">synthesis</span><span class="o">=</span><span class="n">synthesis</span><span class="p">,</span>
+<span class="gp">... </span>        <span class="n">output</span><span class="o">=</span><span class="n">QuantumDAGToCircuit</span><span class="p">(),</span>
+<span class="gp">... </span>    <span class="p">)</span>
+<span class="gp">... </span>    <span class="n">lowered</span> <span class="o">=</span> <span class="n">pass_manager</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">flow_set_circuit</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">lowered</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span> <span class="p">[</span><span class="n">gate</span><span class="o">.</span><span class="n">operation</span><span class="o">.</span><span class="n">operator</span> <span class="k">for</span> <span class="n">gate</span> <span class="ow">in</span> <span class="n">lowered</span><span class="o">.</span><span class="n">data</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">narrow_width</span><span class="p">,</span> <span class="n">narrow_operators</span> <span class="o">=</span> <span class="n">emitted_operators</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">num_sites</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wide_width</span><span class="p">,</span> <span class="n">wide_operators</span> <span class="o">=</span> <span class="n">emitted_operators</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">num_sites</span> <span class="o">+</span> <span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">narrow_width</span><span class="p">,</span> <span class="n">wide_width</span>
+<span class="go">(18, 20)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">all</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">wide</span> <span class="o">==</span> <span class="n">narrow</span><span class="o">.</span><span class="n">apply_layout</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">wide_width</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">for</span> <span class="n">narrow</span><span class="p">,</span> <span class="n">wide</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">narrow_operators</span><span class="p">,</span> <span class="n">wide_operators</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">... </span><span class="p">)</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>An encoding that recovered the number of sites as <code class="docutils literal notranslate"><span class="pre">width</span> <span class="pre">//</span> <span class="pre">2</span></code> would instead have computed ten
+sites from the 20 qubits here, and put every ancilla on the wrong qubit.</p>
 </section>
 <section id="a-depth-2-clifford-per-flow-set">
 <span id="flowsets-2d-synthesis"></span><h2>5. A depth-2 Clifford per flow set<a class="headerlink" href="#a-depth-2-clifford-per-flow-set" title="Link to this heading">¶</a></h2>
@@ -918,9 +965,9 @@ and the second reaches to the next site along the line.</p>
 <span class="go">&lt;Figure size ... with 1 Axes&gt;</span>
 </pre></div>
 </div>
-<p>(<a class="reference download internal" download="" href="../_downloads/384c353d338a8e4c5848481f02cb470e/2d_fermi_hubbard-11.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/e299feb3a6deecee5a9c6fa330c67ed6/2d_fermi_hubbard-11.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/4a0b8f623e7cb70d35ccfa8dcbab25d3/2d_fermi_hubbard-11.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
+<p>(<a class="reference download internal" download="" href="../_downloads/3479fe00891726fc76401a71d1bf626f/2d_fermi_hubbard-12.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/09f24ddee4f1e1eb8edff0468d715620/2d_fermi_hubbard-12.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/bc577bb77b6382ee4e54386e7985ba26/2d_fermi_hubbard-12.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
 <figure class="align-default">
-<img alt="The east Clifford on a three-site line: three H gates on the ancillas followed by two layers of two CX gates each." class="plot-directive" src="../_images/2d_fermi_hubbard-11.png" />
+<img alt="The east Clifford on a three-site line: three H gates on the ancillas followed by two layers of two CX gates each." class="plot-directive" src="../_images/2d_fermi_hubbard-12.png" />
 </figure>
 <p>The square shape needs more single-qubit work (the rotations alternate along the line)
 and its second <code class="docutils literal notranslate"><span class="pre">CX</span></code> layer alternates between coupling sites and coupling ancillas:</p>
@@ -930,9 +977,9 @@ and its second <code class="docutils literal notranslate"><span class="pre">CX</
 <span class="go">&lt;Figure size ... with 1 Axes&gt;</span>
 </pre></div>
 </div>
-<p>(<a class="reference download internal" download="" href="../_downloads/3479fe00891726fc76401a71d1bf626f/2d_fermi_hubbard-12.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/09f24ddee4f1e1eb8edff0468d715620/2d_fermi_hubbard-12.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/bc577bb77b6382ee4e54386e7985ba26/2d_fermi_hubbard-12.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
+<p>(<a class="reference download internal" download="" href="../_downloads/0ca3918e416b4ed4860d8dee4fa663cd/2d_fermi_hubbard-13.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/322e827a64881763f8a691017925c54f/2d_fermi_hubbard-13.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/84d79a253211fc3ec60bc84fb97ed69b/2d_fermi_hubbard-13.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
 <figure class="align-default">
-<img alt="The south Clifford on a three-site line: alternating single-qubit rotations followed by two CX layers, the second mixing site-site and ancilla-ancilla pairs." class="plot-directive" src="../_images/2d_fermi_hubbard-12.png" />
+<img alt="The south Clifford on a three-site line: alternating single-qubit rotations followed by two CX layers, the second mixing site-site and ancilla-ancilla pairs." class="plot-directive" src="../_images/2d_fermi_hubbard-13.png" />
 </figure>
 <p>Both are two <code class="docutils literal notranslate"><span class="pre">CX</span></code> layers deep, and adding sites to the line widens them without deepening
 them; that is the whole constant-depth claim, visible by inspection. The west and north
@@ -1176,9 +1223,9 @@ edge makes the difference plain:</p>
 <span class="go">&lt;Figure size ... with 2 Axes&gt;</span>
 </pre></div>
 </div>
-<p>(<a class="reference download internal" download="" href="../_downloads/c6b04177ac2ae440e2afc1ff7afceffb/2d_fermi_hubbard-17.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/74cebb6815e63c92ac944132ffac54cf/2d_fermi_hubbard-17.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/8e136454c390ef9ca7c5d3d4d36d8351/2d_fermi_hubbard-17.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
+<p>(<a class="reference download internal" download="" href="../_downloads/0903606d7547e0890e23f810e0da7289/2d_fermi_hubbard-18.png"><code class="xref download docutils literal notranslate"><span class="pre">png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/ae368733220285e4581f2360ed4f58db/2d_fermi_hubbard-18.hires.png"><code class="xref download docutils literal notranslate"><span class="pre">hires.png</span></code></a>, <a class="reference download internal" download="" href="../_downloads/6a5c02994ca12a8706ae844edc771d64/2d_fermi_hubbard-18.pdf"><code class="xref download docutils literal notranslate"><span class="pre">pdf</span></code></a>)</p>
 <figure class="align-default">
-<img alt="Two-qubit depth and CX count against lattice edge; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 24." class="plot-directive" src="../_images/2d_fermi_hubbard-17.png" />
+<img alt="Two-qubit depth and CX count against lattice edge; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 24." class="plot-directive" src="../_images/2d_fermi_hubbard-18.png" />
 </figure>
 <p>The two-qubit depth is 24 and constant from <span class="math">\(3 \times 3\)</span> to <span class="math">\(8 \times 8\)</span>
 (that is 18 qubits up to 128), while <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LieTrotter</span></code></a> applied to
@@ -1298,8 +1345,9 @@ above. That is a five-line callback, and it slots into
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.mappers</span><span class="w"> </span><span class="kn">import</span> <span class="n">map_edge_vertex_generators</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">EdgeVertexOperator</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_edge_action</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_edge_action</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""Map one generalized *edge* operator to its Verstraete-Cirac Pauli."""</span>
+<span class="gp">... </span>    <span class="n">width</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">num_modes</span>
 <span class="gp">... </span>    <span class="n">j</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="n">generator</span>
 <span class="gp">... </span>    <span class="k">if</span> <span class="n">j</span> <span class="o">==</span> <span class="n">k</span><span class="p">:</span>  <span class="c1"># a vertex operator is the same object in both algebras</span>
 <span class="gp">... </span>        <span class="k">return</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">from_sparse_list</span><span class="p">([(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">)],</span> <span class="n">num_qubits</span><span class="o">=</span><span class="n">width</span><span class="p">)</span>
@@ -1309,14 +1357,14 @@ above. That is a five-line callback, and it slots into
 <span class="gp">... </span>    <span class="c1"># order carries the opposite sign, since a vertex and a transfer operator sharing a</span>
 <span class="gp">... </span>    <span class="c1"># mode anticommute.</span>
 <span class="gp">... </span>    <span class="n">vertex</span> <span class="o">=</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">from_sparse_list</span><span class="p">([(</span><span class="s2">"Z"</span><span class="p">,</span> <span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="mf">1.0</span><span class="p">)],</span> <span class="n">num_qubits</span><span class="o">=</span><span class="n">width</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="n">j</span> <span class="o">*</span> <span class="n">vc_action</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">vertex</span><span class="p">))</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="p">(</span><span class="o">-</span><span class="mf">2.0</span><span class="n">j</span> <span class="o">*</span> <span class="n">vc_action</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">vertex</span><span class="p">))</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_edge_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">vc_edge_encoding</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""Map an EdgeVertexOperator to a qubit observable, Verstraete-Cirac style."""</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">map_edge_vertex_generators</span><span class="p">(</span>
 <span class="gp">... </span>        <span class="n">operator</span><span class="p">,</span>
-<span class="gp">... </span>        <span class="n">partial</span><span class="p">(</span><span class="n">vc_edge_action</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">width</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="n">cols</span><span class="p">),</span>
-<span class="gp">... </span>        <span class="n">identity</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">width</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">partial</span><span class="p">(</span><span class="n">vc_edge_action</span><span class="p">,</span> <span class="n">num_modes</span><span class="o">=</span><span class="n">num_modes</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="n">cols</span><span class="p">),</span>
+<span class="gp">... </span>        <span class="n">identity</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">num_modes</span><span class="p">),</span>
 <span class="gp">... </span>        <span class="n">compose</span><span class="o">=</span><span class="n">SparseObservable</span><span class="o">.</span><span class="n">compose</span><span class="p">,</span>
 <span class="gp">... </span>    <span class="p">)</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt;</span>
@@ -1332,11 +1380,10 @@ above. That is a five-line callback, and it slots into
 <span class="gp">&gt;&gt;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">stabilizers</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
 <span class="gp">... </span><span class="w">    </span><span class="sd">"""One plaquette stabilizer per square face of the lattice."""</span>
-<span class="gp">... </span>    <span class="n">num_qubits</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">rows</span> <span class="o">*</span> <span class="n">cols</span>
 <span class="gp">... </span>    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="gp">... </span>    <span class="k">for</span> <span class="n">loop</span> <span class="ow">in</span> <span class="n">plaquette_loops</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
 <span class="gp">... </span>        <span class="n">loop_operator</span> <span class="o">=</span> <span class="n">EdgeVertexOperator</span><span class="o">.</span><span class="n">from_dict</span><span class="p">({</span><span class="nb">tuple</span><span class="p">(</span><span class="n">loop</span><span class="p">):</span> <span class="mf">1.0</span><span class="p">})</span>
-<span class="gp">... </span>        <span class="n">encoded_loop</span> <span class="o">=</span> <span class="n">vc_edge_encoding</span><span class="p">(</span><span class="n">loop_operator</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
+<span class="gp">... </span>        <span class="n">encoded_loop</span> <span class="o">=</span> <span class="n">vc_edge_encoding</span><span class="p">(</span><span class="n">loop_operator</span><span class="p">,</span> <span class="n">rows</span> <span class="o">*</span> <span class="n">cols</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
 <span class="gp">... </span>        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">encoded_loop</span> <span class="o">/</span> <span class="nb">complex</span><span class="p">(</span><span class="n">encoded_loop</span><span class="o">.</span><span class="n">coeffs</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">out</span>
 <span class="gp">&gt;&gt;&gt;</span>
@@ -1354,7 +1401,7 @@ four ancillas. They are involutory and commute with the encoded Hamiltonian, so 
 subspace is preserved by the dynamics. Both properties are statements about operators, so
 they are checked symbolically on the <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.quantum_info.SparseObservable" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SparseObservable</span></code></a> algebra,
 no <span class="math">\(2^{18} \times 2^{18}\)</span> matrices required:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">encoded</span> <span class="o">=</span> <span class="n">encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_qubits</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">encoded</span> <span class="o">=</span> <span class="n">encoding</span><span class="p">(</span><span class="n">hamiltonian</span><span class="p">,</span> <span class="n">num_sites</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">identity</span> <span class="o">=</span> <span class="n">SparseObservable</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">num_qubits</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">stabilizer</span> <span class="ow">in</span> <span class="n">plaquette_stabilizers</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">square</span> <span class="o">=</span> <span class="n">stabilizer</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">stabilizer</span><span class="p">)</span><span class="o">.</span><span class="n">simplify</span><span class="p">()</span>
@@ -1639,7 +1686,7 @@ dimensions, <a class="reference external" href="https://doi.org/10.1103/PRXQuant
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/10</div>
+              Last updated on 2026/12/14</div>
           </div>
           <div class="right-details">
             
