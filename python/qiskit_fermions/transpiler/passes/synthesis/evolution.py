@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import warnings
 from collections.abc import Callable
 from typing import TYPE_CHECKING
 
@@ -30,7 +31,38 @@ if TYPE_CHECKING:
     from qiskit.synthesis.evolution import EvolutionSynthesis
 
 MapperFunction = Callable[[OperatorTrait, int], SparseObservable]
-"""The function signature for :attr:`mapper_fn`."""
+"""The function signature for :attr:`mapper_fn`: the operator and the number of modes."""
+
+
+class MapperArgumentChangedWarning(UserWarning):
+    """The mapper of a :class:`.MapperFnEvolutionSynthesis` was given a number that changed meaning.
+
+    Since qiskit-fermions 0.5, :attr:`.MapperFnEvolutionSynthesis.mapper_fn` is given the number of
+    modes of the register, where it was given the number of qubits of the register before. The two
+    differ only for a register that is encoded in more qubits than modes, and only then is this
+    warning emitted. A mapper that computes a width or qubit positions from the number has to be
+    updated; one that uses one qubit per mode, such as :func:`.jordan_wigner`, is unaffected. Once a
+    mapper is updated, silence the warning with::
+
+        from qiskit_fermions.transpiler.passes import MapperArgumentChangedWarning
+        warnings.filterwarnings("ignore", category=MapperArgumentChangedWarning)
+
+    This warning class is transitional: it, and the warning itself, may be removed in any future
+    release without a further deprecation period.
+    """
+
+
+def _warn_changed_argument(num_modes: int, num_qubits: int) -> None:
+    warnings.warn(
+        f"The mapper_fn of MapperFnEvolutionSynthesis is given {num_modes}, the number of modes of "
+        f"the register, which is encoded in {num_qubits} qubits. Before qiskit-fermions 0.5 it was "
+        "given the number of qubits. If your mapper computes a width or qubit positions from this "
+        "number, update it (see the release notes). Silence this warning with "
+        "warnings.filterwarnings('ignore', category=MapperArgumentChangedWarning), after "
+        "from qiskit_fermions.transpiler.passes import MapperArgumentChangedWarning.",
+        MapperArgumentChangedWarning,
+        stacklevel=3,
+    )
 
 
 def simplify(mapper_fn: MapperFunction) -> MapperFunction:
@@ -57,8 +89,8 @@ def simplify(mapper_fn: MapperFunction) -> MapperFunction:
         A mapper function that simplifies whatever ``mapper_fn`` returns.
     """
 
-    def simplified(operator: OperatorTrait, num_qubits: int) -> SparseObservable:
-        return mapper_fn(operator, num_qubits).simplify()
+    def simplified(operator: OperatorTrait, num_modes: int) -> SparseObservable:
+        return mapper_fn(operator, num_modes).simplify()
 
     return simplified
 
@@ -92,13 +124,17 @@ def group_wise(mapper_fn: MapperFunction) -> MapperFunction:
         A mapper function that maps ``mapper_fn`` over the operator's groups and sums the results.
     """
 
-    def grouped(operator: OperatorTrait, num_qubits: int) -> SparseObservable:
+    def grouped(operator: OperatorTrait, num_modes: int) -> SparseObservable:
         if not operator.has_groups():
-            return mapper_fn(operator, num_qubits)
+            return mapper_fn(operator, num_modes)
 
-        accumulated = SparseObservable.zero(num_qubits)
-        for group in operator.split_out_groups():
-            accumulated += mapper_fn(group, num_qubits)
+        # the mapper decides the number of qubits, so the sum starts from its first result
+        mapped = [mapper_fn(group, num_modes) for group in operator.split_out_groups()]
+        if not mapped:  # an operator without terms has no groups to split out
+            return mapper_fn(operator, num_modes)
+        accumulated = mapped[0]
+        for group in mapped[1:]:
+            accumulated = accumulated + group
         return accumulated
 
     return grouped
@@ -173,14 +209,22 @@ class MapperFnEvolutionSynthesis:
         self.mapper_fn: MapperFunction = mapper_fn
         """The fermion-to-qubit operator mapping function.
 
-        The two input arguments should be the following:
+        The two input arguments are the following:
 
-        1. the operator to be mapped.
-        2. the number of qubits that the resulting operator should be defined on.
+        1. the operator to be mapped, in the mode indices of its whole register.
+        2. the number of modes of that register.
 
-        .. note::
-           It is the user's responsibility to ensure that this function is in-sync with the global
-           transpilation :class:`~qiskit_fermions.transpiler.F2QLayout` setting.
+        It returns the operator on the number of qubits that the encoding needs for that many modes.
+        If the qubit register of the global transpilation
+        :class:`~qiskit_fermions.transpiler.F2QLayout` setting is wider, the operator is padded with
+        the identity, so the surplus qubits stay idle. A mapper that uses one qubit per mode, such as
+        :func:`.jordan_wigner`, returns that many qubits whichever number it is given.
+
+        .. versionchanged:: 0.5
+           The second argument is the number of modes of the register. Before, it was the number of
+           qubits of the register, which an encoding with ancilla qubits cannot convert back to the
+           number of modes once the register is wider than the encoding needs. Where the two
+           numbers differ, the plugin emits a ``MapperArgumentChangedWarning``.
         """
 
         self.product_formula: EvolutionSynthesis | None = product_formula
@@ -214,10 +258,16 @@ class MapperFnEvolutionSynthesis:
         freg_indices, qreg = map_node_single_register(in_node, f2q_layout)
         local_op = in_node.op.operator
         global_op = local_op.relabel_modes(freg_indices)
+        num_modes = next(len(freg) for freg in f2q_layout if in_node.qargs[0] in freg)
+        if num_modes != len(qreg):
+            _warn_changed_argument(num_modes, len(qreg))
         # NOTE: the mapped operator is deliberately *not* simplified here. `simplify` reorders the
         # Pauli terms into a canonical order, and a product formula synthesizes them in the order it
         # receives them -- so canonicalizing discards whatever ordering `mapper_fn` chose.
-        pauli_op = self.mapper_fn(global_op, len(qreg))
+        pauli_op = self.mapper_fn(global_op, num_modes)
+        if pauli_op.num_qubits != len(qreg):
+            # keeps the qubits of the operator and adds idle ones; raises if it is too wide
+            pauli_op = pauli_op.apply_layout(None, len(qreg))
         out_dag.apply_operation_back(
             PauliEvolutionGate(pauli_op, time=in_node.op.params[0], synthesis=self.product_formula),
             qreg,

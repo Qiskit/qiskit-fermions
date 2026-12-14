@@ -27,6 +27,7 @@ from qiskit_fermions.transpiler import FermionicCircuitToDAG, QuantumDAGToCircui
 from qiskit_fermions.transpiler.passes import (
     CustomF2QLayout,
     F2QSynthesis,
+    MapperArgumentChangedWarning,
     MapperFnEvolutionSynthesis,
     TrivialF2QLayout,
 )
@@ -166,7 +167,8 @@ def test_run_lowers_barrier_under_non_trivial_layout():
     circ = _barrier_circuit(num_modes)
     layout = CustomF2QLayout({circ.register: QuantumRegister(num_qubits)})
 
-    assert _synthesize(circ, layout) == (num_qubits,)
+    with pytest.warns(MapperArgumentChangedWarning):
+        assert _synthesize(circ, layout) == (num_qubits,)
 
 
 def test_run_preserves_barrier_label():

@@ -318,7 +318,9 @@ over terms and their composition:
    ...         case _:
    ...             raise ValueError(f"not a nearest-neighbor transfer operator: {action}")
    >>>
-   >>> def flow_set_encoding(operator, num_qubits):
+   >>> def flow_set_encoding(operator, num_modes):
+   ...     # one qubit per mode, plus the trailing ancilla
+   ...     num_qubits = num_modes + 1
    ...     return map_transfer_vertex_generators(
    ...         operator,
    ...         lambda action: flow_set_action(action, num_qubits),
@@ -327,9 +329,12 @@ over terms and their composition:
    ...     ).simplify()
 
 .. important::
-   The :attr:`.MapperFnEvolutionSynthesis.mapper_fn` expects the signature ``(operator, num_qubits)``,
-   and the return type must be a :class:`~qiskit.quantum_info.SparseObservable`, which makes
-   the function directly usable as a transpiler plugin. See :ref:`step 6 <flowsets_transpile>`.
+   The :attr:`.MapperFnEvolutionSynthesis.mapper_fn` expects the signature ``(operator, num_modes)``,
+   with the number of fermionic modes, and the return type must be a
+   :class:`~qiskit.quantum_info.SparseObservable` on as many qubits as the encoding needs for that
+   many modes. Here, that is :math:`N_f + 1`, so the function decides where the ancilla goes. This
+   makes the function directly usable as a transpiler plugin. See
+   :ref:`step 6 <flowsets_transpile>`.
 
 Applying it to the Hamiltonian from step 1 gives the encoded operator on
 :math:`N_f + 1 = 5` qubits:
@@ -340,7 +345,9 @@ Applying it to the Hamiltonian from step 1 gives the encoded operator on
    :include-source:
 
    >>> num_qubits = num_sites + 1
-   >>> encoded = flow_set_encoding(hamiltonian, num_qubits)
+   >>> encoded = flow_set_encoding(hamiltonian, num_sites)
+   >>> encoded.num_qubits == num_qubits
+   True
    >>> for label, indices, coeff in sorted(encoded.to_sparse_list()):
    ...     print(f"{label:3s} {str(indices):12s} {coeff.real:+.2f}")
        []           +1.50
@@ -373,7 +380,7 @@ weights present in each group:
    :include-source:
 
    >>> for index, group in enumerate(hamiltonian.split_out_groups()):
-   ...     weights = {len(indices) for _, indices, _ in flow_set_encoding(group, num_qubits).to_sparse_list()}
+   ...     weights = {len(indices) for _, indices, _ in flow_set_encoding(group, num_sites).to_sparse_list()}
    ...     print(index, sorted(weights))
    0 [1]
    1 [3]
@@ -484,7 +491,7 @@ give the same result as evolving it in the fermionic space first and mapping aft
    >>>
    >>> def intertwines(operator):
    ...     """Whether both mappings of `operator` agree through the isometry."""
-   ...     flow = to_matrix(flow_set_encoding(operator, num_qubits))
+   ...     flow = to_matrix(flow_set_encoding(operator, num_sites))
    ...     reference = to_matrix(transfer_vertex_jordan_wigner(operator, num_sites).simplify())
    ...     return np.allclose(flow @ isometry, isometry @ reference)
    >>>
@@ -508,7 +515,7 @@ of the unconstrained global parity:
    :include-source:
 
    >>> jw_matrix = to_matrix(transfer_vertex_jordan_wigner(hamiltonian, num_sites).simplify())
-   >>> flow_matrix = to_matrix(flow_set_encoding(hamiltonian, num_qubits))
+   >>> flow_matrix = to_matrix(flow_set_encoding(hamiltonian, num_sites))
    >>>
    >>> jw_spectrum = np.linalg.eigvalsh(jw_matrix)
    >>> flow_spectrum = np.linalg.eigvalsh(flow_matrix)
@@ -613,7 +620,9 @@ The encoding is now ready to be used by the transpiler. Two more pieces are need
 * **A layout.** The default :class:`.TrivialF2QLayout` assumes one qubit per mode, which is
   wrong in this situation. :class:`.CustomF2QLayout` associates the fermionic register with a
   :class:`~qiskit.circuit.QuantumRegister` of a different size, which is how ancilla qubits
-  enter the pipeline.
+  enter the pipeline. Where the ancilla sits is up to the mapper: it is given the number of modes
+  and returns its operator on :math:`N_f + 1` qubits, ancilla last. A register with more qubits
+  than the mapper uses is padded with idle qubits after them.
 * **A synthesis plugin.** :class:`.MapperFnEvolutionSynthesis` takes the mapper function
   directly, maps the :class:`.Evolution` gate's Hamiltonian with it, and emits a
   :class:`~qiskit.circuit.library.PauliEvolutionGate`, preserving the :math:`e^{-itH}`
@@ -629,14 +638,20 @@ Since every comparison below reruns this pipeline, it is worth wrapping once:
    :nofigs:
    :include-source:
 
+   >>> import warnings
    >>> from qiskit.circuit import QuantumRegister
    >>> from qiskit.passmanager import MultiStagePassManager
    >>> from qiskit_fermions.transpiler import FermionicCircuitToDAG, QuantumDAGToCircuit
    >>> from qiskit_fermions.transpiler.passes import (
    ...     CustomF2QLayout,
    ...     F2QSynthesis,
+   ...     MapperArgumentChangedWarning,
    ...     MapperFnEvolutionSynthesis,
    ... )
+   >>>
+   >>> # `flow_set_encoding` takes the number of modes, so the reminder that this argument
+   >>> # changed meaning in qiskit-fermions 0.5 is not needed
+   >>> warnings.filterwarnings("ignore", category=MapperArgumentChangedWarning)
    >>>
    >>> def flow_set_pass_manager(mode_register, product_formula=None):
    ...     '''Build the pipeline mapping `mode_register` with the flow-set encoding.'''
@@ -976,7 +991,7 @@ parallel layers. This is the constant-depth result of Ref. [1]_.
    ...     operator = fermi_hubbard_1d(num_sites, tunneling=1.0, interaction=2.0)
    ...     operator.groups = flow_set_groups(operator)
    ...     for group in operator.split_out_groups():
-   ...         encoded = flow_set_encoding(group, num_sites + 1)
+   ...         encoded = flow_set_encoding(group, num_sites)
    ...         if not encoded.to_sparse_list():  # all-identity group
    ...             continue
    ...         gate = PauliEvolutionGate(encoded, time=time)

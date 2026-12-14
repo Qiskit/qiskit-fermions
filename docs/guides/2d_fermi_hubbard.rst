@@ -295,9 +295,11 @@ independently callable.
    ...     """The auxiliary qubit paired with fermionic mode `mode`."""
    ...     return num_sites + mode
    >>>
-   >>> def vc_action(generator, width, cols):
+   >>> def vc_action(generator, num_modes, cols):
    ...     """Map one generalized transfer operator to its Verstraete-Cirac Pauli."""
-   ...     num_sites = width // 2
+   ...     # one site per mode, and one ancilla per site after all the sites
+   ...     num_sites = num_modes
+   ...     width = 2 * num_sites
    ...     ancilla = partial(ancilla_qubit, num_sites=num_sites)
    ...     j, k = generator
    ...     if j == k:  # vertex operator V_j = Z_j
@@ -323,20 +325,26 @@ independently callable.
    ...     v_k = SparseObservable.from_sparse_list([("Z", [k], 1.0)], num_qubits=width)
    ...     return (-1.0 * v_j.compose(v_k).compose(operator)).simplify()
    >>>
-   >>> def vc_encoding(operator, width, cols):
+   >>> def vc_encoding(operator, num_modes, cols):
    ...     """Map a TransferVertexOperator to a qubit observable, Verstraete-Cirac style."""
    ...     return map_transfer_vertex_generators(
    ...         operator,
-   ...         partial(vc_action, width=width, cols=cols),
-   ...         identity=lambda: SparseObservable.identity(width),
+   ...         partial(vc_action, num_modes=num_modes, cols=cols),
+   ...         identity=lambda: SparseObservable.identity(2 * num_modes),
    ...         compose=SparseObservable.compose,
    ...     ).simplify()
    >>>
-   >>> # bind the lattice width once; the transpiler only ever passes (operator, width)
+   >>> # bind the lattice width once; the transpiler only ever passes (operator, num_modes)
    >>> encoding = partial(vc_encoding, cols=cols)
    >>> num_qubits = 2 * num_sites
    >>> num_qubits
    18
+
+The encoding is given the number of modes, not the number of qubits, and decides the width of its
+result itself. That is how the transpiler calls it: with the number of modes of the register,
+padding the result with idle qubits to the width of the register. An encoding that is given the
+width instead would have to recover the number of sites from it (as ``width // 2``), and that
+number would be wrong as soon as a register holds more qubits than the encoding needs.
 
 The point of grouping before mapping can be seen immediately: each flow set encodes to a
 single Pauli shape, uniform across the whole set.
@@ -347,7 +355,7 @@ single Pauli shape, uniform across the whole set.
    :include-source:
 
    >>> for index, name in enumerate(names):
-   ...     observable = encoding(hamiltonian.split_out_groups()[index], num_qubits)
+   ...     observable = encoding(hamiltonian.split_out_groups()[index], num_sites)
    ...     shapes = sorted({label for label, _, _ in observable.to_sparse_list()})
    ...     print(f"{name:9s} {shapes}")
    east      ['XXZ']
@@ -392,7 +400,7 @@ needs four circuits, where the 1D synthesis needs one.
    ...
    ...     def encoded(j, k):
    ...         term = TransferVertexOperator.from_dict({((j, k),): 1.0})
-   ...         return encoding(term, num_qubits)
+   ...         return encoding(term, rows * cols)
    ...
    ...     first = encoded(*bonds[0])
    ...     if first.compose(first).simplify() != SparseObservable.identity(num_qubits) * 0.25:
@@ -433,6 +441,7 @@ single ancilla.
    :nofigs:
    :include-source:
 
+   >>> import warnings
    >>> from qiskit.circuit import QuantumRegister
    >>> from qiskit.passmanager import MultiStagePassManager
    >>> from qiskit.synthesis import LieTrotter
@@ -443,8 +452,13 @@ single ancilla.
    >>> from qiskit_fermions.transpiler.passes import (
    ...     CustomF2QLayout,
    ...     F2QSynthesis,
+   ...     MapperArgumentChangedWarning,
    ...     MapperFnEvolutionSynthesis,
    ... )
+   >>>
+   >>> # `encoding` takes the number of modes, so the reminder that this argument changed
+   >>> # meaning in qiskit-fermions 0.5 is not needed
+   >>> warnings.filterwarnings("ignore", category=MapperArgumentChangedWarning)
    >>>
    >>> total_time = 1.0
    >>>
@@ -502,6 +516,46 @@ way into the circuit:
 That is the baseline: the encoding and the grouping are both in place, but
 :class:`~qiskit.synthesis.LieTrotter` synthesizes each flow set term by term, and the
 depth grows with the lattice.
+
+Because the encoding is given the number of modes, the register can also be wider than the
+encoding needs, for example to leave room for qubits that a later stage uses. Widen it by giving
+:class:`.CustomF2QLayout` a larger :class:`~qiskit.circuit.QuantumRegister`. The encoding still
+places the ancilla of mode :math:`j` on qubit :math:`N + j`, and the surplus qubits stay idle, so
+each emitted operator is the narrow one padded with the identity:
+
+.. plot::
+   :context:
+   :nofigs:
+   :include-source:
+
+   >>> def emitted_operators(num_qubits):
+   ...     """The width of the lowered circuit and the operators of its gates."""
+   ...     synthesis = F2QSynthesis()
+   ...     synthesis.methods["Evolution"] = MapperFnEvolutionSynthesis(encoding)
+   ...     layout = CustomF2QLayout(
+   ...         {flow_set_circuit.register: QuantumRegister(num_qubits, "q")}
+   ...     )
+   ...     pass_manager = MultiStagePassManager(
+   ...         input=FermionicCircuitToDAG(),
+   ...         layout=layout,
+   ...         synthesis=synthesis,
+   ...         output=QuantumDAGToCircuit(),
+   ...     )
+   ...     lowered = pass_manager.run(flow_set_circuit)
+   ...     return lowered.num_qubits, [gate.operation.operator for gate in lowered.data]
+   >>>
+   >>> narrow_width, narrow_operators = emitted_operators(2 * num_sites)
+   >>> wide_width, wide_operators = emitted_operators(2 * num_sites + 2)
+   >>> narrow_width, wide_width
+   (18, 20)
+   >>> all(
+   ...     wide == narrow.apply_layout(None, wide_width)
+   ...     for narrow, wide in zip(narrow_operators, wide_operators, strict=True)
+   ... )
+   True
+
+An encoding that recovered the number of sites as ``width // 2`` would instead have computed ten
+sites from the 20 qubits here, and put every ancilla on the wrong qubit.
 
 .. _flowsets_2d_synthesis:
 
@@ -1098,8 +1152,9 @@ above. That is a five-line callback, and it slots into
    >>> from qiskit_fermions.mappers import map_edge_vertex_generators
    >>> from qiskit_fermions.operators import EdgeVertexOperator
    >>>
-   >>> def vc_edge_action(generator, width, cols):
+   >>> def vc_edge_action(generator, num_modes, cols):
    ...     """Map one generalized *edge* operator to its Verstraete-Cirac Pauli."""
+   ...     width = 2 * num_modes
    ...     j, k = generator
    ...     if j == k:  # a vertex operator is the same object in both algebras
    ...         return SparseObservable.from_sparse_list([("Z", [j], 1.0)], num_qubits=width)
@@ -1109,14 +1164,14 @@ above. That is a five-line callback, and it slots into
    ...     # order carries the opposite sign, since a vertex and a transfer operator sharing a
    ...     # mode anticommute.
    ...     vertex = SparseObservable.from_sparse_list([("Z", [j], 1.0)], num_qubits=width)
-   ...     return (-2.0j * vc_action(generator, width, cols).compose(vertex)).simplify()
+   ...     return (-2.0j * vc_action(generator, num_modes, cols).compose(vertex)).simplify()
    >>>
-   >>> def vc_edge_encoding(operator, width, cols):
+   >>> def vc_edge_encoding(operator, num_modes, cols):
    ...     """Map an EdgeVertexOperator to a qubit observable, Verstraete-Cirac style."""
    ...     return map_edge_vertex_generators(
    ...         operator,
-   ...         partial(vc_edge_action, width=width, cols=cols),
-   ...         identity=lambda: SparseObservable.identity(width),
+   ...         partial(vc_edge_action, num_modes=num_modes, cols=cols),
+   ...         identity=lambda: SparseObservable.identity(2 * num_modes),
    ...         compose=SparseObservable.compose,
    ...     ).simplify()
    >>>
@@ -1132,11 +1187,10 @@ above. That is a five-line callback, and it slots into
    >>>
    >>> def stabilizers(rows, cols):
    ...     """One plaquette stabilizer per square face of the lattice."""
-   ...     num_qubits = 2 * rows * cols
    ...     out = []
    ...     for loop in plaquette_loops(rows, cols):
    ...         loop_operator = EdgeVertexOperator.from_dict({tuple(loop): 1.0})
-   ...         encoded_loop = vc_edge_encoding(loop_operator, num_qubits, cols)
+   ...         encoded_loop = vc_edge_encoding(loop_operator, rows * cols, cols)
    ...         out.append(encoded_loop / complex(encoded_loop.coeffs[0]))
    ...     return out
    >>>
@@ -1166,10 +1220,10 @@ above. That is a five-line callback, and it slots into
    operator cannot move it. An encoding whose plaquette operators reached the sites with
    ``X``/``Y`` would silently scramble the physical state instead.
 
-   >>> encoded_hamiltonian = encoding(hamiltonian, num_qubits)
+   >>> encoded_hamiltonian = encoding(hamiltonian, num_sites)
    >>>
    >>> transfer_loops = [
-   ...     encoding(TransferVertexOperator.from_dict({tuple(loop): 1.0}), num_qubits)
+   ...     encoding(TransferVertexOperator.from_dict({tuple(loop): 1.0}), num_sites)
    ...     for loop in plaquette_loops(rows, cols)
    ...     ]
    >>> [loop.commutes(encoded_hamiltonian) for loop in transfer_loops]
@@ -1200,7 +1254,7 @@ no :math:`2^{18} \times 2^{18}` matrices required:
    :nofigs:
    :include-source:
 
-   >>> encoded = encoding(hamiltonian, num_qubits)
+   >>> encoded = encoding(hamiltonian, num_sites)
    >>> identity = SparseObservable.identity(num_qubits)
    >>> for stabilizer in plaquette_stabilizers:
    ...     square = stabilizer.compose(stabilizer).simplify()

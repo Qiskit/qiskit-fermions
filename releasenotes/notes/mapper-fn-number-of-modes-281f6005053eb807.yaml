@@ -1,0 +1,34 @@
+---
+upgrade:
+  - |
+    The second argument that :class:`.MapperFnEvolutionSynthesis` passes to its
+    :attr:`~.MapperFnEvolutionSynthesis.mapper_fn` is now the number of modes of the fermionic
+    register that the operator acts on. Before, it was the number of qubits of the
+    :class:`~qiskit.circuit.QuantumRegister` that the register is laid out on. The two differ only
+    when a register is laid out on more qubits than modes, for example with
+    :class:`.CustomF2QLayout`. :func:`.jordan_wigner` and other mappers whose result has one qubit
+    per mode are therefore unaffected. A mapper that computes a width or qubit positions from this
+    argument, such as an encoding with ancilla qubits, must be updated to derive them from the
+    number of modes instead::
+
+        # before
+        def with_ancillas(operator, num_qubits):
+            num_modes = num_qubits // 2
+            ...
+
+        # after
+        def with_ancillas(operator, num_modes):
+            num_qubits = 2 * num_modes
+            ...
+
+    The mapper returns its operator on as many qubits as the encoding needs for that many modes.
+    If the register is wider, the plugin pads the operator with the identity, so the surplus qubits
+    stay idle, and it raises a ``ValueError`` if the operator is wider than the register. Whenever
+    the number of modes differs from the number of qubits of the register, the plugin emits a
+    ``MapperArgumentChangedWarning``. Once your mapper has been updated, silence it with::
+
+        from qiskit_fermions.transpiler.passes import MapperArgumentChangedWarning
+        warnings.filterwarnings("ignore", category=MapperArgumentChangedWarning)
+
+    This warning class is transitional: it, and the warning itself, may be removed in any future
+    release without a further deprecation period.

@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections import defaultdict
 from functools import partial
 
+import pytest
 from qiskit.circuit import QuantumRegister
 from qiskit.passmanager import MultiStagePassManager
 from qiskit.quantum_info import SparseObservable
@@ -27,6 +28,7 @@ from qiskit_fermions.transpiler import FermionicCircuitToDAG, QuantumDAGToCircui
 from qiskit_fermions.transpiler.passes import (
     CustomF2QLayout,
     F2QSynthesis,
+    MapperArgumentChangedWarning,
     MapperFnEvolutionSynthesis,
     simplify,
 )
@@ -95,15 +97,17 @@ def build_fermi_hubbard_square_lattice(
 # general and only implemented for the purposes of this test.
 def derby_klassen(
     op: MajoranaOperator,
-    num_qubits: int,
+    num_modes: int,
     initial_state: list[bool],
     edge_face_map: dict[tuple[int, int], int],
 ) -> SparseObservable:
     """Implements the Derby-Klassen fermion-to-qubit encoding. [1]_
 
+    The resulting operator acts on one qubit per mode, followed by one auxiliary qubit per face.
+
     Args:
         op: the operator to encode.
-        num_qubits: the total number of qubits in the resulting operator.
+        num_modes: the number of fermionic modes of the register.
         initial_state: the initial occupation state of the fermionic modes.
         edge_face_map: a mapping of fermionic lattice edges to auxiliary qubit indices.
 
@@ -116,6 +120,7 @@ def derby_klassen(
     """
     assert op.is_even()
 
+    num_qubits = num_modes + len(set(edge_face_map.values()))
     mapped_operator = SparseObservable.zero(num_qubits)
 
     for terms, coeff in op.iter_terms():
@@ -193,7 +198,8 @@ def test_derby_klassen():
         (14, 10): 19,
         (14, 13): 19,
     }
-    qop = derby_klassen(hamil, num_qubits, initial_state, edge_face_map)
+    qop = derby_klassen(hamil, 16, initial_state, edge_face_map)
+    assert qop.num_qubits == num_qubits
 
     expected = SparseObservable.from_list(
         [
@@ -348,6 +354,8 @@ def test_custom_layout():
         output=QuantumDAGToCircuit(),
     )
 
-    qu_circ = pm.run(circ)
+    # the 16 modes are laid out on 20 qubits, so the plugin flags the changed mapper argument
+    with pytest.warns(MapperArgumentChangedWarning):
+        qu_circ = pm.run(circ)
     qu_circ_decomp = qu_circ.decompose()
     assert qu_circ_decomp.depth(lambda instr: len(instr.qubits) == 2) == 93
