@@ -129,6 +129,10 @@ in the root of this project's repository.
 By participating, you are expected to uphold Qiskit's `code of conduct
 <https://github.com/Qiskit/qiskit/blob/main/CODE_OF_CONDUCT.md>`_.
 
+This package uses `GitHub issues <https://github.com/Qiskit/qiskit-fermions/issues/new/choose>`_
+for tracking requests and bugs.
+
+
 Citing this package
 -------------------
 
@@ -145,10 +149,12 @@ share the DOI `10.5281/zenodo.25013011
 one. Its Zenodo page lists the DOI of every release, and it is the one to use
 for citing the package as a whole.
 
+
 License
 -------
 
 `Apache License 2.0 <https://github.com/Qiskit/qiskit-fermions/blob/main/LICENSE.txt>`_
+
 
 Deprecation policy
 ------------------

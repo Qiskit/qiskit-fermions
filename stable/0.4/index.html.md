@@ -109,6 +109,9 @@ The developer guide is located at [CONTRIBUTING.md](https://github.com/Qiskit/qi
 in the root of this project’s repository.
 By participating, you are expected to uphold Qiskit’s [code of conduct](https://github.com/Qiskit/qiskit/blob/main/CODE_OF_CONDUCT.md).
 
+This package uses [GitHub issues](https://github.com/Qiskit/qiskit-fermions/issues/new/choose)
+for tracking requests and bugs.
+
 ## Citing this package
 
 If you use this package in your research, please cite it. Its citation metadata
