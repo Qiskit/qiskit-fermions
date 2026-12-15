@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="module-qiskit_fermions.circuit"></a>
 
 # Circuit Representation

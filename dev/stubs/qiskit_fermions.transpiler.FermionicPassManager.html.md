@@ -53,7 +53,7 @@ Replace a particular pass in the scheduler.
 * **Return type:**
   None
 
-#### run(in_programs, callback=None, num_processes=None, , property_set=None, \*\*kwargs)
+#### run(in_programs, callback=None, num_processes=None, `*`, property_set=None, \*\*kwargs)
 
 Run all the passes on the specified `in_programs`.
 

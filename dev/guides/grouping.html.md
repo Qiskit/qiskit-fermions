@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="grouping-explanation"></a>
 
 # Group operator terms: use the operator structure
@@ -43,9 +46,7 @@ group indices accordingly.
 >>> groups = [0, 0, 1, 2, 1, 3, 3]
 ```
 
-([`png`](_downloads/f6414962d9cef933b0e85e11ec75640e/grouping-2.png), [`hires.png`](_downloads/c65520217e69591c3f7768b5754e5266/grouping-2.hires.png), [`pdf`](_downloads/0d33175ce85e6909a97cabd85f9cf5a5/grouping-2.pdf))
-
-![A two-by-three lattice of six Majorana modes, numbered 0 to 5, joined by seven undirected edges. Each edge is labeled with its group: the bottom row (edges 0-1 and 1-2) is group 0, the two outer columns (edges 0-3 and 2-5) are group 1, the middle column (edge 1-4) is group 2, and the top row (edges 3-4 and 4-5) is group 3.](../_images/grouping-2.png)
+![A two-by-three lattice of six Majorana modes, numbered 0 to 5, joined by seven undirected edges. Each edge is labeled with its group: the bottom row (edges 0-1 and 1-2) is group 0, the two outer columns (edges 0-3 and 2-5) are group 1, the middle column (edge 1-4) is group 2, and the top row (edges 3-4 and 4-5) is group 3.](_build/html/_markdown_build/plot_directive/guides/grouping-2.*)
 
 This is a simple two-by-three lattice of Majorana modes, numbered like the generators of a
 [`MajoranaOperator`](../stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator). Each edge between modes $j$ and $k$ represents the Majorana
@@ -139,9 +140,7 @@ distinct modes, anticommute exactly when they share one mode, so every term clas
 on the edges that meet it at either end. For this operator, the clash graph is therefore the line
 graph of the lattice.
 
-([`png`](_downloads/4e07215e807ee48fa8933f3284056a93/grouping-4.png), [`hires.png`](_downloads/bccdd5f6cd8337acb6e991a605328ca5/grouping-4.hires.png), [`pdf`](_downloads/a3617e5c31be1696093648316eadbfa4/grouping-4.pdf))
-
-![The clash graph drawn over the gray lattice from the start of this guide. Each of the seven terms is a white node at the midpoint of its edge, labeled with its bilinear, for example γ₀γ₁. Dashed red lines join the ten pairs of terms that do not commute, which are exactly the pairs of edges that meet at a lattice vertex.](../_images/grouping-4.png)
+![The clash graph drawn over the gray lattice from the start of this guide. Each of the seven terms is a white node at the midpoint of its edge, labeled with its bilinear, for example γ₀γ₁. Dashed red lines join the ten pairs of terms that do not commute, which are exactly the pairs of edges that meet at a lattice vertex.](_build/html/_markdown_build/plot_directive/guides/grouping-4.*)
 
 Coloring it assigns the group indices directly:
 
@@ -183,9 +182,7 @@ two figures also shows where the groupings differ. For example, $\gamma_0 \gamma
 $\gamma_1 \gamma_2$ share group 0 in the first figure, but they clash and so receive different
 colors here. The coloring also needs only three groups where the hand-written grouping uses four.
 
-([`png`](_downloads/4e3ba7eff69d528a5696caaeea6a33e5/grouping-6.png), [`hires.png`](_downloads/9afabbad745e53791a9fe92df5799424/grouping-6.hires.png), [`pdf`](_downloads/bf2db3bc5cd82ba223a421dddde350d2/grouping-6.pdf))
-
-![The clash graph over the lattice, now colored by the three commuting groups, with each edge and its term in the same color. Blue holds γ₃γ₀, γ₁γ₄, and γ₅γ₂; orange holds γ₀γ₁ and γ₅γ₄; green holds γ₁γ₂ and γ₄γ₃. Every dashed red clash line joins two different colors.](../_images/grouping-6.png)
+![The clash graph over the lattice, now colored by the three commuting groups, with each edge and its term in the same color. Blue holds γ₃γ₀, γ₁γ₄, and γ₅γ₂; orange holds γ₀γ₁ and γ₅γ₄; green holds γ₁γ₂ and γ₄γ₃. Every dashed red clash line joins two different colors.](_build/html/_markdown_build/plot_directive/guides/grouping-6.*)
 
 #### IMPORTANT
 **The hand-written groups above are not commuting groups.** Their lines resemble the *line flow

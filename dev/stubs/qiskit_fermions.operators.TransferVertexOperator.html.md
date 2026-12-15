@@ -43,9 +43,7 @@ $$
 
 A simple example can be represented visually like so:
 
-([`png`](_downloads/9b29ba882d872d603ce04ba00a323e1d/qiskit_fermions-operators-TransferVertexOperator-1.png), [`hires.png`](_downloads/28a96f1295b4a75330ae4972bfcaa53a/qiskit_fermions-operators-TransferVertexOperator-1.hires.png), [`pdf`](_downloads/7bfeeab38b20dabda4b5c90b6236e374/qiskit_fermions-operators-TransferVertexOperator-1.pdf))
-
-![A visual depication of a transfer-vertex operator.](../_images/qiskit_fermions-operators-TransferVertexOperator-1.png)
+![A visual depication of a transfer-vertex operator.](_build/html/_markdown_build/plot_directive/stubs/qiskit_fermions-operators-TransferVertexOperator-1.*)
 
 We can abuse the notation a little bit and define $V_j = T_{jj}$ which reflects how the
 internal data structure of this operator works. This makes the definition of the entire

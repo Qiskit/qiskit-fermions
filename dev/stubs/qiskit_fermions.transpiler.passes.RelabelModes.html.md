@@ -1,6 +1,6 @@
 # RelabelModes
 
-### *class* RelabelModes(permutation=None, , solver=None, \*\*kwargs)
+### *class* RelabelModes(permutation=None, `*`, solver=None, \*\*kwargs)
 
 A transpilation pass to relabel the fermionic modes.
 
@@ -66,9 +66,7 @@ measurements read modes `0..5` in order; after synthesis they sit on permuted qu
 still writes into the classical bit of the mode it measures, so the `meas` labels remain in the
 original order:
 
-([`png`](_downloads/54d61cc08494784415151da11c267454/qiskit_fermions-transpiler-passes-RelabelModes-2.png), [`hires.png`](_downloads/2a1569ea04412a9923173a1178c7f2ac/qiskit_fermions-transpiler-passes-RelabelModes-2.hires.png), [`pdf`](_downloads/cad8daf08a377c385fa6c9d7fe1895e3/qiskit_fermions-transpiler-passes-RelabelModes-2.pdf))
-
-![The fermionic circuit and its transpiled form, whose measurements sit on permuted qubits while writing into classical bits that remain in the original mode order.](../_images/qiskit_fermions-transpiler-passes-RelabelModes-2.png)
+![The fermionic circuit and its transpiled form, whose measurements sit on permuted qubits while writing into classical bits that remain in the original mode order.](_build/html/_markdown_build/plot_directive/stubs/qiskit_fermions-transpiler-passes-RelabelModes-2.*)
 
 Measuring the transpiled [`QuantumCircuit`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.QuantumCircuit) instead leaves you to undo the
 relabeling yourself, because those measurements were never part of the fermionic circuit and so

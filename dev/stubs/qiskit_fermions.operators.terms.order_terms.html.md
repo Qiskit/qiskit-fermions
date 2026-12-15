@@ -1,6 +1,6 @@
 # order_terms
 
-### order_terms(op, key, , reverse=False)
+### order_terms(op, key, `*`, reverse=False)
 
 Returns a copy of an operator with its terms reordered by a user-provided key.
 

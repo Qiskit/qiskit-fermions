@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="sqdrift-getting-started"></a>
 
 # Generate SqDRIFT circuits

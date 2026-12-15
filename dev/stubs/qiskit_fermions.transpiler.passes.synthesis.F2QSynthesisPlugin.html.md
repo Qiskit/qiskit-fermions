@@ -8,7 +8,7 @@ Bases: [`Protocol`](https://docs.python.org/3/library/typing.html#typing.Protoco
 
 ### Methods
 
-#### run(in_node, out_dag, , f2q_layout)
+#### run(in_node, out_dag, `*`, f2q_layout)
 
 Translates the provided fermion-based circuit instruction to a qubit-based one.
 

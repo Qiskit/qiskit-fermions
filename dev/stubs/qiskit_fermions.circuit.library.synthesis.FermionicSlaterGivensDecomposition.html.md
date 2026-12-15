@@ -1,6 +1,6 @@
 # FermionicSlaterGivensDecomposition
 
-### *class* FermionicSlaterGivensDecomposition(, atol=1e-12)
+### *class* FermionicSlaterGivensDecomposition(`*`, atol=1e-12)
 
 The decomposition of a Slater determinant preparation into Givens rotations.
 

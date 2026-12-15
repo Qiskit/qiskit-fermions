@@ -1,6 +1,6 @@
 # F2FSynthesis
 
-### *class* F2FSynthesis(config=None, , apply=True, filter=None)
+### *class* F2FSynthesis(config=None, `*`, apply=True, filter=None)
 
 A transpilation pass breaking gates down into smaller ones in fermionic space.
 

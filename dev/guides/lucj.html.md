@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="lucj-transpilation"></a>
 
 # Transpile an LUCJ ansatz
@@ -117,9 +120,7 @@ the beta modes `norb..2*norb` independently.
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/ed5c818557654f5281930d9f7469d8f4/lucj-3.png), [`hires.png`](_downloads/fef80b962e119308964be7a854d7015a/lucj-3.hires.png), [`pdf`](_downloads/1aa501aed21c084b03d7c5d0a4fea9fd/lucj-3.pdf))
-
-![The gates that the UCJ ansatz decomposes into.](../_images/lucj-3.png)
+![The gates that the UCJ ansatz decomposes into.](_build/html/_markdown_build/plot_directive/guides/lucj-3.*)
 
 Every gate in that decomposition is still fermionic: [`OrbitalRotation`](../stubs/qiskit_fermions.circuit.library.OrbitalRotation.html.md#qiskit_fermions.circuit.library.OrbitalRotation) and
 [`Evolution`](../stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) are defined on modes, and no qubit or Pauli operator has appeared yet. That is
@@ -277,9 +278,7 @@ Coulomb evolutions into [`RZZGate`](https://quantum.cloud.ibm.com/docs/api/qiski
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/22f5f8f4f539b8e2e15c6e11ebc29b9e/lucj-7.png), [`hires.png`](_downloads/20219a6d5692c829e8b07e920e1776bf/lucj-7.hires.png), [`pdf`](_downloads/9609c59d81814ff54ba5dc6dff48692f/lucj-7.pdf))
-
-![The Jordan-Wigner transpiled LUCJ circuit.](../_images/lucj-7.png)
+![The Jordan-Wigner transpiled LUCJ circuit.](_build/html/_markdown_build/plot_directive/guides/lucj-7.*)
 
 This pipeline is exactly what
 [`generate_preset_jw_pass_manager()`](../stubs/qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager.html.md#qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager) assembles, so reach for
@@ -393,9 +392,7 @@ original mode order:
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/bc12a9cf7687843b12cae9571c9b44ff/lucj-12.png), [`hires.png`](_downloads/d13f5f39140dbe724ca5269cd96a0ca9/lucj-12.hires.png), [`pdf`](_downloads/d0191f7d22b3f8cc693d6fc30b535541/lucj-12.pdf))
-
-![The hardware-restricted LUCJ circuit routed onto the heavy-hex device coupling map.](../_images/lucj-12.png)
+![The hardware-restricted LUCJ circuit routed onto the heavy-hex device coupling map.](_build/html/_markdown_build/plot_directive/guides/lucj-12.*)
 
 #### NOTE
 The exact post-layout gate counts and depth depend on the routing/optimization passes and the

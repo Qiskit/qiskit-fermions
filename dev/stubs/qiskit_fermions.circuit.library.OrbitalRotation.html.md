@@ -1,6 +1,6 @@
 # OrbitalRotation
 
-### *class* OrbitalRotation(rotation_unitary, , synthesis=None)
+### *class* OrbitalRotation(rotation_unitary, `*`, synthesis=None)
 
 Implements an orbital rotation.
 

@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="d-fermi-hubbard"></a>
 
 # Simulate 2D Fermi-Hubbard dynamics with flow sets
@@ -49,9 +52,7 @@ The first change is visible on the directed interaction graph. Sites
 are numbered in row-major order, `site(r, c) = r * cols + c`, and every bond carries both
 orientations, as the chain did in 1D, but now the bonds run along two axes:
 
-([`png`](_downloads/3441c88d9aabe1a28885aa4283550467/2d_fermi_hubbard-1.png), [`hires.png`](_downloads/3f8c0fb134e0a8cb6d44d072fac487d4/2d_fermi_hubbard-1.hires.png), [`pdf`](_downloads/6fff62c46521cd3ffb67e33229b20122/2d_fermi_hubbard-1.pdf))
-
-![A 3x3 square lattice with both orientations of every horizontal and vertical bond drawn as arrows, the center site carrying all four.](../_images/2d_fermi_hubbard-1.png)
+![A 3x3 square lattice with both orientations of every horizontal and vertical bond drawn as arrows, the center site carrying all four.](_build/html/_markdown_build/plot_directive/guides/2d_fermi_hubbard-1.*)
 
 The commutation rule is the 1D one, unchanged: two transfer operators sharing a site
 **commute** when the arrows flow through it and **anticommute** when they clash. However,
@@ -530,9 +531,7 @@ and the second reaches to the next site along the line.
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/d4e4b4a99c758f56c798d4fe6f0579d5/2d_fermi_hubbard-12.png), [`hires.png`](_downloads/e22310d9a11446025ef2f1a4cb2e7de1/2d_fermi_hubbard-12.hires.png), [`pdf`](_downloads/573cbadbfaa9c4ec5cdd254d93cc2caa/2d_fermi_hubbard-12.pdf))
-
-![The east Clifford on a three-site line: three H gates on the ancillas followed by two layers of two CX gates each.](../_images/2d_fermi_hubbard-12.png)
+![The east Clifford on a three-site line: three H gates on the ancillas followed by two layers of two CX gates each.](_build/html/_markdown_build/plot_directive/guides/2d_fermi_hubbard-12.*)
 
 The square shape needs more single-qubit work (the rotations alternate along the line)
 and its second `CX` layer alternates between coupling sites and coupling ancillas:
@@ -544,9 +543,7 @@ and its second `CX` layer alternates between coupling sites and coupling ancilla
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/df058bdeac933c07cb4088f53a8bde52/2d_fermi_hubbard-13.png), [`hires.png`](_downloads/b1278bb5be295d89b407f0c3db484538/2d_fermi_hubbard-13.hires.png), [`pdf`](_downloads/7a607dd06689a2f84b8ef3167e61a478/2d_fermi_hubbard-13.pdf))
-
-![The south Clifford on a three-site line: alternating single-qubit rotations followed by two CX layers, the second mixing site-site and ancilla-ancilla pairs.](../_images/2d_fermi_hubbard-13.png)
+![The south Clifford on a three-site line: alternating single-qubit rotations followed by two CX layers, the second mixing site-site and ancilla-ancilla pairs.](_build/html/_markdown_build/plot_directive/guides/2d_fermi_hubbard-13.*)
 
 Both are two `CX` layers deep, and adding sites to the line widens them without deepening
 them; that is the whole constant-depth claim, visible by inspection. The west and north
@@ -799,9 +796,7 @@ edge makes the difference plain:
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/81991ad0f4e32e4d7ee95ebbabfb7215/2d_fermi_hubbard-18.png), [`hires.png`](_downloads/f1de4923bdb50e7d08eded6f905b09fa/2d_fermi_hubbard-18.hires.png), [`pdf`](_downloads/3021289ac15afe3b8800f0b04690d838/2d_fermi_hubbard-18.pdf))
-
-![Two-qubit depth and CX count against lattice edge; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 24.](../_images/2d_fermi_hubbard-18.png)
+![Two-qubit depth and CX count against lattice edge; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 24.](_build/html/_markdown_build/plot_directive/guides/2d_fermi_hubbard-18.*)
 
 The two-qubit depth is 24 and constant from $3 \times 3$ to $8 \times 8$
 (that is 18 qubits up to 128), while [`LieTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.LieTrotter) applied to

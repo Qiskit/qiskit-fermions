@@ -1,6 +1,6 @@
 # groups_are_hermitian
 
-### groups_are_hermitian(op, , atol=1e-08)
+### groups_are_hermitian(op, `*`, atol=1e-08)
 
 Returns, for each group, whether the operator formed by that group’s terms is Hermitian.
 

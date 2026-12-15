@@ -1,3 +1,6 @@
+```rst
+```
+
 # Grouping Functions
 
 Refer to [Group operator terms: use the operator structure](../guides/grouping.html.md#grouping-explanation) for a detailed explanation of this module’s

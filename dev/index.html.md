@@ -1,3 +1,6 @@
+```rst
+```
+
 # Qiskit Fermions
 
 `qiskit-fermions` extends the Qiskit SDK with tools for working on fermionic

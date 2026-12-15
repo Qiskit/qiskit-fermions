@@ -1,3 +1,6 @@
+```rst
+```
+
 # Electronic Integrals
 
 The constructor functions listed here generally take the coefficients of

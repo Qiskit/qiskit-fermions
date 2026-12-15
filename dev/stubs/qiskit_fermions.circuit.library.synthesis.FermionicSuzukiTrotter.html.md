@@ -1,6 +1,6 @@
 # FermionicSuzukiTrotter
 
-### *class* FermionicSuzukiTrotter(order=2, reps=1, , merge_adjacent=True)
+### *class* FermionicSuzukiTrotter(order=2, reps=1, `*`, merge_adjacent=True)
 
 The higher-order Suzuki-Trotter product formula, applied in fermionic space.
 

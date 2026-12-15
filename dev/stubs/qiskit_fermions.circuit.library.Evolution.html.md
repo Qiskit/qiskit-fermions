@@ -1,6 +1,6 @@
 # Evolution
 
-### *class* Evolution(num_modes, operator, time=1.0, , synthesis=None, atomic=False)
+### *class* Evolution(num_modes, operator, time=1.0, `*`, synthesis=None, atomic=False)
 
 Implements the time evolution of an operator.
 

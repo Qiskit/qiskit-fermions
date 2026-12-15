@@ -47,9 +47,7 @@ condition is “exactly one” shared index rather than “at least one”.
 
 A simple example can be represented visually like so:
 
-([`png`](_downloads/299acd0cbf335ae7c3bce2f2a2b91451/qiskit_fermions-operators-EdgeVertexOperator-1.png), [`hires.png`](_downloads/7d54df0816cbd8e30555a1d05482fdd1/qiskit_fermions-operators-EdgeVertexOperator-1.hires.png), [`pdf`](_downloads/ded392edc89cccce168dd606a80440f5/qiskit_fermions-operators-EdgeVertexOperator-1.pdf))
-
-![A visual depication of an edge-vertex operator.](../_images/qiskit_fermions-operators-EdgeVertexOperator-1.png)
+![A visual depication of an edge-vertex operator.](_build/html/_markdown_build/plot_directive/stubs/qiskit_fermions-operators-EdgeVertexOperator-1.*)
 
 We can abuse the notation a little bit and define $V_j = E_{jj}$ which reflects how the
 internal data structure of this operator works. This makes the definition of the entire

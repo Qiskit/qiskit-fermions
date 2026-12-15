@@ -1,6 +1,6 @@
 # GivensDecompositionSlaterDeterminantSynthesis
 
-### *class* GivensDecompositionSlaterDeterminantSynthesis(, minimize_2q_gate_count=False)
+### *class* GivensDecompositionSlaterDeterminantSynthesis(`*`, minimize_2q_gate_count=False)
 
 **DEPRECATED** The former plugin for transpiling a [`PrepareSlaterDeterminant`](qiskit_fermions.circuit.library.PrepareSlaterDeterminant.html.md#qiskit_fermions.circuit.library.PrepareSlaterDeterminant) into Givens rotations.
 
@@ -26,7 +26,7 @@ Always `False`, see `__init__`.
 
 ### Methods
 
-#### run(in_node, out_dag, , f2q_layout)
+#### run(in_node, out_dag, `*`, f2q_layout)
 
 Runs this transpilation plugin.
 

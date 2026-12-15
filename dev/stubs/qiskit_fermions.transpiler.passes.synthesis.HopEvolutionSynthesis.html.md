@@ -1,6 +1,6 @@
 # HopEvolutionSynthesis
 
-### *class* HopEvolutionSynthesis(, atol=1e-12)
+### *class* HopEvolutionSynthesis(`*`, atol=1e-12)
 
 A high-level synthesis plugin for the evolution under a hop between two qubits.
 

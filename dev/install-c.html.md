@@ -1,3 +1,6 @@
+```rst
+```
+
 # Install the C API
 
 ## Prerequisites

@@ -1,6 +1,6 @@
 # build_excitation_span_minimization_model
 
-### build_excitation_span_minimization_model(excitations, num_modes, , objective='multi', mix_delta=0.1)
+### build_excitation_span_minimization_model(excitations, num_modes, `*`, objective='multi', mix_delta=0.1)
 
 Build a Pyomo model for ordering fermionic modes to minimize excitation spans.
 

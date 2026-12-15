@@ -1,6 +1,6 @@
 # PrepareSlaterDeterminant
 
-### *class* PrepareSlaterDeterminant(occupation, rotation_unitary, , synthesis=None)
+### *class* PrepareSlaterDeterminant(occupation, rotation_unitary, `*`, synthesis=None)
 
 Prepares a Slater determinant from an occupation and an orbital rotation.
 
