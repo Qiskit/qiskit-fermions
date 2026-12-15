@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="transpilation-explanation"></a>
 
 # Transpile fermionic circuits
@@ -89,9 +92,7 @@ Jordan-Wigner fermion-to-qubit mapping:
 // The C API for transpilation will be made available in a future release.
 ```
 
-([`png`](_downloads/bcf23a9bbf5aa4a93eefaca56b71cee7/transpilation-2.png), [`hires.png`](_downloads/e6769f86f95686f515502b925f3112ee/transpilation-2.hires.png), [`pdf`](_downloads/5d44edd8f390e6372b279cedfddd1880/transpilation-2.pdf))
-
-![The transpiled QuantumCircuit of the fermionic time evolution.](../_images/transpilation-2.png)
+![The transpiled QuantumCircuit of the fermionic time evolution.](_build/html/_markdown_build/plot_directive/guides/transpilation-2.*)
 
 ### Compare with the traditional workflow
 
@@ -115,9 +116,7 @@ approaches:
 <qiskit.circuit.instructionset.InstructionSet object at ...>
 ```
 
-([`png`](_downloads/9f50f18f5babfcdb133d6d7a1d6f3ffa/transpilation-4.png), [`hires.png`](_downloads/4a814976d243057c06a2ed96de294790/transpilation-4.hires.png), [`pdf`](_downloads/8e1393f6f0c4c26c4d32da178e1d079c/transpilation-4.pdf))
-
-![The directly constructed QuantumCircuit of the fermionic time evolution.](../_images/transpilation-4.png)
+![The directly constructed QuantumCircuit of the fermionic time evolution.](_build/html/_markdown_build/plot_directive/guides/transpilation-4.*)
 
 Both workflows produce equivalent circuits. However, the traditional workflow
 requires you to implement optimization steps manually, whereas with the

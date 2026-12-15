@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="operators-explanation"></a>
 
 # Design principles of operator representations

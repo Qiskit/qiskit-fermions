@@ -1,3 +1,6 @@
+```rst
+```
+
 # `qiskit-fermions` C API reference
 
 This is the reference for the C API of the `qiskit-fermions` package.

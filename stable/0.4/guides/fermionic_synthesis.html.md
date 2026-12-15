@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="fermionic-synthesis-explanation"></a>
 
 # Synthesize an Evolution gate in fermionic space
@@ -274,9 +277,7 @@ Qiskit selects, which improves between releases, so the numbers printed here wou
 rather than a property of the product formula. The figure below plots them instead, and what the
 comparison rests on is asserted as a relation:
 
-([`png`](_downloads/b46ec933dbb85823f1f5be6bd7d087bd/fermionic_synthesis-8.png), [`hires.png`](_downloads/36cc1f320b26faf511b580a07f07bb73/fermionic_synthesis-8.hires.png), [`pdf`](_downloads/fe86afaca28f8ed621a0840ada548368/fermionic_synthesis-8.pdf))
-
-![Grouped bars of CX count and depth per method, with order two at four repetitions clearly shorter than order one at ten.](../_images/fermionic_synthesis-8.png)
+![Grouped bars of CX count and depth per method, with order two at four repetitions clearly shorter than order one at ten.](_build/html/_markdown_build/plot_directive/guides/fermionic_synthesis-8.*)
 
 Read the last two methods together, because they are the comparison that matters. Order two with
 four repetitions is roughly ten times more accurate than order one with ten, and it gets there with

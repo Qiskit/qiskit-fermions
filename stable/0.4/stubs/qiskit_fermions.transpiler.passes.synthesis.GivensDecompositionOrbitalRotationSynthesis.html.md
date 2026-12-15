@@ -16,7 +16,7 @@ Deprecated since version 0.4.0: The class `qiskit_fermions.transpiler.passes.syn
 
 ### Methods
 
-#### run(in_node, out_dag, , f2q_layout)
+#### run(in_node, out_dag, `*`, f2q_layout)
 
 Runs this transpilation plugin.
 

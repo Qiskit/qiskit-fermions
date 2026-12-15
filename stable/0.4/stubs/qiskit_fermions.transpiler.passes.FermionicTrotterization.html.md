@@ -1,6 +1,6 @@
 # FermionicTrotterization
 
-### *class* FermionicTrotterization(synthesis, , apply=True, filter=None)
+### *class* FermionicTrotterization(synthesis, `*`, apply=True, filter=None)
 
 **DEPRECATED** The former pass to Trotterize [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gates.
 

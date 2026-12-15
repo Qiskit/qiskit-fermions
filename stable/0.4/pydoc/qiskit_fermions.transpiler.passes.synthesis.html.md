@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="module-qiskit_fermions.transpiler.passes.synthesis"></a>
 
 <a id="qiskit-fermions-transpiler-passes-synthesis-plugins"></a>

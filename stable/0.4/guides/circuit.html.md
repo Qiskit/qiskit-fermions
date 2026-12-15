@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="fermionic-circuit-explanation"></a>
 
 # Work with fermionic circuits
@@ -87,13 +90,7 @@ stack.
 >>> circuit.append(evolution, circuit.register)
 ```
 
-([`png`](_downloads/c656c99107bb439d5d056fe13666448b/circuit-2.png), [`hires.png`](_downloads/c978e8c5fa01e74032ace32415615702/circuit-2.hires.png), [`pdf`](_downloads/68981126cc731a750e988d02093d416c/circuit-2.pdf))
-
-![A simple `FermionicCircuit` with a single time evolution gate.](../_images/circuit-2.png)
-
-([`png`](_downloads/79564271ec7e02f69d7225eb17a40b1e/circuit-3.png), [`hires.png`](_downloads/a87b0986e371500adf3e1dd3a51c49e8/circuit-3.hires.png), [`pdf`](_downloads/7f17e3c00ad4fc5c51df7fc7d21c0393/circuit-3.pdf))
-
-![A decomposed `FermionicCircuit` with several time evolution gates.](../_images/circuit-3.png)
+![A simple `FermionicCircuit` with a single time evolution gate.](_build/html/_markdown_build/plot_directive/guides/circuit-2.*)![A decomposed `FermionicCircuit` with several time evolution gates.](_build/html/_markdown_build/plot_directive/guides/circuit-3.*)
 
 Notice how the operator term grouping is preserved even in simple operations
 like decomposition. This demonstrates how structural information flows through the circuit
@@ -123,9 +120,7 @@ without arguments to span every mode, or pass the modes to restrict it to:
 >>> rotations.append(OrbitalRotation(np.eye(4, dtype=complex)), rotations.register)
 ```
 
-([`png`](_downloads/46e8955a8679f469eb6734a0a0b81c9d/circuit-5.png), [`hires.png`](_downloads/10c766c3435d9178daa753d574e47f93/circuit-5.hires.png), [`pdf`](_downloads/796b9446e0baccc6000ffc0014b287cc/circuit-5.pdf))
-
-![A `FermionicCircuit` with a barrier separating two orbital rotations.](../_images/circuit-5.png)
+![A `FermionicCircuit` with a barrier separating two orbital rotations.](_build/html/_markdown_build/plot_directive/guides/circuit-5.*)
 
 Barriers survive the fermion-to-qubit transpilation, so they also constrain the
 qubit-level optimization that follows. The
@@ -181,9 +176,7 @@ evolution:
 6
 ```
 
-([`png`](_downloads/bc670a1891765047c27e74daddb3aa2f/circuit-8.png), [`hires.png`](_downloads/c24d73bef560023f5e4a0e6daa6ba1eb/circuit-8.hires.png), [`pdf`](_downloads/f8012ec68dabbed702237ba0eb0862b7/circuit-8.pdf))
-
-![A `FermionicCircuit` with repeated steps.](../_images/circuit-8.png)
+![A `FermionicCircuit` with repeated steps.](_build/html/_markdown_build/plot_directive/guides/circuit-8.*)
 
 The repetitions are flattened into the returned circuit rather than wrapped in a
 single gate, so [`count_ops()`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit.count_ops) counts two rotations per
@@ -201,9 +194,7 @@ the leading one of the next are adjacent, so
 4
 ```
 
-([`png`](_downloads/fcf756571f3635644f0ad16fee509c19/circuit-10.png), [`hires.png`](_downloads/fa2a0679187a60a7cff095970cf70fe6/circuit-10.hires.png), [`pdf`](_downloads/2e985870493dde1b4e8e2c6b95a0af47/circuit-10.pdf))
-
-![A `FermionicCircuit` with repeated steps and merged orbital rotations.](../_images/circuit-10.png)
+![A `FermionicCircuit` with repeated steps and merged orbital rotations.](_build/html/_markdown_build/plot_directive/guides/circuit-10.*)
 
 The result costs one rotation per step plus one, which is what you get by fusing
 those half-steps by hand. Writing the step in its natural symmetric form and
@@ -222,9 +213,7 @@ not fuse gates across a barrier, so every rotation survives:
 6
 ```
 
-([`png`](_downloads/8ad3b47742ec301616f6342f8de5a806/circuit-12.png), [`hires.png`](_downloads/d23c70dd3de4f2f43a7b18c61c32bbe8/circuit-12.hires.png), [`pdf`](_downloads/43fc55782b88a6c89f669a2a17316a32/circuit-12.pdf))
-
-![A `FermionicCircuit` with repeated steps separated by barriers.](../_images/circuit-12.png)
+![A `FermionicCircuit` with repeated steps separated by barriers.](_build/html/_markdown_build/plot_directive/guides/circuit-12.*)
 
 #### NOTE
 The `reps` argument of [`FermionicSuzukiTrotter`](../stubs/qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter) is a different

@@ -1,3 +1,6 @@
+```rst
+```
+
 # Ordering Functions
 
 ### [QfFermionOperator](qf-ferm-op.html.md#c.QfFermionOperator) \*qf_ferm_op_canonical_order(const [QfFermionOperator](qf-ferm-op.html.md#c.QfFermionOperator) \*op)

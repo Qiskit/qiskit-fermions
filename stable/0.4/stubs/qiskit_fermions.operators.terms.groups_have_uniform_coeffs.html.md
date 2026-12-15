@@ -1,6 +1,6 @@
 # groups_have_uniform_coeffs
 
-### groups_have_uniform_coeffs(op, , atol=1e-08, abs=True)
+### groups_have_uniform_coeffs(op, `*`, atol=1e-08, abs=True)
 
 Returns, for each group, whether all of its coefficients are numerically equal.
 

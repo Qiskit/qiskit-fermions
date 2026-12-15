@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="merge-slater-determinant-explanation"></a>
 
 # Optimize Slater determinant preparation
@@ -86,9 +89,7 @@ a single [`PrepareSlaterDeterminant`](../stubs/qiskit_fermions.circuit.library.P
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/860ca1fe2ddb95d8b795a7f512b6578d/merge_slater_determinant-2.png), [`hires.png`](_downloads/98e41e1c3ef5f70becd24a43233cda6d/merge_slater_determinant-2.hires.png), [`pdf`](_downloads/104ee0530414a88faed1d3d53f7eccc5/merge_slater_determinant-2.pdf))
-
-![A mode initialization and rotation fusing into one Slater determinant preparation.](../_images/merge_slater_determinant-2.png)
+![A mode initialization and rotation fusing into one Slater determinant preparation.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-2.*)
 
 ### Per spin sector
 
@@ -105,9 +106,7 @@ per sector each fuse on their own into a [`PrepareSlaterDeterminant`](../stubs/q
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/890c4f6eb444345134563ca776c2ac07/merge_slater_determinant-3.png), [`hires.png`](_downloads/da61760163934a7fc369f8a9813c5231/merge_slater_determinant-3.hires.png), [`pdf`](_downloads/50da7c1682224b15e84d850379ab2c1a/merge_slater_determinant-3.pdf))
-
-![Two per-sector initialize-and-rotate pairs, each fusing into its own preparation.](../_images/merge_slater_determinant-3.png)
+![Two per-sector initialize-and-rotate pairs, each fusing into its own preparation.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-3.*)
 
 ### Global initialization, per-spin rotations
 
@@ -132,9 +131,7 @@ follow the initialization once the ansatz is decomposed.
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/f1919811e3f1ca94f2f7fc20367226e4/merge_slater_determinant-4.png), [`hires.png`](_downloads/4028627572eabe4b2fd990c1422cbc60/merge_slater_determinant-4.hires.png), [`pdf`](_downloads/a8b31156841f288f3aee3b03f88dceb1/merge_slater_determinant-4.pdf))
-
-![A global initialization with two per-spin rotations fusing into two preparations.](../_images/merge_slater_determinant-4.png)
+![A global initialization with two per-spin rotations fusing into two preparations.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-4.*)
 
 This pattern also fires when only *one* spin half is rotated by a gate directly following the
 initialization, the shape produced when just one spin sector’s orbital rotation happens to sit at
@@ -152,9 +149,7 @@ Slater synthesis on the rotated half:
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/fc026598e206e06d3ec58c0e9ca6222a/merge_slater_determinant-5.png), [`hires.png`](_downloads/945c774ee046a9aecf5356fddd704ffa/merge_slater_determinant-5.hires.png), [`pdf`](_downloads/ac8d429fbad3b86249c3243a143bdc74/merge_slater_determinant-5.pdf))
-
-![A global initialization with a single per-spin rotation fusing into two preparations.](../_images/merge_slater_determinant-5.png)
+![A global initialization with a single per-spin rotation fusing into two preparations.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-5.*)
 
 ## What is left untouched
 
@@ -182,9 +177,7 @@ into a bare preparation, so nothing is merged:
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/33104b2b1c8d55a88b03b9884d03dde1/merge_slater_determinant-6.png), [`hires.png`](_downloads/7c674d329d5b9f0a17374cb6d711b424/merge_slater_determinant-6.hires.png), [`pdf`](_downloads/80fc8a08053311f9ab0083e9e63f2658/merge_slater_determinant-6.pdf))
-
-![An operation between the initialization and rotation blocks the merge.](../_images/merge_slater_determinant-6.png)
+![An operation between the initialization and rotation blocks the merge.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-6.*)
 
 ### A partial rotation that is not a spin half
 
@@ -202,9 +195,7 @@ role on the modes it leaves out, so the pass leaves both gates in place:
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/39402215546f67841bd7786e41c95b50/merge_slater_determinant-7.png), [`hires.png`](_downloads/e3d62c1fa445d879bd9b94ecb40dbe11/merge_slater_determinant-7.hires.png), [`pdf`](_downloads/fbcc0f752f70b60ce25707861a6e88e9/merge_slater_determinant-7.pdf))
-
-![A partial rotation that is not a spin half is left unmerged.](../_images/merge_slater_determinant-7.png)
+![A partial rotation that is not a spin half is left unmerged.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-7.*)
 
 ## Why it matters: the synthesis payoff
 
@@ -250,9 +241,7 @@ decomposition.
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/0a58e2bcef19b35adc9f74d7e8b0d52a/merge_slater_determinant-9.png), [`hires.png`](_downloads/721c1bc4d2a5f237f3ec08650bd67859/merge_slater_determinant-9.hires.png), [`pdf`](_downloads/65246c7532684c97d59f941d8438460d/merge_slater_determinant-9.pdf))
-
-![The synthesized merged Slater determinant preparation.](../_images/merge_slater_determinant-9.png)
+![The synthesized merged Slater determinant preparation.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-9.*)
 
 Compare that to synthesizing the same orbital rotation on its own. With no preceding
 initialization there is nothing to merge, so the preset falls back to the full square
@@ -271,9 +260,7 @@ decomposition, which is deeper and carries diagonal phase gates:
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/6ca3d8da32d7653f4a65ed7289446267/merge_slater_determinant-11.png), [`hires.png`](_downloads/5153b2603f5796deab11a876e07d1256/merge_slater_determinant-11.hires.png), [`pdf`](_downloads/7c9273aad271983de908dfa125a3246f/merge_slater_determinant-11.pdf))
-
-![The synthesized bare orbital rotation, with its extra phase gates.](../_images/merge_slater_determinant-11.png)
+![The synthesized bare orbital rotation, with its extra phase gates.](_build/html/_markdown_build/plot_directive/guides/merge_slater_determinant-11.*)
 
 The reduced decomposition drops all six phase gates and nearly halves the two-qubit rotation count.
 The prepared determinant is correct up to a global phase (physically irrelevant for state

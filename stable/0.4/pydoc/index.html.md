@@ -1,3 +1,6 @@
+```rst
+```
+
 # `qiskit-fermions` Python API reference
 
 This is the reference for the Python API of the `qiskit-fermions` package.

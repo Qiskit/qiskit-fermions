@@ -1,3 +1,6 @@
+```rst
+```
+
 # Install the Python API
 
 ## Prerequisites

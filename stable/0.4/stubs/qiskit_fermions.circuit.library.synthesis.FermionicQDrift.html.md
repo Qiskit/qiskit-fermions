@@ -1,6 +1,6 @@
 # FermionicQDrift
 
-### *class* FermionicQDrift(num_terms, , weights=None, rng=None)
+### *class* FermionicQDrift(num_terms, `*`, weights=None, rng=None)
 
 A synthesis method that Trotterizes an [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) via the qDRIFT protocol.
 

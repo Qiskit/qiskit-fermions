@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="skqd-getting-started"></a>
 
 # Generate Krylov time-evolution circuits (SKQD)
@@ -424,17 +427,13 @@ steps (four in this case):
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/4311f046cbd356a55b44ed7446230899/skqd-13.png), [`hires.png`](_downloads/18c19019c2de2765f4741cf9825a9bde/skqd-13.hires.png), [`pdf`](_downloads/d7448a679c0f2ac9f4c4313ff53de3ab/skqd-13.pdf))
-
-![The reference-state preparation circuit (Krylov dimension 0).](../_images/skqd-13.png)
+![The reference-state preparation circuit (Krylov dimension 0).](_build/html/_markdown_build/plot_directive/guides/skqd-13.*)
 ```pycon
 >>> circuits[-1].draw("mpl", fold=-1, measure_arrows=False)
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/5921a82921d313e16d1d1d435f7c0837/skqd-14.png), [`hires.png`](_downloads/c19ce00de95bcfe3d24635cc88be3d5d/skqd-14.hires.png), [`pdf`](_downloads/17528d7da817f3f7cebc1c60c61cdb30/skqd-14.pdf))
-
-![A second-order Trotter Krylov circuit with four evolution steps.](../_images/skqd-14.png)
+![A second-order Trotter Krylov circuit with four evolution steps.](_build/html/_markdown_build/plot_directive/guides/skqd-14.*)
 
 ## 6. Sample bitstrings from the Krylov circuits
 
@@ -479,9 +478,7 @@ configurations dominate, led by the reference determinant.
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/2eb3a3243f4386d87d066ae42c8ea480/skqd-16.png), [`hires.png`](_downloads/224f1b7f374e5c3d789bc41f0e3eab49/skqd-16.hires.png), [`pdf`](_downloads/c9bf20a9ec76de4896ee0ce24181bc01/skqd-16.pdf))
-
-![Histogram of the bitstrings sampled from the Krylov circuits, showing a small support.](../_images/skqd-16.png)
+![Histogram of the bitstrings sampled from the Krylov circuits, showing a small support.](_build/html/_markdown_build/plot_directive/guides/skqd-16.*)
 
 ## 7. Diagonalize in the sampled subspace
 
@@ -562,9 +559,7 @@ steadily improves which configurations land in those batches, so the recovered e
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/2f4e8988474ac335ef3f400a10a13810/skqd-18.png), [`hires.png`](_downloads/21af38510fbf5e78205be1b313c1e44b/skqd-18.hires.png), [`pdf`](_downloads/dfd3b7572253840ec2b97c8d10eb755c/skqd-18.pdf))
-
-![SQD energy convergence and the average occupancy per spatial orbital.](../_images/skqd-18.png)
+![SQD energy convergence and the average occupancy per spatial orbital.](_build/html/_markdown_build/plot_directive/guides/skqd-18.*)
 
 This closes the SKQD loop. The momentum-basis circuits of steps 1–5 produce a sparse sample (step
 6), and the sample-based diagonalization above turns that sample back into a ground-state energy.

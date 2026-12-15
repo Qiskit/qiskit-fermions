@@ -20,7 +20,7 @@ This transpilation pass plugin makes the following assumptions:
 
 ### Methods
 
-#### run(in_node, out_dag, , f2q_layout)
+#### run(in_node, out_dag, `*`, f2q_layout)
 
 Runs this transpilation plugin.
 

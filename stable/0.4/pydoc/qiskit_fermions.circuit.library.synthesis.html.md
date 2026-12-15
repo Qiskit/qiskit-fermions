@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="module-qiskit_fermions.circuit.library.synthesis"></a>
 
 # Circuit Library Synthesis (`F2F`)

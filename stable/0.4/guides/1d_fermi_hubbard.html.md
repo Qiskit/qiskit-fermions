@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="d-fermi-hubbard"></a>
 
 # Simulate 1D Fermi-Hubbard dynamics with flow sets
@@ -65,9 +68,7 @@ $T_{jk}$ as an arrow from $j$ to $k$ gives the *directed* interaction
 graph, here for the four-site chain used throughout this guide, which carries both
 orientations of every bond:
 
-([`png`](_downloads/3b0fae3faafee21b07d41fb301f5a4b0/1d_fermi_hubbard-1.png), [`hires.png`](_downloads/85b6a59b027099e6c3d5084db31ef813/1d_fermi_hubbard-1.hires.png), [`pdf`](_downloads/c9b622dd249829bba693beddc7d13cb0/1d_fermi_hubbard-1.pdf))
-
-![A four-site chain with both orientations of every bond drawn as arrows.](../_images/1d_fermi_hubbard-1.png)
+![A four-site chain with both orientations of every bond drawn as arrows.](_build/html/_markdown_build/plot_directive/guides/1d_fermi_hubbard-1.*)
 
 Trace the rule on the figure. Look at $T_{1,2}$ and $T_{2,3}$, for example. One arrow
 *arrives* at site 2 and the other *leaves* it, so the fermion flows straight through and
@@ -486,9 +487,7 @@ A [`FermionicCircuit`](../stubs/qiskit_fermions.circuit.FermionicCircuit.html.md
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/ec109f7589e0c1039c61eb1df01c0dc8/1d_fermi_hubbard-11.png), [`hires.png`](_downloads/0af616b1699a2a26bf9c37681fff893e/1d_fermi_hubbard-11.hires.png), [`pdf`](_downloads/287f8899156a1bc0bfe4201a608e269a/1d_fermi_hubbard-11.pdf))
-
-![A single Evolution gate spanning all four fermionic modes.](../_images/1d_fermi_hubbard-11.png)
+![A single Evolution gate spanning all four fermionic modes.](_build/html/_markdown_build/plot_directive/guides/1d_fermi_hubbard-11.*)
 
 There is one opaque box over all four modes, and the interesting part is what it decomposes
 into. The `synthesis` argument says how: [`FermionicLieTrotter`](../stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter) is the first-order
@@ -505,9 +504,7 @@ carrying 3, 3, and 8 terms respectively.
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/0dfb898ac201c15effc4c1c89927bc8f/1d_fermi_hubbard-12.png), [`hires.png`](_downloads/e352cb9c3f40220223f0f16c4432ed94/1d_fermi_hubbard-12.hires.png), [`pdf`](_downloads/4a6243cd583ef3c880c5680846f61b28/1d_fermi_hubbard-12.pdf))
-
-![The same circuit decomposed into three Evolution gates, one per flow set.](../_images/1d_fermi_hubbard-12.png)
+![The same circuit decomposed into three Evolution gates, one per flow set.](_build/html/_markdown_build/plot_directive/guides/1d_fermi_hubbard-12.*)
 
 Note that this happens entirely in fermionic space: no qubit has been mentioned yet, and the
 approximation is already made. The number of Trotter steps therefore belongs here too, as
@@ -622,9 +619,7 @@ the circuit shows why:
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/df35469469eb0a1638e6f8be021724fb/1d_fermi_hubbard-16.png), [`hires.png`](_downloads/ea7200c438e42ea480429f5392f67787/1d_fermi_hubbard-16.hires.png), [`pdf`](_downloads/9a698c295d2f7f5fd4f9c289647ddabc/1d_fermi_hubbard-16.pdf))
-
-![The transpiled circuit under LieTrotter's term-by-term synthesis, a long serial chain of CX ladders.](../_images/1d_fermi_hubbard-16.png)
+![The transpiled circuit under LieTrotter's term-by-term synthesis, a long serial chain of CX ladders.](_build/html/_markdown_build/plot_directive/guides/1d_fermi_hubbard-16.*)
 
 Every term has been compiled in isolation: a basis change, a `CX` ladder down to a single
 rotation, then the ladder is undone. The weight-1 flow set is free; its terms are
@@ -793,9 +788,7 @@ it runs on) changes:
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/4450aacfb8d1221001b2a52172469920/1d_fermi_hubbard-19.png), [`hires.png`](_downloads/17bda805c85686ed7e7e853706aeb0f3/1d_fermi_hubbard-19.hires.png), [`pdf`](_downloads/4dc77130f3d51f04e5e093bb6f1f48e7/1d_fermi_hubbard-19.pdf))
-
-![The flow-set-aware circuit, markedly shorter than the previous one, with entangling gates stacked into parallel layers.](../_images/1d_fermi_hubbard-19.png)
+![The flow-set-aware circuit, markedly shorter than the previous one, with entangling gates stacked into parallel layers.](_build/html/_markdown_build/plot_directive/guides/1d_fermi_hubbard-19.*)
 
 From depth 23 with 26 `CX` gates down to depth 12 with 22 `CX` gates.  Note that this is fewer entangling gates and
 nearly half the depth. Comparing the two pictures, the difference is not that the gates are
@@ -872,9 +865,7 @@ each set is still Trotterized term by term, so the growth is only slowed, not re
 <Figure size ... with 2 Axes>
 ```
 
-([`png`](_downloads/34ce5b70befa804628a91070dbeca884/1d_fermi_hubbard-21.png), [`hires.png`](_downloads/4af2cc4b1217341d531e17ef82370c81/1d_fermi_hubbard-21.hires.png), [`pdf`](_downloads/34352ff33a89f5a6542e6635e971a7dc/1d_fermi_hubbard-21.pdf))
-
-![Two-qubit depth against number of modes; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 12.](../_images/1d_fermi_hubbard-21.png)
+![Two-qubit depth against number of modes; the qubit-level LieTrotter grows linearly while the flow-set synthesis stays flat at 12.](_build/html/_markdown_build/plot_directive/guides/1d_fermi_hubbard-21.*)
 
 The gate count grows linearly under both (there are $O(N)$ terms to apply, and
 that is unavoidable), but the flow-set synthesis applies them in a constant number of

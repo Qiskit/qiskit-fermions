@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="grouping-explanation"></a>
 
 # Group operator terms: use the operator structure
@@ -56,9 +59,7 @@ group indices accordingly.
 <Figure size ... with 1 Axes>
 ```
 
-([`png`](_downloads/b2bec7cb97dbb9145cc0977930eb3aa3/grouping-1.png), [`hires.png`](_downloads/6856fbc816a9d399c7dc318df33a1590/grouping-1.hires.png), [`pdf`](_downloads/9f998c0d43fe8391ea8286815b848f06/grouping-1.pdf))
-
-![A simple directed graph on which to define a MajoranaOperator.](../_images/grouping-1.png)
+![A simple directed graph on which to define a MajoranaOperator.](_build/html/_markdown_build/plot_directive/guides/grouping-1.*)
 
 This is a simple two-by-three lattice of Majorana modes connected by
 directed edges. Each edge represents a term in the operator acting on the two

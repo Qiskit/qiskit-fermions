@@ -57,7 +57,7 @@ and is available as [`register`](#qiskit_fermions.circuit.FermionicCircuit.regis
 * **Return type:**
   None
 
-#### append(gate, fargs, cargs=None, , copy=True)
+#### append(gate, fargs, cargs=None, `*`, copy=True)
 
 Appends a [`FermionicGate`](qiskit_fermions.circuit.FermionicGate.html.md#qiskit_fermions.circuit.FermionicGate) to this circuit.
 
@@ -94,7 +94,7 @@ the gates on either side of it.
 * **Return type:**
   None
 
-#### compose(other, fargs=None, , front=False, inplace=False)
+#### compose(other, fargs=None, `*`, front=False, inplace=False)
 
 Composes another [`FermionicCircuit`](#qiskit_fermions.circuit.FermionicCircuit) onto this one.
 
@@ -168,7 +168,7 @@ classical bit it writes into is not.
 * **Return type:**
   None
 
-#### measure_all(, add_bits=True, inplace=True)
+#### measure_all(`*`, add_bits=True, inplace=True)
 
 Measures every mode of this circuit, in order, into one classical bit each.
 
@@ -195,7 +195,7 @@ want one there.
 * **Return type:**
   [*FermionicCircuit*](#qiskit_fermions.circuit.FermionicCircuit) | None
 
-#### repeat(reps, , insert_barriers=False)
+#### repeat(reps, `*`, insert_barriers=False)
 
 Repeats this circuit `reps` times.
 

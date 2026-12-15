@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="qf-mapper-library"></a>
 
 # Mapper Library
@@ -107,6 +110,20 @@ $\sigma^\pm = (\sigma^X \pm \mathrm{i} \sigma^Y) / 2$.
 This mapping preserves the fermionic anti-commutation relations by introducing a chain of
 $\sigma^Z$ operators on all qubits preceding the acted-upon index $j$.
 
+```rst
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+JW-ferm
+
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+<https://link.springer.com/article/10.1007/BF01331938>
+```
+
 ## Memory usage
 
 The result is not guaranteed to be fully simplified: duplicate terms are merged as it is
@@ -173,6 +190,20 @@ route inflates a single Pauli string into up to $4^L$ terms for a term built fro
 Majorana operators. The saving grows with the length of the terms; for single-operator terms the
 two routes cost about the same.
 
+```rst
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+JW-maj
+
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+<https://link.springer.com/article/10.1007/BF01331938>
+```
+
 ## Memory usage
 
 See [`qf_ferm_op_jordan_wigner()`](#c.qf_ferm_op_jordan_wigner); the same parallelization and merging behavior applies.
@@ -222,6 +253,32 @@ $$
 where the sign is negative for $l \lt r$ and positive otherwise. The $\sigma^Z$ chains
 of the two underlying Majorana operators cancel below the lower index, which is why the
 $\sigma^Z$ string spans only the modes strictly *between* the two endpoints.
+
+```rst
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+JW-edge
+
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+<https://link.springer.com/article/10.1007/BF01331938>
+```
+
+```rst
+L. Gandon et al., Fermionic quantum simulation with flow sets,
+`arXiv:2512.11418 <https://arxiv.org/abs/2512.11418>`_.
+
+Gandon-edge
+
+L. Gandon et al., Fermionic quantum simulation with flow sets,
+`arXiv:2512.11418 <https://arxiv.org/abs/2512.11418>`_.
+
+<https://arxiv.org/abs/2512.11418>
+```
 
 ## Memory usage
 
@@ -283,6 +340,32 @@ T_{lr} &\rightarrow -\frac{1}{2} \, \sigma^P_{l_\text{min}}
 $$
 
 where $P = X$ for $l \lt r$ and $P = Y$ otherwise.
+
+```rst
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+JW-transfer
+
+P. Jordan and E. Wigner, Über das Paulische Äquivalenzverbot,
+Zeitschrift für Physik 47, No. 9. (1928), pp. 631–651,
+`doi:10.1007/BF01331938 <https://link.springer.com/article/10.1007/BF01331938>`_.
+
+<https://link.springer.com/article/10.1007/BF01331938>
+```
+
+```rst
+L. Gandon et al., Fermionic quantum simulation with flow sets,
+`arXiv:2512.11418 <https://arxiv.org/abs/2512.11418>`_.
+
+Gandon-transfer
+
+L. Gandon et al., Fermionic quantum simulation with flow sets,
+`arXiv:2512.11418 <https://arxiv.org/abs/2512.11418>`_.
+
+<https://arxiv.org/abs/2512.11418>
+```
 
 ## Memory usage
 

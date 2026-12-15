@@ -1,6 +1,6 @@
 # FermionicGivensDecomposition
 
-### *class* FermionicGivensDecomposition(, atol=1e-12)
+### *class* FermionicGivensDecomposition(`*`, atol=1e-12)
 
 The decomposition of an orbital rotation into Givens rotations and phases.
 

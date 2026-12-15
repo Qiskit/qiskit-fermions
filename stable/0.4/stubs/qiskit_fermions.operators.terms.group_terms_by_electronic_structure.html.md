@@ -1,6 +1,6 @@
 # group_terms_by_electronic_structure
 
-### group_terms_by_electronic_structure(op, num_modes, , two_body_physicist_order=False)
+### group_terms_by_electronic_structure(op, num_modes, `*`, two_body_physicist_order=False)
 
 Groups the terms of an operator by their electronic structure.
 

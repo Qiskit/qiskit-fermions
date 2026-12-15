@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="ffsim-relationship-explanation"></a>
 
 # How this package relates to ffsim

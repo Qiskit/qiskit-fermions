@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="module-qiskit_fermions.mappers.library"></a>
 
 # Mapper Library

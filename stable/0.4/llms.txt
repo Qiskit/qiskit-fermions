@@ -2,7 +2,6 @@
 
 > Qiskit Fermions extends Qiskit with tools for working with fermionic systems: operator data structures, a framework and library for converting operators between representations and to qubit operators (for example Jordan-Wigner and ternary-tree encodings), and a framework and library for synthesizing fermionic quantum circuits. The core is written in Rust and exposed through first-party Python and C APIs.
 
-
 2026, Qiskit Fermions team
 
 ## Pages
@@ -31,9 +30,9 @@
 - [OperatorTrait](stubs/qiskit_fermions.operators.OperatorTrait.html.md): A protocol indicating all methods implemented by operator classes.
 - [FermionAction](stubs/qiskit_fermions.operators.fermion_action.FermionAction.html.md): A fermionic creation or annihilation action.
 - [FermionOperator](stubs/qiskit_fermions.operators.FermionOperator.html.md): A spin-less fermionic operator.
-- [cre](stubs/qiskit_fermions.operators.cre.html.md): Constructs a creation action on the fermionic mode at &#96;mode&#96;.
-- [ann](stubs/qiskit_fermions.operators.ann.html.md): Constructs an annihilation action on the fermionic mode at &#96;mode&#96;.
-- [MajoranaAction](stubs/qiskit_fermions.operators.majorana_action.MajoranaAction.html.md): The MajoranaAction type. See &#96;gamma()&#96; for more details.
+- [cre](stubs/qiskit_fermions.operators.cre.html.md): Constructs a creation action on the fermionic mode at mode.
+- [ann](stubs/qiskit_fermions.operators.ann.html.md): Constructs an annihilation action on the fermionic mode at mode.
+- [MajoranaAction](stubs/qiskit_fermions.operators.majorana_action.MajoranaAction.html.md): The MajoranaAction type. See gamma() for more details.
 - [MajoranaOperator](stubs/qiskit_fermions.operators.MajoranaOperator.html.md): A Majorana fermion operator.
 - [gamma](stubs/qiskit_fermions.operators.gamma.html.md): Create a majorana fermion.
 - [EdgeAction](stubs/qiskit_fermions.operators.edge_action.EdgeAction.html.md): The EdgeAction type.
@@ -55,40 +54,40 @@
 - [group_order](stubs/qiskit_fermions.operators.terms.group_order.html.md): Returns a copy of an operator with its terms ordered by group index.
 - [order_terms](stubs/qiskit_fermions.operators.terms.order_terms.html.md): Returns a copy of an operator with its terms reordered by a user-provided key.
 - [Representation Mappers](pydoc/qiskit_fermions.mappers.html.md): Framework for implementing custom operator representation mappers, plus the ternary-tree data structures behind tree-based fermion-to-qubit encodings.
-- [map_fermion_action_generators](stubs/qiskit_fermions.mappers.map_fermion_action_generators.html.md): Map a &#96;FermionOperator&#96; to another operator type.
-- [map_majorana_action_generators](stubs/qiskit_fermions.mappers.map_majorana_action_generators.html.md): Map a &#96;MajoranaOperator&#96; to another operator type.
-- [map_edge_vertex_generators](stubs/qiskit_fermions.mappers.map_edge_vertex_generators.html.md): Map a &#96;EdgeVertexOperator&#96; to another operator type.
-- [map_transfer_vertex_generators](stubs/qiskit_fermions.mappers.map_transfer_vertex_generators.html.md): Map a &#96;TransferVertexOperator&#96; to another operator type.
+- [map_fermion_action_generators](stubs/qiskit_fermions.mappers.map_fermion_action_generators.html.md): Map a FermionOperator to another operator type.
+- [map_majorana_action_generators](stubs/qiskit_fermions.mappers.map_majorana_action_generators.html.md): Map a MajoranaOperator to another operator type.
+- [map_edge_vertex_generators](stubs/qiskit_fermions.mappers.map_edge_vertex_generators.html.md): Map a EdgeVertexOperator to another operator type.
+- [map_transfer_vertex_generators](stubs/qiskit_fermions.mappers.map_transfer_vertex_generators.html.md): Map a TransferVertexOperator to another operator type.
 - [TernaryTree](stubs/qiskit_fermions.mappers.TernaryTree.html.md): A ternary tree defining a fermion-to-qubit encoding.
 - [TernaryTreeEncoding](stubs/qiskit_fermions.mappers.TernaryTreeEncoding.html.md): A ternary tree compiled into the Pauli images of its Majorana operators.
 - [Mapper Library](pydoc/qiskit_fermions.mappers.library.html.md): Implementations of common operator mappers, such as the Jordan-Wigner and ternary-tree mappings to qubit operators, and conversions between operator representations.
-- [fermion_operator](stubs/qiskit_fermions.mappers.library.fermion_operator.html.md): Converts an operator into a &#96;FermionOperator&#96;.
-- [jordan_wigner](stubs/qiskit_fermions.mappers.library.jordan_wigner.html.md): Map an operator to a &#96;SparseObservable&#96; under the Jordan-Wigner transformation.
-- [majorana_operator](stubs/qiskit_fermions.mappers.library.majorana_operator.html.md): Converts an operator into a &#96;MajoranaOperator&#96;.
-- [ternary_tree](stubs/qiskit_fermions.mappers.library.ternary_tree.html.md): Map an operator to a &#96;SparseObservable&#96; under a ternary-tree encoding.
-- [fermion_jordan_wigner](stubs/qiskit_fermions.mappers.library.fermion_jordan_wigner.html.md): Map a &#96;FermionOperator&#96; to a &#96;SparseObservable&#96; under the
-- [majorana_jordan_wigner](stubs/qiskit_fermions.mappers.library.majorana_jordan_wigner.html.md): Map a &#96;MajoranaOperator&#96; to a &#96;SparseObservable&#96; under the
-- [edge_vertex_jordan_wigner](stubs/qiskit_fermions.mappers.library.edge_vertex_jordan_wigner.html.md): Map an &#96;EdgeVertexOperator&#96; to a &#96;SparseObservable&#96; under the
-- [transfer_vertex_jordan_wigner](stubs/qiskit_fermions.mappers.library.transfer_vertex_jordan_wigner.html.md): Map a &#96;TransferVertexOperator&#96; to a &#96;SparseObservable&#96; under
-- [fermion_to_majorana](stubs/qiskit_fermions.mappers.library.fermion_to_majorana.html.md): Map a &#96;FermionOperator&#96; to a &#96;MajoranaOperator&#96;.
-- [majorana_to_fermion](stubs/qiskit_fermions.mappers.library.majorana_to_fermion.html.md): Map a &#96;MajoranaOperator&#96; to a &#96;FermionOperator&#96;.
-- [edge_vertex_to_fermion](stubs/qiskit_fermions.mappers.library.edge_vertex_to_fermion.html.md): Map an &#96;EdgeVertexOperator&#96; to a &#96;FermionOperator&#96;.
-- [edge_vertex_to_majorana](stubs/qiskit_fermions.mappers.library.edge_vertex_to_majorana.html.md): Map an &#96;EdgeVertexOperator&#96; to a &#96;MajoranaOperator&#96;.
-- [transfer_vertex_to_fermion](stubs/qiskit_fermions.mappers.library.transfer_vertex_to_fermion.html.md): Map a &#96;TransferVertexOperator&#96; to a &#96;FermionOperator&#96;.
-- [transfer_vertex_to_majorana](stubs/qiskit_fermions.mappers.library.transfer_vertex_to_majorana.html.md): Map a &#96;TransferVertexOperator&#96; to a &#96;MajoranaOperator&#96;.
-- [transfer_vertex_to_edge_vertex](stubs/qiskit_fermions.mappers.library.transfer_vertex_to_edge_vertex.html.md): Map a &#96;TransferVertexOperator&#96; to an &#96;EdgeVertexOperator&#96;.
-- [fermion_ternary_tree](stubs/qiskit_fermions.mappers.library.fermion_ternary_tree.html.md): Map a &#96;FermionOperator&#96; to a &#96;SparseObservable&#96; under a
-- [majorana_ternary_tree](stubs/qiskit_fermions.mappers.library.majorana_ternary_tree.html.md): Map a &#96;MajoranaOperator&#96; to a &#96;SparseObservable&#96; under a
-- [edge_vertex_ternary_tree](stubs/qiskit_fermions.mappers.library.edge_vertex_ternary_tree.html.md): Map an &#96;EdgeVertexOperator&#96; to a &#96;SparseObservable&#96; under a
-- [transfer_vertex_ternary_tree](stubs/qiskit_fermions.mappers.library.transfer_vertex_ternary_tree.html.md): Map a &#96;TransferVertexOperator&#96; to a &#96;SparseObservable&#96; under
+- [fermion_operator](stubs/qiskit_fermions.mappers.library.fermion_operator.html.md): Converts an operator into a FermionOperator.
+- [jordan_wigner](stubs/qiskit_fermions.mappers.library.jordan_wigner.html.md): Map an operator to a SparseObservable under the Jordan-Wigner transformation.
+- [majorana_operator](stubs/qiskit_fermions.mappers.library.majorana_operator.html.md): Converts an operator into a MajoranaOperator.
+- [ternary_tree](stubs/qiskit_fermions.mappers.library.ternary_tree.html.md): Map an operator to a SparseObservable under a ternary-tree encoding.
+- [fermion_jordan_wigner](stubs/qiskit_fermions.mappers.library.fermion_jordan_wigner.html.md): Map a FermionOperator to a SparseObservable under the
+- [majorana_jordan_wigner](stubs/qiskit_fermions.mappers.library.majorana_jordan_wigner.html.md): Map a MajoranaOperator to a SparseObservable under the
+- [edge_vertex_jordan_wigner](stubs/qiskit_fermions.mappers.library.edge_vertex_jordan_wigner.html.md): Map an EdgeVertexOperator to a SparseObservable under the
+- [transfer_vertex_jordan_wigner](stubs/qiskit_fermions.mappers.library.transfer_vertex_jordan_wigner.html.md): Map a TransferVertexOperator to a SparseObservable under
+- [fermion_to_majorana](stubs/qiskit_fermions.mappers.library.fermion_to_majorana.html.md): Map a FermionOperator to a MajoranaOperator.
+- [majorana_to_fermion](stubs/qiskit_fermions.mappers.library.majorana_to_fermion.html.md): Map a MajoranaOperator to a FermionOperator.
+- [edge_vertex_to_fermion](stubs/qiskit_fermions.mappers.library.edge_vertex_to_fermion.html.md): Map an EdgeVertexOperator to a FermionOperator.
+- [edge_vertex_to_majorana](stubs/qiskit_fermions.mappers.library.edge_vertex_to_majorana.html.md): Map an EdgeVertexOperator to a MajoranaOperator.
+- [transfer_vertex_to_fermion](stubs/qiskit_fermions.mappers.library.transfer_vertex_to_fermion.html.md): Map a TransferVertexOperator to a FermionOperator.
+- [transfer_vertex_to_majorana](stubs/qiskit_fermions.mappers.library.transfer_vertex_to_majorana.html.md): Map a TransferVertexOperator to a MajoranaOperator.
+- [transfer_vertex_to_edge_vertex](stubs/qiskit_fermions.mappers.library.transfer_vertex_to_edge_vertex.html.md): Map a TransferVertexOperator to an EdgeVertexOperator.
+- [fermion_ternary_tree](stubs/qiskit_fermions.mappers.library.fermion_ternary_tree.html.md): Map a FermionOperator to a SparseObservable under a
+- [majorana_ternary_tree](stubs/qiskit_fermions.mappers.library.majorana_ternary_tree.html.md): Map a MajoranaOperator to a SparseObservable under a
+- [edge_vertex_ternary_tree](stubs/qiskit_fermions.mappers.library.edge_vertex_ternary_tree.html.md): Map an EdgeVertexOperator to a SparseObservable under a
+- [transfer_vertex_ternary_tree](stubs/qiskit_fermions.mappers.library.transfer_vertex_ternary_tree.html.md): Map a TransferVertexOperator to a SparseObservable under
 - [Mapper Optimizations](pydoc/qiskit_fermions.mappers.optimization.html.md): This module provides various routines for optimizing fermion-to-qubit mappings.
 - [build_excitation_span_minimization_model](stubs/qiskit_fermions.mappers.optimization.build_excitation_span_minimization_model.html.md): Build a Pyomo model for ordering fermionic modes to minimize excitation spans.
 - [Circuit Representation](pydoc/qiskit_fermions.circuit.html.md): Fermionic circuits: FermionicCircuit and related types that interpret Qiskit circuits as acting on fermionic modes rather than qubits.
-- [FermionicDAGCircuit](stubs/qiskit_fermions.circuit.FermionicDAGCircuit.html.md): A type alias of &#96;DAGCircuit&#96;.
-- [FermionicMode](stubs/qiskit_fermions.circuit.FermionicMode.html.md): A type alias of &#96;Qubit&#96;.
-- [FermionicRegister](stubs/qiskit_fermions.circuit.FermionicRegister.html.md): A type alias of &#96;QubitRegister&#96;.
-- [FermionicSpecifier](stubs/qiskit_fermions.circuit.FermionicSpecifier.html.md): A type alias equivalent to Qiskit’s &#96;QubitSpecifier&#96; but for fermionic modes.
-- [FermionicCircuit](stubs/qiskit_fermions.circuit.FermionicCircuit.html.md): A wrapper around &#96;QuantumCircuit&#96; for expressing fermionic circuits.
+- [FermionicDAGCircuit](stubs/qiskit_fermions.circuit.FermionicDAGCircuit.html.md): A type alias of DAGCircuit.
+- [FermionicMode](stubs/qiskit_fermions.circuit.FermionicMode.html.md): A type alias of Qubit.
+- [FermionicRegister](stubs/qiskit_fermions.circuit.FermionicRegister.html.md): A type alias of QubitRegister.
+- [FermionicSpecifier](stubs/qiskit_fermions.circuit.FermionicSpecifier.html.md): A type alias equivalent to Qiskit’s QubitSpecifier but for fermionic modes.
+- [FermionicCircuit](stubs/qiskit_fermions.circuit.FermionicCircuit.html.md): A wrapper around QuantumCircuit for expressing fermionic circuits.
 - [FermionicInstruction](stubs/qiskit_fermions.circuit.FermionicInstruction.html.md): The base class for all instructions acting on fermionic modes.
 - [FermionicGate](stubs/qiskit_fermions.circuit.FermionicGate.html.md): The base class for all fermionic gates.
 - [Circuit Library](pydoc/qiskit_fermions.circuit.library.html.md): Library of fermionic gates and instructions, such as time evolution, mode initialization, orbital rotations, and measurement.
@@ -100,56 +99,56 @@
 - [UCJ](stubs/qiskit_fermions.circuit.library.UCJ.html.md): Implements the (local) unitary cluster Jastrow ((L)UCJ) ansatz.
 - [FermionicMeasure](stubs/qiskit_fermions.circuit.library.FermionicMeasure.html.md): A measurement of a single fermionic mode, writing its outcome into one classical bit.
 - [Circuit Library Synthesis (&#96;F2F&#96;)](pydoc/qiskit_fermions.circuit.library.synthesis.html.md): Fermion-to-fermion synthesis methods that break a gate down into smaller fermionic gates, such as Trotter and qDRIFT formulas for an Evolution gate, plus the F2FSynthesisPlugin interface for custom methods, which the F2FSynthesis transpiler pass applies.
-- [F2FSynthesisPlugin](stubs/qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin.html.md): The protocol for plugins to the &#96;F2FSynthesis&#96; transpiler pass.
+- [F2FSynthesisPlugin](stubs/qiskit_fermions.circuit.library.synthesis.F2FSynthesisPlugin.html.md): The protocol for plugins to the F2FSynthesis transpiler pass.
 - [F2FSynthesisPluginManager](stubs/qiskit_fermions.circuit.library.synthesis.F2FSynthesisPluginManager.html.md): A simple manager of the installed fermion-to-fermion synthesis plugins.
 - [FermionicLieTrotter](stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md): The first-order Lie-Trotter product formula, applied in fermionic space.
 - [FermionicSuzukiTrotter](stubs/qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter.html.md): The higher-order Suzuki-Trotter product formula, applied in fermionic space.
-- [FermionicQDrift](stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html.md): A synthesis method that Trotterizes an &#96;Evolution&#96; via the qDRIFT protocol.
+- [FermionicQDrift](stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html.md): A synthesis method that Trotterizes an Evolution via the qDRIFT protocol.
 - [FermionicGivensDecomposition](stubs/qiskit_fermions.circuit.library.synthesis.FermionicGivensDecomposition.html.md): The decomposition of an orbital rotation into Givens rotations and phases.
 - [FermionicSlaterGivensDecomposition](stubs/qiskit_fermions.circuit.library.synthesis.FermionicSlaterGivensDecomposition.html.md): The decomposition of a Slater determinant preparation into Givens rotations.
-- [QDriftSampler](stubs/qiskit_fermions.circuit.library.synthesis.QDriftSampler.html.md): The draws of the qDRIFT protocol for one &#96;Evolution&#96; gate.
+- [QDriftSampler](stubs/qiskit_fermions.circuit.library.synthesis.QDriftSampler.html.md): The draws of the qDRIFT protocol for one Evolution gate.
 - [Transpiler](pydoc/qiskit_fermions.transpiler.html.md): How Qiskit Fermions transpiles a FermionicCircuit to a QuantumCircuit: the transpilation stages, the pass manager, and the layout of fermionic modes onto qubits.
 - [F2QLayout](stubs/qiskit_fermions.transpiler.F2QLayout.html.md): A mapping of fermionic mode registers to quantum registers.
-- [FermionicPassManager](stubs/qiskit_fermions.transpiler.FermionicPassManager.html.md): A transpiler pass manager converting one &#96;FermionicCircuit&#96; to another.
-- [FermionicCircuitToDAG](stubs/qiskit_fermions.transpiler.FermionicCircuitToDAG.html.md): Converts a &#96;FermionicCircuit&#96; to a &#96;FermionicDAGCircuit&#96;.
-- [FermionicDAGToCircuit](stubs/qiskit_fermions.transpiler.FermionicDAGToCircuit.html.md): Converts a &#96;FermionicDAGCircuit&#96; to a &#96;FermionicCircuit&#96;.
-- [QuantumDAGToCircuit](stubs/qiskit_fermions.transpiler.QuantumDAGToCircuit.html.md): Converts a &#96;DAGCircuit&#96; to a &#96;QuantumCircuit&#96;.
+- [FermionicPassManager](stubs/qiskit_fermions.transpiler.FermionicPassManager.html.md): A transpiler pass manager converting one FermionicCircuit to another.
+- [FermionicCircuitToDAG](stubs/qiskit_fermions.transpiler.FermionicCircuitToDAG.html.md): Converts a FermionicCircuit to a FermionicDAGCircuit.
+- [FermionicDAGToCircuit](stubs/qiskit_fermions.transpiler.FermionicDAGToCircuit.html.md): Converts a FermionicDAGCircuit to a FermionicCircuit.
+- [QuantumDAGToCircuit](stubs/qiskit_fermions.transpiler.QuantumDAGToCircuit.html.md): Converts a DAGCircuit to a QuantumCircuit.
 - [Transpiler Passes](pydoc/qiskit_fermions.transpiler.passes.html.md): Transpiler passes for the stages of the fermionic transpiler pipeline, such as the fermion-to-fermion and fermion-to-qubit synthesis passes.
 - [F2FSynthesis](stubs/qiskit_fermions.transpiler.passes.F2FSynthesis.html.md): A transpilation pass breaking gates down into smaller ones in fermionic space.
-- [F2FSynthesisConfig](stubs/qiskit_fermions.transpiler.passes.optimization.f2f_synthesis.F2FSynthesisConfig.html.md): The dictionary type used to configure the &#96;F2FSynthesis.methods&#96;.
-- [MergeEvolutions](stubs/qiskit_fermions.transpiler.passes.MergeEvolutions.html.md): A transpilation pass merging consecutive &#96;Evolution&#96; gates of the same operator.
+- [F2FSynthesisConfig](stubs/qiskit_fermions.transpiler.passes.optimization.f2f_synthesis.F2FSynthesisConfig.html.md): The dictionary type used to configure the F2FSynthesis.methods.
+- [MergeEvolutions](stubs/qiskit_fermions.transpiler.passes.MergeEvolutions.html.md): A transpilation pass merging consecutive Evolution gates of the same operator.
 - [MergeOrbitalRotations](stubs/qiskit_fermions.transpiler.passes.MergeOrbitalRotations.html.md): A transpilation pass merging runs of consecutive orbital rotations into a single one.
 - [MergeSlaterDeterminantPreparation](stubs/qiskit_fermions.transpiler.passes.MergeSlaterDeterminantPreparation.html.md): A transpilation pass fusing an initialization and rotation into a Slater determinant prep.
-- [QDriftTrotterization](stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html.md): A transpilation pass to Trotterize &#96;Evolution&#96; gates via qDRIFT, skipping trivial draws.
+- [QDriftTrotterization](stubs/qiskit_fermions.transpiler.passes.QDriftTrotterization.html.md): A transpilation pass to Trotterize Evolution gates via qDRIFT, skipping trivial draws.
 - [RelabelModes](stubs/qiskit_fermions.transpiler.passes.RelabelModes.html.md): A transpilation pass to relabel the fermionic modes.
-- [FermionicTrotterization](stubs/qiskit_fermions.transpiler.passes.FermionicTrotterization.html.md): &#42;&#42;DEPRECATED&#42;&#42; The former pass to Trotterize &#96;Evolution&#96; gates.
+- [FermionicTrotterization](stubs/qiskit_fermions.transpiler.passes.FermionicTrotterization.html.md): DEPRECATED The former pass to Trotterize Evolution gates.
 - [TrivialF2QLayout](stubs/qiskit_fermions.transpiler.passes.TrivialF2QLayout.html.md): Trivially maps $n$ fermionic modes to $n$ qubits.
-- [CustomF2QLayout](stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md): Sets the user-provided &#96;F2QLayout&#96; in the transpiler.
+- [CustomF2QLayout](stubs/qiskit_fermions.transpiler.passes.CustomF2QLayout.html.md): Sets the user-provided F2QLayout in the transpiler.
 - [F2QSynthesis](stubs/qiskit_fermions.transpiler.passes.F2QSynthesis.html.md): A transpilation pass to map fermion-based circuit instructions to qubit-based ones.
-- [F2QSynthesisConfig](stubs/qiskit_fermions.transpiler.passes.synthesis.f2q_synthesis.F2QSynthesisConfig.html.md): The dictionary type used to configure the &#96;F2QSynthesis.methods&#96;.
+- [F2QSynthesisConfig](stubs/qiskit_fermions.transpiler.passes.synthesis.f2q_synthesis.F2QSynthesisConfig.html.md): The dictionary type used to configure the F2QSynthesis.methods.
 - [Transpiler Pass Synthesis (&#96;F2Q&#96;)](pydoc/qiskit_fermions.transpiler.passes.synthesis.html.md): Plugin interface of the F2QSynthesis transpiler pass, which maps fermionic instructions to qubit instructions, and the plugins that implement it.
-- [F2QSynthesisPlugin](stubs/qiskit_fermions.transpiler.passes.synthesis.F2QSynthesisPlugin.html.md): The protocol for plugins to the &#96;F2QSynthesis&#96; transpiler pass.
+- [F2QSynthesisPlugin](stubs/qiskit_fermions.transpiler.passes.synthesis.F2QSynthesisPlugin.html.md): The protocol for plugins to the F2QSynthesis transpiler pass.
 - [F2QSynthesisPluginManager](stubs/qiskit_fermions.transpiler.passes.synthesis.F2QSynthesisPluginManager.html.md): A simple manager of the installed fermion-to-qubit synthesis plugins.
-- [MapperFnEvolutionSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md): A &#96;F2QSynthesisPlugin&#96; for transpiling &#96;Evolution&#96; under a custom mapping.
-- [TrivialOccupationFermionicMeasureSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.TrivialOccupationFermionicMeasureSynthesis.html.md): A &#96;F2QSynthesisPlugin&#96; for transpiling &#96;FermionicMeasure&#96; with trivial occupation.
-- [TrivialOccupationInitializeModesSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.TrivialOccupationInitializeModesSynthesis.html.md): A &#96;F2QSynthesisPlugin&#96; for transpiling &#96;InitializeModes&#96; with trivial occupation.
-- [GivensDecompositionOrbitalRotationSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.GivensDecompositionOrbitalRotationSynthesis.html.md): &#42;&#42;DEPRECATED&#42;&#42; The former plugin for transpiling an &#96;OrbitalRotation&#96; into Givens rotations.
-- [GivensDecompositionSlaterDeterminantSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.GivensDecompositionSlaterDeterminantSynthesis.html.md): &#42;&#42;DEPRECATED&#42;&#42; The former plugin for transpiling a &#96;PrepareSlaterDeterminant&#96; into Givens rotations.
+- [MapperFnEvolutionSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.MapperFnEvolutionSynthesis.html.md): A F2QSynthesisPlugin for transpiling Evolution under a custom mapping.
+- [TrivialOccupationFermionicMeasureSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.TrivialOccupationFermionicMeasureSynthesis.html.md): A F2QSynthesisPlugin for transpiling FermionicMeasure with trivial occupation.
+- [TrivialOccupationInitializeModesSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.TrivialOccupationInitializeModesSynthesis.html.md): A F2QSynthesisPlugin for transpiling InitializeModes with trivial occupation.
+- [GivensDecompositionOrbitalRotationSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.GivensDecompositionOrbitalRotationSynthesis.html.md): DEPRECATED The former plugin for transpiling an OrbitalRotation into Givens rotations.
+- [GivensDecompositionSlaterDeterminantSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.GivensDecompositionSlaterDeterminantSynthesis.html.md): DEPRECATED The former plugin for transpiling a PrepareSlaterDeterminant into Givens rotations.
 - [HopEvolutionSynthesis](stubs/qiskit_fermions.transpiler.passes.synthesis.HopEvolutionSynthesis.html.md): A high-level synthesis plugin for the evolution under a hop between two qubits.
 - [group_wise](stubs/qiskit_fermions.transpiler.passes.synthesis.group_wise.html.md): Wraps a mapper function so that it maps an operator one group at a time.
 - [simplify](stubs/qiskit_fermions.transpiler.passes.synthesis.simplify.html.md): Wraps a mapper function so that it simplifies the operator it returns.
 - [Transpiler Pass Utilities](pydoc/qiskit_fermions.transpiler.passes.utils.html.md): Several convenience functions are provided to simplify the implementation of common operations
 - [map_node_single_register](stubs/qiskit_fermions.transpiler.passes.utils.map_node_single_register.html.md): Map the single fermionic mode register acted upon by the circuit operation.
 - [Transpiler Presets](pydoc/qiskit_fermions.transpiler.presets.html.md): Functions that generate predefined transpiler pipelines, such as one for the Jordan-Wigner encoding.
-- [generate_preset_jw_pass_manager](stubs/qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager.html.md): Generates a preset transpiler pipeline based on the &#96;jordan_wigner()&#96; mapping.
+- [generate_preset_jw_pass_manager](stubs/qiskit_fermions.transpiler.presets.generate_preset_jw_pass_manager.html.md): Generates a preset transpiler pipeline based on the jordan_wigner() mapping.
 - [Linear Algebra Utilities](pydoc/qiskit_fermions.linalg.html.md): Linear algebra utilities, such as Givens decompositions of orbital rotations and Slater determinants.
 - [givens_decomposition](stubs/qiskit_fermions.linalg.givens_decomposition.html.md): Decomposes a unitary matrix into Givens rotations and diagonal phases.
 - [givens_decomposition_slater](stubs/qiskit_fermions.linalg.givens_decomposition_slater.html.md): Decomposes the occupied orbitals of a Slater determinant into Givens rotations.
 - [Protocols](pydoc/qiskit_fermions.protocols.html.md): Protocols used throughout the package, for example for operators that convert to other representations, compute commutators, or apply a unitary.
-- [SupportsApplyUnitaryPlaced](stubs/qiskit_fermions.protocols.SupportsApplyUnitaryPlaced.html.md): A package-specific extension of &#96;ffsim.SupportsApplyUnitary&#96;.
+- [SupportsApplyUnitaryPlaced](stubs/qiskit_fermions.protocols.SupportsApplyUnitaryPlaced.html.md): A package-specific extension of ffsim.SupportsApplyUnitary.
 - [SupportsCommutators](stubs/qiskit_fermions.protocols.SupportsCommutators.html.md): A Protocol indicating support for efficient commutator generation.
-- [SupportsFermionOperator](stubs/qiskit_fermions.protocols.SupportsFermionOperator.html.md): This package’s operator-conversion contract, converting an operator to a &#96;FermionOperator&#96;.
-- [SupportsMajoranaOperator](stubs/qiskit_fermions.protocols.SupportsMajoranaOperator.html.md): An equivalent of the &#96;SupportsFermionOperator&#96; protocol, targeting Majorana operators.
+- [SupportsFermionOperator](stubs/qiskit_fermions.protocols.SupportsFermionOperator.html.md): This package’s operator-conversion contract, converting an operator to a FermionOperator.
+- [SupportsMajoranaOperator](stubs/qiskit_fermions.protocols.SupportsMajoranaOperator.html.md): An equivalent of the SupportsFermionOperator protocol, targeting Majorana operators.
 - [Optional Dependencies](pydoc/qiskit_fermions.utils.optionals.html.md): Lazy availability testers for the optional third-party dependencies of qiskit-fermions.
 - [&#96;qiskit-fermions&#96; C API reference](cdoc/index.html.md): Reference for the C API of qiskit-fermions, covering operator representations, mappers, and miscellaneous items.
 - [Operator Representations](cdoc/qf-operators.html.md): The C API provides various data structures for representing fermionic operators in different bases.

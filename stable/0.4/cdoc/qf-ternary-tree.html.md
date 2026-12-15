@@ -1,3 +1,6 @@
+```rst
+```
+
 <a id="qf-ternary-tree"></a>
 
 # Ternary Trees
@@ -301,6 +304,16 @@ qf_ternary_tree_free(tree);
 
 Reordering the modes of a fixed tree is one of the cheapest ways to lower the Pauli weight of a
 particular Hamiltonian, which is why the assignment is separate from the tree.
+
+```rst
+A. Miller, Z. Zimborás, S. Knecht, S. Maniscalco and G. García-Pérez, Bonsai
+algorithm: grow your own fermion-to-qubit mappings, PRX Quantum 4, 030314 (2023),
+`arXiv:2212.09731 <https://arxiv.org/abs/2212.09731>`__.
+
+A. Miller, Z. Zimborás, S. Knecht, S. Maniscalco and G. García-Pérez, Bonsai
+algorithm: grow your own fermion-to-qubit mappings, PRX Quantum 4, 030314 (2023),
+`arXiv:2212.09731 <https://arxiv.org/abs/2212.09731>`__.
+```
 
 ## Safety
 
