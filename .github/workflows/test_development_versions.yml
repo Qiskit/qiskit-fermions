@@ -137,4 +137,5 @@ jobs:
       - name: Documentation tests
         shell: bash
         run: |
+          pip install --group guidetest
           make doctest
