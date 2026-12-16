@@ -29,8 +29,22 @@ Available Testers
 
 .. autodata:: HAS_FFSIM
 .. autodata:: HAS_PYOMO
-.. autodata:: HAS_QISKIT_ADDON_SQD
+.. autodata:: HAS_QISKIT_SQD
+
+------------------
+Deprecated Testers
+------------------
+
+.. data:: HAS_QISKIT_ADDON_SQD
+
+   Tests for the ``qiskit_addon_sqd`` module of the former ``qiskit-addon-sqd`` package, whose last
+   release is 0.15.0.
+
+   .. deprecated:: 0.5.0
+      ``qiskit-addon-sqd`` was renamed to ``qiskit-sqd``. Use :data:`HAS_QISKIT_SQD` instead.
 """
+
+import warnings
 
 from qiskit.utils import LazyImportTester
 
@@ -58,17 +72,35 @@ linear and mixed-integer programs (LP/MILP) for classical solvers.
    methods of this object.
 """
 
-HAS_QISKIT_ADDON_SQD = LazyImportTester(
-    "qiskit_addon_sqd", name="qiskit-addon-sqd", install='pip install "qiskit-addon-sqd"'
+HAS_QISKIT_SQD = LazyImportTester(
+    "qiskit_sqd", name="qiskit-sqd", install='pip install "qiskit-sqd"'
 )
-"""`qiskit-addon-sqd <https://github.com/Qiskit/qiskit-addon-sqd>`__ implements sample-based quantum
+"""`qiskit-sqd <https://github.com/Qiskit/qiskit-sqd>`__ implements sample-based quantum
 diagonalization (SQD): it projects a Hamiltonian onto the subspace spanned by measured computational-
 basis configurations and iteratively refines that subspace via *configuration recovery*.
 
 .. note::
-   ``qiskit-addon-sqd`` is an optional dependency because only the SQD workflows need it.
+   ``qiskit-sqd`` is an optional dependency because only the SQD workflows need it.
 
 .. seealso::
    :external:class:`~qiskit.utils.LazyDependencyManager` for usage examples and the available
    methods of this object.
 """
+
+# Kept private so that only the deprecated public name below warns. It deliberately still tests for
+# the old module: it reports what its name says, rather than aliasing `HAS_QISKIT_SQD`.
+_HAS_QISKIT_ADDON_SQD = LazyImportTester(
+    "qiskit_addon_sqd", name="qiskit-addon-sqd", install='pip install "qiskit-addon-sqd"'
+)
+
+
+def __getattr__(name: str) -> LazyImportTester:
+    if name == "HAS_QISKIT_ADDON_SQD":
+        warnings.warn(
+            "HAS_QISKIT_ADDON_SQD is deprecated as of qiskit-fermions 0.5.0, because qiskit-addon-sqd "
+            "was renamed to qiskit-sqd. Use HAS_QISKIT_SQD instead.",
+            DeprecationWarning,
+            stacklevel=2,
+        )
+        return _HAS_QISKIT_ADDON_SQD
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

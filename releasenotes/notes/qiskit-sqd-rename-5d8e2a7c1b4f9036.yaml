@@ -1,0 +1,10 @@
+---
+features:
+  - |
+    Added :data:`~qiskit_fermions.utils.optionals.HAS_QISKIT_SQD`, which tests whether the optional
+    ``qiskit-sqd`` package is installed.
+deprecations:
+  - |
+    :data:`~qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD` is deprecated, because
+    ``qiskit-addon-sqd`` was renamed to ``qiskit-sqd``. Install ``qiskit-sqd`` and use
+    :data:`~qiskit_fermions.utils.optionals.HAS_QISKIT_SQD` instead.
