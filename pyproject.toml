@@ -110,7 +110,7 @@ doctest = [
 guidetest = [
     {include-group = "doctest"},
     "ffsim",
-    "qiskit-addon-sqd",
+    "qiskit-sqd",
 ]
 test = [
     {include-group = "doctest"},

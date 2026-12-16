@@ -160,7 +160,9 @@ intersphinx_mapping = {
     ),
     "qiskit": ("https://quantum.cloud.ibm.com/docs/api/qiskit/", None),
     "cqiskit": ("https://quantum.cloud.ibm.com/docs/api/qiskit-c/", None),
-    "qiskit_addon_sqd": ("https://quantum.cloud.ibm.com/docs/api/qiskit-addon-sqd/", None),
+    # The GitHub Pages build, since the IBM Quantum Platform pages still document the package under
+    # its former name `qiskit-addon-sqd`, so they cannot resolve the `qiskit_sqd` objects.
+    "qiskit_sqd": ("https://qiskit.github.io/qiskit-sqd/", None),
     "pyomo": ("https://pyomo.readthedocs.io/en/stable/", None),
     "ffsim": ("https://qiskit.github.io/ffsim/", None),
     "pyscf": ("https://pyscf.org/", None),
