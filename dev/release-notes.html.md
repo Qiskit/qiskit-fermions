@@ -52,6 +52,9 @@
   [`equiv()`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution.equiv) method, which compares two
   evolutions up to an absolute tolerance on both the operator and the time.
 
+- Added [`HAS_QISKIT_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD), which tests whether the optional
+  `qiskit-sqd` package is installed.
+
 <a id="release-notes-upcoming-release-main-c-api-features"></a>
 
 ### C API Features
@@ -139,6 +142,14 @@
   The `_len` names are now reserved, since Qiskit’s C API uses `qk_obs_len` for the total number
   of non-identity factors rather than the number of terms. Naming these `_num_terms` keeps the two
   APIs from disagreeing about what `len` counts.
+
+<a id="release-notes-upcoming-release-main-python-api-deprecation-notes"></a>
+
+### Python API Deprecation Notes
+
+- [`HAS_QISKIT_ADDON_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD) is deprecated, because
+  `qiskit-addon-sqd` was renamed to `qiskit-sqd`. Install `qiskit-sqd` and use
+  [`HAS_QISKIT_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD) instead.
 
 <a id="release-notes-upcoming-release-main-build-system-changes"></a>
 

@@ -507,6 +507,10 @@ smallest achievable rather than a minimum.</p>
 <a class="reference internal" href="stubs/qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution.equiv" title="qiskit_fermions.circuit.library.Evolution.equiv"><code class="xref py py-meth docutils literal notranslate"><span class="pre">equiv()</span></code></a> method, which compares two
 evolutions up to an absolute tolerance on both the operator and the time.</p></li>
 </ul>
+<ul class="simple">
+<li><p>Added <a class="reference internal" href="pydoc/qiskit_fermions.utils.optionals.html#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD" title="qiskit_fermions.utils.optionals.HAS_QISKIT_SQD"><code class="xref py py-data docutils literal notranslate"><span class="pre">HAS_QISKIT_SQD</span></code></a>, which tests whether the optional
+<code class="docutils literal notranslate"><span class="pre">qiskit-sqd</span></code> package is installed.</p></li>
+</ul>
 </section>
 <section id="c-api-features">
 <span id="release-notes-upcoming-release-main-c-api-features"></span><h3>C API Features<a class="headerlink" href="#c-api-features" title="Link to this heading">¶</a></h3>
@@ -597,6 +601,14 @@ sites to the new names:</p>
 of non-identity factors rather than the number of terms. Naming these <code class="docutils literal notranslate"><span class="pre">_num_terms</span></code> keeps the two
 APIs from disagreeing about what <code class="docutils literal notranslate"><span class="pre">len</span></code> counts.</p>
 </li>
+</ul>
+</section>
+<section id="python-api-deprecation-notes">
+<span id="release-notes-upcoming-release-main-python-api-deprecation-notes"></span><h3>Python API Deprecation Notes<a class="headerlink" href="#python-api-deprecation-notes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="pydoc/qiskit_fermions.utils.optionals.html#qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD" title="qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD"><code class="xref py py-data docutils literal notranslate"><span class="pre">HAS_QISKIT_ADDON_SQD</span></code></a> is deprecated, because
+<code class="docutils literal notranslate"><span class="pre">qiskit-addon-sqd</span></code> was renamed to <code class="docutils literal notranslate"><span class="pre">qiskit-sqd</span></code>. Install <code class="docutils literal notranslate"><span class="pre">qiskit-sqd</span></code> and use
+<a class="reference internal" href="pydoc/qiskit_fermions.utils.optionals.html#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD" title="qiskit_fermions.utils.optionals.HAS_QISKIT_SQD"><code class="xref py py-data docutils literal notranslate"><span class="pre">HAS_QISKIT_SQD</span></code></a> instead.</p></li>
 </ul>
 </section>
 <section id="build-system-changes">
@@ -870,8 +882,8 @@ that holds it is stateless and sees one gate at a time. Its length is still chec
 every gate it is given, so a mismatch raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> as before.</p></li>
 </ul>
 </section>
-<section id="python-api-deprecation-notes">
-<span id="release-notes-0-4-0-python-api-deprecation-notes"></span><h3>Python API Deprecation Notes<a class="headerlink" href="#python-api-deprecation-notes" title="Link to this heading">¶</a></h3>
+<section id="release-notes-0-4-0-python-api-deprecation-notes">
+<span id="id6"></span><h3>Python API Deprecation Notes<a class="headerlink" href="#release-notes-0-4-0-python-api-deprecation-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">FermionicTrotterization</span></code> transpiler pass is deprecated in favor of
 <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.F2FSynthesis.html#qiskit_fermions.transpiler.passes.F2FSynthesis" title="qiskit_fermions.transpiler.passes.F2FSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">F2FSynthesis</span></code></a>, which acts on any gate that can be
@@ -906,7 +918,7 @@ deprecated. Passing an <code class="docutils literal notranslate"><span class="p
 </ul>
 </section>
 <section id="release-notes-0-4-0-bug-fixes">
-<span id="id6"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-0-bug-fixes" title="Link to this heading">¶</a></h3>
+<span id="id7"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-0-bug-fixes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.F2QSynthesis.html#qiskit_fermions.transpiler.passes.F2QSynthesis" title="qiskit_fermions.transpiler.passes.F2QSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">F2QSynthesis</span></code></a>,
 <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.RelabelModes.html#qiskit_fermions.transpiler.passes.RelabelModes" title="qiskit_fermions.transpiler.passes.RelabelModes"><code class="xref py py-class docutils literal notranslate"><span class="pre">RelabelModes</span></code></a> and
@@ -926,7 +938,7 @@ had a single factor.</p></li>
 </ul>
 </section>
 <section id="release-notes-0-4-0-other-notes">
-<span id="id7"></span><h3>Other Notes<a class="headerlink" href="#release-notes-0-4-0-other-notes" title="Link to this heading">¶</a></h3>
+<span id="id8"></span><h3>Other Notes<a class="headerlink" href="#release-notes-0-4-0-other-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">qiskit~=2.6.0</span></code> is now supported in addition to <code class="docutils literal notranslate"><span class="pre">qiskit~=2.5.0</span></code>. The Qiskit requirement
 is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2.5.0,&lt;2.7</span></code>.</p></li>
@@ -962,7 +974,7 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/15</div>
+              Last updated on 2026/12/16</div>
           </div>
           <div class="right-details">
             
@@ -989,6 +1001,7 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
 <li><a class="reference internal" href="#c-api-features">C API Features</a></li>
 <li><a class="reference internal" href="#python-api-upgrade-notes">Python API Upgrade Notes</a></li>
 <li><a class="reference internal" href="#c-api-upgrade-notes">C API Upgrade Notes</a></li>
+<li><a class="reference internal" href="#python-api-deprecation-notes">Python API Deprecation Notes</a></li>
 <li><a class="reference internal" href="#build-system-changes">Build System Changes</a></li>
 <li><a class="reference internal" href="#bug-fixes">Bug Fixes</a></li>
 <li><a class="reference internal" href="#other-notes">Other Notes</a></li>
@@ -999,7 +1012,7 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
 <li><a class="reference internal" href="#release-notes-0-4-0-python-api-features">Python API Features</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-c-api-features">C API Features</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-python-api-upgrade-notes">Python API Upgrade Notes</a></li>
-<li><a class="reference internal" href="#python-api-deprecation-notes">Python API Deprecation Notes</a></li>
+<li><a class="reference internal" href="#release-notes-0-4-0-python-api-deprecation-notes">Python API Deprecation Notes</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-bug-fixes">Bug Fixes</a></li>
 <li><a class="reference internal" href="#release-notes-0-4-0-other-notes">Other Notes</a></li>
 </ul>

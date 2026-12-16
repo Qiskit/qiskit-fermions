@@ -36,15 +36,25 @@ linear and mixed-integer programs (LP/MILP) for classical solvers.
 [`LazyDependencyManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyDependencyManager) for usage examples and the available
 methods of this object.
 
-### HAS_QISKIT_ADDON_SQD *= <qiskit.utils.lazy_tester.LazyImportTester object>*
+### HAS_QISKIT_SQD *= <qiskit.utils.lazy_tester.LazyImportTester object>*
 
-[qiskit-addon-sqd](https://github.com/Qiskit/qiskit-addon-sqd) implements sample-based quantum
+[qiskit-sqd](https://github.com/Qiskit/qiskit-sqd) implements sample-based quantum
 diagonalization (SQD): it projects a Hamiltonian onto the subspace spanned by measured computational-
 basis configurations and iteratively refines that subspace via *configuration recovery*.
 
 #### NOTE
-`qiskit-addon-sqd` is an optional dependency because only the SQD workflows need it.
+`qiskit-sqd` is an optional dependency because only the SQD workflows need it.
 
 #### SEE ALSO
 [`LazyDependencyManager`](https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyDependencyManager) for usage examples and the available
 methods of this object.
+
+## Deprecated Testers
+
+### HAS_QISKIT_ADDON_SQD
+
+Tests for the `qiskit_addon_sqd` module of the former `qiskit-addon-sqd` package, whose last
+release is 0.15.0.
+
+#### Deprecated
+Deprecated since version 0.5.0: `qiskit-addon-sqd` was renamed to `qiskit-sqd`. Use [`HAS_QISKIT_SQD`](#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD) instead.
