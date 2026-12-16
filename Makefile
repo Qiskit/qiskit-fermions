@@ -330,3 +330,14 @@ endif
 	python tools/set_version.py "$(VERSION)"
 	# Regenerate Cargo.lock so the workspace crate versions match Cargo.toml.
 	cargo metadata --format-version=1 >/dev/null
+
+.PHONY: sort-release-notes
+
+# Sort the notes at the top level of `releasenotes/notes/` into series folders, when the first tag
+# of a series is prepared on `main`: a note that is also on the previous series' stable branch goes
+# into that series' folder, every other one into the new series' folder.  Fetch first; `REMOTE`
+# names the remote that holds the stable branches.  Pass `ARGS=--dry-run` to only print the moves.
+REMOTE ?= upstream
+
+sort-release-notes:
+	python tools/sort_release_notes.py --remote "$(REMOTE)" $(ARGS)
