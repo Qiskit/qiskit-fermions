@@ -1217,7 +1217,7 @@ many would make <a class="reference internal" href="#c.qf_transfer_op_num_groups
 <p>The indices must also form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups</span> <span class="pre">-</span> <span class="pre">1</span></code>: every index up to
 the largest one must be carried by at least one term. Everything that consumes a grouping counts
 its groups with <a class="reference internal" href="#c.qf_transfer_op_num_groups" title="qf_transfer_op_num_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_transfer_op_num_groups()</span></code></a>, so an index that no term carries is an empty
-group to them. This is not checked yet.</p>
+group to them. Indices with a gap are therefore rejected with <code class="docutils literal notranslate"><span class="pre">QfExitCode_ValueError</span></code>.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>The explanation on <a class="reference internal" href="../guides/grouping.html#grouping-explanation"><span class="std std-ref">Group operator terms: use the operator structure</span></a>.</p>
@@ -1245,7 +1245,7 @@ group to them. This is not checked yet.</p>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>An exit code.<ul class="simple">
 <li><p><code class="docutils literal notranslate"><a class="reference internal" href="qf-exit-code.html#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a3e14e3ca9bf1cb919c6913131132da37"><span class="std std-ref"><span class="pre">QfExitCode_Success</span></span></a></code> upon success</p></li>
-<li><p><code class="docutils literal notranslate"><a class="reference internal" href="qf-exit-code.html#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a869710ce98addf007187616631c85470"><span class="std std-ref"><span class="pre">QfExitCode_ValueError</span></span></a></code> if <code class="docutils literal notranslate"><span class="pre">groups_len</span></code> differs from the number of terms in the operator</p></li>
+<li><p><code class="docutils literal notranslate"><a class="reference internal" href="qf-exit-code.html#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a869710ce98addf007187616631c85470"><span class="std std-ref"><span class="pre">QfExitCode_ValueError</span></span></a></code> if <code class="docutils literal notranslate"><span class="pre">groups_len</span></code> differs from the number of terms in the operator, or if the indices do not form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups</span> <span class="pre">-</span> <span class="pre">1</span></code></p></li>
 </ul>
 </p>
 </dd>

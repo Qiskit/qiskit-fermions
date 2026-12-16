@@ -69,6 +69,29 @@
 
 ### Python API Upgrade Notes
 
+- Group indices with a gap are now rejected. The indices of
+  [`groups`](stubs/qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator.groups) must form the contiguous range
+  `0, 1, ..., num_groups() - 1`, with every index up to the largest one carried by at least one
+  term. Assigning the attribute, calling
+  [`from_terms_with_groups()`](stubs/qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator.from_terms_with_groups) or unpickling an
+  operator with indices such as `[0, 2]` now raises a `ValueError` that names the first
+  missing index. The same holds for
+  [`MajoranaOperator`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator),
+  [`EdgeVertexOperator`](stubs/qiskit_fermions.operators.EdgeVertexOperator.html.md#qiskit_fermions.operators.EdgeVertexOperator) and
+  [`TransferVertexOperator`](stubs/qiskit_fermions.operators.TransferVertexOperator.html.md#qiskit_fermions.operators.TransferVertexOperator). In the C API,
+  [`qf_ferm_op_set_groups()`](cdoc/qf-ferm-op.html.md#c.qf_ferm_op_set_groups), [`qf_maj_op_set_groups()`](cdoc/qf-maj-op.html.md#c.qf_maj_op_set_groups),
+  [`qf_edge_op_set_groups()`](cdoc/qf-edge-op.html.md#c.qf_edge_op_set_groups) and [`qf_transfer_op_set_groups()`](cdoc/qf-transfer-op.html.md#c.qf_transfer_op_set_groups) return
+  `QfExitCode_ValueError` for such indices.
+
+  Everything that consumes a grouping counts its groups with
+  [`num_groups()`](stubs/qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator.num_groups), which is the largest index plus
+  one, so a gap used to be an empty group: it had an entry of its own in the results of
+  [`group_coeff_means()`](stubs/qiskit_fermions.operators.terms.group_coeff_means.html.md#qiskit_fermions.operators.terms.group_coeff_means) and the other per-group functions,
+  and needed one in the `weights` of
+  [`FermionicQDrift`](stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html.md#qiskit_fermions.circuit.library.synthesis.FermionicQDrift). If your indices have gaps,
+  number the groups again, for example with
+  `{index: new for new, index in enumerate(sorted(set(groups)))}`.
+
 - [`MajoranaOperator.relabel_modes()`](stubs/qiskit_fermions.operators.MajoranaOperator.html.md#qiskit_fermions.operators.MajoranaOperator.relabel_modes) now relabels fermionic modes rather than Majorana
   indices, like the other operator classes. The permutation takes one entry per fermionic mode,
   and relabeling mode `k` to `p` moves Majorana index `2 * k` to `2 * p` and

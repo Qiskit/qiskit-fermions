@@ -568,7 +568,7 @@ many would make [`qf_transfer_op_num_groups()`](#c.qf_transfer_op_num_groups) re
 The indices must also form the contiguous range `0, 1, ..., num_groups - 1`: every index up to
 the largest one must be carried by at least one term. Everything that consumes a grouping counts
 its groups with [`qf_transfer_op_num_groups()`](#c.qf_transfer_op_num_groups), so an index that no term carries is an empty
-group to them. This is not checked yet.
+group to them. Indices with a gap are therefore rejected with `QfExitCode_ValueError`.
 
 #### SEE ALSO
 The explanation on [Group operator terms: use the operator structure](../guides/grouping.html.md#grouping-explanation).
@@ -590,7 +590,7 @@ qf_transfer_op_set_groups(op, groups_in, num_terms);
 * **Returns:**
   An exit code.
   * `[QfExitCode_Success](qf-exit-code.html.md#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a3e14e3ca9bf1cb919c6913131132da37)` upon success
-  * `[QfExitCode_ValueError](qf-exit-code.html.md#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a869710ce98addf007187616631c85470)` if `groups_len` differs from the number of terms in the operator
+  * `[QfExitCode_ValueError](qf-exit-code.html.md#group__qf__exit__code_1gga89daaa15e32524338df290dbd873caf1a869710ce98addf007187616631c85470)` if `groups_len` differs from the number of terms in the operator, or if the indices do not form the contiguous range `0, 1, ..., num_groups - 1`
 
 ### void qf_transfer_op_del_groups([QfTransferVertexOperator](#c.QfTransferVertexOperator) \*op)
 

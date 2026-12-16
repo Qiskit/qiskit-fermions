@@ -17,11 +17,6 @@ NumPy, because those two accessors each copy one value per *ungrouped* term out 
 only for it to be aggregated back down to one value per group, whereas this returns just the
 `num_groups()` reduced values.
 
-#### NOTE
-The group indices must be contiguous (see
-[`groups`](qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator.groups)). Should an index nevertheless be
-carried by no term, it weighs `0.0`, which keeps it out of the sample.
-
 ```pycon
 >>> from qiskit_fermions.operators import FermionOperator
 >>> from qiskit_fermions.operators.terms.grouping import group_coeff_means

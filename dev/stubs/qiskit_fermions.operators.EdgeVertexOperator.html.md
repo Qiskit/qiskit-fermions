@@ -284,7 +284,7 @@ An optional vector of group indices for each term.
 The indices must form the contiguous range `0, 1, ..., num_groups() - 1`: every index up
 to the largest one must be carried by at least one term. Everything that consumes a grouping
 counts its groups with [`num_groups()`](#qiskit_fermions.operators.EdgeVertexOperator.num_groups), so an index that no term carries is an empty group
-to them. This is not checked yet.
+to them. Assigning indices with a gap therefore raises a `ValueError`.
 
 For more information refer to the [Group operator terms: use the operator structure](../guides/grouping.html.md#grouping-explanation) guide.
 
@@ -412,6 +412,9 @@ True
   **terms** – an iterator of terms as produced by [`iter_terms_with_groups()`](#qiskit_fermions.operators.EdgeVertexOperator.iter_terms_with_groups).
 * **Returns:**
   A new operator.
+* **Raises:**
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if the group indices do not form the contiguous range
+      `0, 1, ..., num_groups() - 1`.
 
 #### get_boundaries()
 

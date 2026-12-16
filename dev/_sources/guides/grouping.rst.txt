@@ -416,11 +416,18 @@ Group indices must be contiguous
 The indices themselves must form the contiguous range ``0, 1, ..., num_groups() - 1``, with every
 index up to the largest one carried by at least one term. Everything that consumes a grouping counts
 its groups with :meth:`~qiskit_fermions.operators.FermionOperator.num_groups`, which is the largest
-index plus one, so an index that no term carries is an empty group to them. Such a group has an
-entry of its own in every per-group result, and needs one in the ``weights`` that you pass to
-:class:`~qiskit_fermions.circuit.library.synthesis.FermionicQDrift`. This is not checked yet, so
-keep the indices contiguous yourself: give each new group the next free index, and number the
-groups again when you drop some of them.
+index plus one, so an index that no term carries is an empty group to them. Such a group would have
+an entry of its own in every per-group result, and need one in the ``weights`` that you pass to
+:class:`~qiskit_fermions.circuit.library.synthesis.FermionicQDrift`. A gap is therefore rejected,
+wherever the indices enter the operator:
+
+.. code-block:: python
+
+   >>> pair_and_single.groups = [0, 0, 2]  # no term carries index 1
+   Traceback (most recent call last):
+   ValueError: the group indices must run contiguously from 0 to the largest one, 2, but no term carries index 1
+
+Give each new group the next free index, and number the groups again when you drop some of them.
 
 The two checks are independent
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

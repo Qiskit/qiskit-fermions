@@ -524,6 +524,30 @@ place, so that the terms sharing a group index mutually commute.</p></li>
 </section>
 <section id="python-api-upgrade-notes">
 <span id="release-notes-upcoming-release-main-python-api-upgrade-notes"></span><h3>Python API Upgrade Notes<a class="headerlink" href="#python-api-upgrade-notes" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>Group indices with a gap are now rejected. The indices of
+<a class="reference internal" href="stubs/qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.groups" title="qiskit_fermions.operators.FermionOperator.groups"><code class="xref py py-attr docutils literal notranslate"><span class="pre">groups</span></code></a> must form the contiguous range
+<code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups()</span> <span class="pre">-</span> <span class="pre">1</span></code>, with every index up to the largest one carried by at least one
+term. Assigning the attribute, calling
+<a class="reference internal" href="stubs/qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.from_terms_with_groups" title="qiskit_fermions.operators.FermionOperator.from_terms_with_groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_terms_with_groups()</span></code></a> or unpickling an
+operator with indices such as <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">2]</span></code> now raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that names the first
+missing index. The same holds for
+<a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator" title="qiskit_fermions.operators.MajoranaOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">MajoranaOperator</span></code></a>,
+<a class="reference internal" href="stubs/qiskit_fermions.operators.EdgeVertexOperator.html#qiskit_fermions.operators.EdgeVertexOperator" title="qiskit_fermions.operators.EdgeVertexOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">EdgeVertexOperator</span></code></a> and
+<a class="reference internal" href="stubs/qiskit_fermions.operators.TransferVertexOperator.html#qiskit_fermions.operators.TransferVertexOperator" title="qiskit_fermions.operators.TransferVertexOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransferVertexOperator</span></code></a>. In the C API,
+<a class="reference internal" href="cdoc/qf-ferm-op.html#c.qf_ferm_op_set_groups" title="qf_ferm_op_set_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_ferm_op_set_groups()</span></code></a>, <a class="reference internal" href="cdoc/qf-maj-op.html#c.qf_maj_op_set_groups" title="qf_maj_op_set_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_maj_op_set_groups()</span></code></a>,
+<a class="reference internal" href="cdoc/qf-edge-op.html#c.qf_edge_op_set_groups" title="qf_edge_op_set_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_edge_op_set_groups()</span></code></a> and <a class="reference internal" href="cdoc/qf-transfer-op.html#c.qf_transfer_op_set_groups" title="qf_transfer_op_set_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_transfer_op_set_groups()</span></code></a> return
+<code class="docutils literal notranslate"><span class="pre">QfExitCode_ValueError</span></code> for such indices.</p>
+<p>Everything that consumes a grouping counts its groups with
+<a class="reference internal" href="stubs/qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.num_groups" title="qiskit_fermions.operators.FermionOperator.num_groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">num_groups()</span></code></a>, which is the largest index plus
+one, so a gap used to be an empty group: it had an entry of its own in the results of
+<a class="reference internal" href="stubs/qiskit_fermions.operators.terms.group_coeff_means.html#qiskit_fermions.operators.terms.group_coeff_means" title="qiskit_fermions.operators.terms.group_coeff_means"><code class="xref py py-func docutils literal notranslate"><span class="pre">group_coeff_means()</span></code></a> and the other per-group functions,
+and needed one in the <code class="docutils literal notranslate"><span class="pre">weights</span></code> of
+<a class="reference internal" href="stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html#qiskit_fermions.circuit.library.synthesis.FermionicQDrift" title="qiskit_fermions.circuit.library.synthesis.FermionicQDrift"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicQDrift</span></code></a>. If your indices have gaps,
+number the groups again, for example with
+<code class="docutils literal notranslate"><span class="pre">{index:</span> <span class="pre">new</span> <span class="pre">for</span> <span class="pre">new,</span> <span class="pre">index</span> <span class="pre">in</span> <span class="pre">enumerate(sorted(set(groups)))}</span></code>.</p>
+</li>
+</ul>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.operators.MajoranaOperator.html#qiskit_fermions.operators.MajoranaOperator.relabel_modes" title="qiskit_fermions.operators.MajoranaOperator.relabel_modes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">MajoranaOperator.relabel_modes()</span></code></a> now relabels fermionic modes rather than Majorana
 indices, like the other operator classes. The permutation takes one entry per fermionic mode,

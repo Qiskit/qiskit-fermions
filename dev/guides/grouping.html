@@ -777,11 +777,16 @@ that no term carries.</p>
 <p>The indices themselves must form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups()</span> <span class="pre">-</span> <span class="pre">1</span></code>, with every
 index up to the largest one carried by at least one term. Everything that consumes a grouping counts
 its groups with <a class="reference internal" href="../stubs/qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.num_groups" title="qiskit_fermions.operators.FermionOperator.num_groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">num_groups()</span></code></a>, which is the largest
-index plus one, so an index that no term carries is an empty group to them. Such a group has an
-entry of its own in every per-group result, and needs one in the <code class="docutils literal notranslate"><span class="pre">weights</span></code> that you pass to
-<a class="reference internal" href="../stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html#qiskit_fermions.circuit.library.synthesis.FermionicQDrift" title="qiskit_fermions.circuit.library.synthesis.FermionicQDrift"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicQDrift</span></code></a>. This is not checked yet, so
-keep the indices contiguous yourself: give each new group the next free index, and number the
-groups again when you drop some of them.</p>
+index plus one, so an index that no term carries is an empty group to them. Such a group would have
+an entry of its own in every per-group result, and need one in the <code class="docutils literal notranslate"><span class="pre">weights</span></code> that you pass to
+<a class="reference internal" href="../stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html#qiskit_fermions.circuit.library.synthesis.FermionicQDrift" title="qiskit_fermions.circuit.library.synthesis.FermionicQDrift"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicQDrift</span></code></a>. A gap is therefore rejected,
+wherever the indices enter the operator:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">pair_and_single</span><span class="o">.</span><span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>  <span class="c1"># no term carries index 1</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="gr">ValueError</span>: <span class="n">the group indices must run contiguously from 0 to the largest one, 2, but no term carries index 1</span>
+</pre></div>
+</div>
+<p>Give each new group the next free index, and number the groups again when you drop some of them.</p>
 </section>
 <section id="the-two-checks-are-independent">
 <h3>The two checks are independent<a class="headerlink" href="#the-two-checks-are-independent" title="Link to this heading">¶</a></h3>

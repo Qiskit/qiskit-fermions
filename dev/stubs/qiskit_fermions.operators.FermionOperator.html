@@ -786,7 +786,7 @@ the following methods are available:</p>
 <p>The indices must form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups()</span> <span class="pre">-</span> <span class="pre">1</span></code>: every index up
 to the largest one must be carried by at least one term. Everything that consumes a grouping
 counts its groups with <a class="reference internal" href="#qiskit_fermions.operators.FermionOperator.num_groups" title="qiskit_fermions.operators.FermionOperator.num_groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">num_groups()</span></code></a>, so an index that no term carries is an empty group
-to them. This is not checked yet.</p>
+to them. Assigning indices with a gap therefore raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 <p>For more information refer to the <a class="reference internal" href="../guides/grouping.html#grouping-explanation"><span class="std std-ref">Group operator terms: use the operator structure</span></a> guide.</p>
 </dd></dl>
 
@@ -1223,6 +1223,10 @@ energy, it is included as the identity term <code class="docutils literal notran
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A new operator.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if the group indices do not form the contiguous range
+    <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups()</span> <span class="pre">-</span> <span class="pre">1</span></code>.</p>
 </dd>
 </dl>
 </dd></dl>
