@@ -140,9 +140,12 @@ Any user-facing change needs a note, added with `reno new <slug>` and committed 
 `reno` files a note under the first release tag reachable from the commit that *added* the file, so
 the note has to be committed on the branch whose release it belongs to. In particular, a fix that is
 backported to a `stable/X.Y` branch must carry its note on that branch to show up in the
-corresponding patch release; adding it only to `main` files it under the next minor instead. The
-directory a note lives in has no bearing on this — notes for an already-released minor are collected
-into `releasenotes/notes/X.Y/` purely to keep the top level tidy, and `reno` recurses into
-subdirectories when scanning.
+corresponding patch release; adding it only to `main` files it under the next minor instead.
+
+`reno new` puts the note at the top level of `releasenotes/notes/`, which is where every new note
+goes, a backported fix included. The directory a note lives in has no bearing on its release: when
+a new minor is prepared, `main` sorts the notes of the released series into `releasenotes/notes/X.Y/`
+purely to keep the top level tidy, and `reno` recurses into subdirectories when scanning. See
+[`docs/release-process.md`](release-process.md#where-notes-live) for the details.
 
 <!-- vim: set tw=100: -->

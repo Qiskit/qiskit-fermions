@@ -33,9 +33,16 @@ This rewrites `python/qiskit_fermions/VERSION.txt` and the `[workspace.package]`
 reports on `earliest_version` in `releasenotes/config.yaml`, which stays unchanged here, because the
 series has no tag yet (see [`earliest_version`](#earliest_version)).
 
-Move the series' notes from the top level of `releasenotes/notes/` into `releasenotes/notes/X.Y/`,
-and add a `prelude` note there. This is the only release of a series whose prelude is added on
-`main`.
+Sort the notes at the top level of `releasenotes/notes/` into series folders (see
+[Where notes live](#where-notes-live)). Merge any open backport to the previous stable branch first,
+so that its note is recognized as backported, then run:
+
+```bash
+make sort-release-notes   # ARGS=--dry-run to only print the moves; REMOTE=<name> if not upstream
+```
+
+Then add a `prelude` note in `releasenotes/notes/X.Y/`. This is the only release of a series whose
+prelude is added on `main`.
 
 Open a pull request and merge it. Note the resulting commit on `main`; every later step refers to it
 as `$REL`.
@@ -99,10 +106,9 @@ release. `main` is not touched: its version and its `earliest_version` stay as t
 ### 1. Make sure the notes are in place
 
 Every note of the release must be on `stable/X.Y`, normally because it came with its backport (see
-[Backporting a fix](#backporting-a-fix)). Notes that were added on `main` at the top level of
-`releasenotes/notes/` and backported from there are moved into `releasenotes/notes/X.Y/` by a pull
-request against `main` that is itself backported, so that the files keep the same paths on both
-branches. A later edit of a note, such as a typo fix, then backports cleanly.
+[Backporting a fix](#backporting-a-fix)). The notes stay where the backports put them, at the top
+level of `releasenotes/notes/`: a stable branch never moves its notes (see
+[Where notes live](#where-notes-live)).
 
 ### 2. Prepare the release commit on `stable/X.Y`
 
@@ -115,8 +121,8 @@ make version-bump VERSION=X.Y.Z   # stage Cargo.lock
 
 This sets `earliest_version` to the first tag of the series, which it normally is already.
 
-For a final release after a pre-release, also add its `prelude` note in `releasenotes/notes/X.Y/`.
-Add it on the stable branch **only**: a prelude added on `main` would also appear in the notes of
+For a final release after a pre-release, also add its `prelude` note at the top level of
+`releasenotes/notes/`. Add it on the stable branch **only**: a prelude added on `main` would also appear in the notes of
 the next minor release (see [Release notes](#release-notes)). A patch release usually needs no
 prelude.
 
@@ -150,9 +156,30 @@ pages:
 - **`main` is a preview of the next minor release.** It never sees the later tags of a series, so it
   files their notes (backported fixes, for instance) under the next minor's first tag, and when the
   next stable branch is created from `main`, the notes come along. A fix that is backported to
-  `X.Y.Z` is therefore also listed in the notes of the next minor release. Qiskit accepts the same
-  duplication. It is harmless for a fix, but not for a prelude, which is why the prelude of a later
-  release is added on the stable branch only.
+  `X.Y.Z` is therefore also listed in the notes of the next minor release. Qiskit usually accepts
+  the same duplication. It is harmless for a fix, but not for a prelude, which is why the prelude of
+  a later release is added on the stable branch only.
+
+### Where notes live
+
+Every new note goes at the top level of `releasenotes/notes/`, a backported fix included, and the
+backport copies it to the same path on the stable branch. Contributors never pick a folder.
+
+Only `main` sorts notes into series folders, once per series, in step 1 of a new minor release.
+`make sort-release-notes` moves each top-level note with `git mv`:
+
+- into `releasenotes/notes/X.(Y-1)/`, the previous series, when the note also exists on
+  `stable/X.(Y-1)`, because it was backported and first shipped in one of that series' patch
+  releases;
+- into `releasenotes/notes/X.Y/`, the new series, otherwise.
+
+It reads the new series from `VERSION.txt` and the previous one from the release tags reachable
+from `HEAD`, and looks the stable branch up on the remote, so fetch first.
+
+A stable branch never moves its notes. Its backported notes stay at the top level, so their paths
+differ from those on `main`. That is harmless: the folder never changes the release a note is filed
+under, and when a later edit of a note (a typo fix, say) is backported, git's rename detection
+applies it to the file at its top-level path. Qiskit lays out its notes the same way.
 
 ### `earliest_version`
 
@@ -181,9 +208,10 @@ Label the pull request against `main` with `stable backport potential`. Mergify 
 pull request against `stable/X.Y`, and `backport.yml` copies the labels and milestone across.
 
 A backported fix **must carry its release note on the stable branch**, or the release that ships the
-fix does not mention it. Add the note in `releasenotes/notes/X.Y/` already in the pull request
-against `main`, so that it has the same path on both branches. On `main` the note is filed under the
-next minor release either way (see [Release notes](#release-notes)).
+fix does not mention it. Add the note at the top level of `releasenotes/notes/`, like any other
+note, in the pull request against `main`; the backport carries it over. On `main` the note is filed
+under the next minor release (see [Release notes](#release-notes)), and when that release is
+prepared, it is sorted into `releasenotes/notes/X.Y/` (see [Where notes live](#where-notes-live)).
 
 ## Why the ordering matters
 
