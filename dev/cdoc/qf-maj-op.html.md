@@ -491,7 +491,9 @@ uint32_t num_groups = qf_maj_op_num_groups(op);
 ```
 
  #### NOTE
-The number of groups is evaluated lazily as the largest occurring group index plus 1.
+The number of groups is evaluated lazily as the largest occurring group index plus 1. Since
+the group indices must be contiguous (see [`qf_maj_op_set_groups()`](#c.qf_maj_op_set_groups)), this is also the
+number of distinct indices.
 
 * **Parameters:**
   * **op** – A pointer to the majorana operator whose number of groups to get.
@@ -527,6 +529,11 @@ Sets the `groups` attribute of the provided operator.
 The length is validated here because nothing downstream re-checks it: too few indices would
 silently drop the trailing terms wherever terms are iterated together with their groups, and too
 many would make [`qf_maj_op_num_groups()`](#c.qf_maj_op_num_groups) report groups that no term carries.
+
+The indices must also form the contiguous range `0, 1, ..., num_groups - 1`: every index up to
+the largest one must be carried by at least one term. Everything that consumes a grouping counts
+its groups with [`qf_maj_op_num_groups()`](#c.qf_maj_op_num_groups), so an index that no term carries is an empty
+group to them. This is not checked yet.
 
 #### SEE ALSO
 The explanation on [Group operator terms: use the operator structure](../guides/grouping.html.md#grouping-explanation).

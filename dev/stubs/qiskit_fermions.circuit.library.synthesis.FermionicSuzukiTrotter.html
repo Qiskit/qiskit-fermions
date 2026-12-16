@@ -480,6 +480,10 @@ Suzuki’s recursion, each level composing five sweeps of the level below.</p>
 it has them (see <a class="reference internal" href="../guides/grouping.html#grouping-explanation"><span class="std std-ref">Group operator terms: use the operator structure</span></a>), and term-by-term otherwise. Every order splits it
 the same way: what a higher order changes is the ordering of the factors and their time scales, not
 the partition.</p>
+<p>A factor that acts on no mode is a multiple <span class="math">\(c\)</span> of the identity, such as a constant term
+(which normal ordering produces, for example from <span class="math">\(a a^\dagger = 1 - a^\dagger a\)</span>). Its
+exponential <span class="math">\(e^{-i t c}\)</span> is a global phase, so it is added to the phase of the synthesized
+circuit rather than emitted as a gate.</p>
 <p>Splitting along the groups is something this stage can do and Qiskit’s qubit-side
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.SuzukiTrotter" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SuzukiTrotter</span></code></a> cannot: once the operator has been mapped and handed to
 a <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">PauliEvolutionGate</span></code></a>, the grouping is gone, and the formula can
@@ -580,10 +584,15 @@ the job of <a class="reference internal" href="qiskit_fermions.transpiler.passes
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>A <a class="reference internal" href="qiskit_fermions.circuit.FermionicCircuit.html#qiskit_fermions.circuit.FermionicCircuit" title="qiskit_fermions.circuit.FermionicCircuit"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicCircuit</span></code></a> holding one narrowed <a class="reference internal" href="qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution" title="qiskit_fermions.circuit.library.Evolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Evolution</span></code></a> gate per factor of
-the formula. A factor may appear more than once, at different evolution times.</p>
+the formula. A factor may appear more than once, at different evolution times. A factor
+acting on no mode contributes to the circuit’s global phase instead.</p>
 </dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference internal" href="qiskit_fermions.circuit.FermionicCircuit.html#qiskit_fermions.circuit.FermionicCircuit" title="qiskit_fermions.circuit.FermionicCircuit">FermionicCircuit</a></p>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – if a factor acting on no mode has a complex coefficient, since its evolution
+    is then not unitary.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="qiskit_fermions.circuit.FermionicCircuit.html#qiskit_fermions.circuit.FermionicCircuit" title="qiskit_fermions.circuit.FermionicCircuit">FermionicCircuit</a></p>
 </dd>
 </dl>
 </dd></dl>

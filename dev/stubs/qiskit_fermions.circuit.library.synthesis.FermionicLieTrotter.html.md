@@ -81,6 +81,10 @@ See the class documentation for the formula this implements.
   **gate** ([*Evolution*](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution)) – the gate to synthesize.
 * **Returns:**
   A [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) holding one narrowed [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate per factor of
-  the formula. A factor may appear more than once, at different evolution times.
+  the formula. A factor may appear more than once, at different evolution times. A factor
+  acting on no mode contributes to the circuit’s global phase instead.
+* **Raises:**
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if a factor acting on no mode has a complex coefficient, since its evolution
+      is then not unitary.
 * **Return type:**
   [FermionicCircuit](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit)

@@ -470,6 +470,9 @@
 <dt class="sig sig-object py" id="qiskit_fermions.operators.OperatorTrait.groups">
 <span class="sig-name descname"><span class="pre">groups</span></span><a class="headerlink" href="#qiskit_fermions.operators.OperatorTrait.groups" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the groups indices.</p>
+<p>The indices must form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups()</span> <span class="pre">-</span> <span class="pre">1</span></code>: every index up
+to the largest one must be carried by at least one term. This is not checked yet. See
+<a class="reference internal" href="qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.groups" title="qiskit_fermions.operators.FermionOperator.groups"><code class="xref py py-attr docutils literal notranslate"><span class="pre">FermionOperator.groups</span></code></a> for why it matters.</p>
 </dd></dl>
 
 <p class="rubric">Methods</p>
@@ -671,6 +674,8 @@ number of distinct modes in <a class="reference internal" href="#qiskit_fermions
 <dt class="sig sig-object py" id="qiskit_fermions.operators.OperatorTrait.num_groups">
 <span class="sig-name descname"><span class="pre">num_groups</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#qiskit_fermions.operators.OperatorTrait.num_groups" title="Link to this definition">¶</a></dt>
 <dd><p>Returns the number of groups.</p>
+<p>This is the largest group index plus 1, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if the operator tracks no groups. Since
+the group indices must be contiguous, it is also the number of distinct indices.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)">int</a> | None</p>
