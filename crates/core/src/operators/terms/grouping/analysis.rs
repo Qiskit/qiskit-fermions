@@ -35,10 +35,10 @@ use crate::operators::{GroupedTerm, OperatorTrait};
 /// [`num_groups`](OperatorTrait::num_groups) values instead of two arrays of one value per
 /// (ungrouped) term that it would have to reduce itself.
 ///
-/// A group index that no term carries yields a weight of `0.0`: the index range is dense by
-/// construction (see [`num_groups`](OperatorTrait::num_groups)), but nothing enforces that, and a
-/// `0.0` weight keeps such a group out of the sample rather than poisoning every weight with a
-/// `NaN`.
+/// A group index that no term carries yields a weight of `0.0`. The indices must be contiguous
+/// (see [`num_groups`](OperatorTrait::num_groups)), but that is not checked when they are assigned,
+/// and a `0.0` weight keeps such a group out of the sample rather than poisoning every weight with
+/// a `NaN`.
 pub fn group_coeff_means<OpType>(op: &OpType) -> Option<Vec<f64>>
 where
     OpType: OperatorTrait,

@@ -550,7 +550,9 @@ pub unsafe extern "C" fn qf_ferm_op_has_groups(op: *const FermionOperator) -> bo
 /// @rst
 ///
 /// .. note::
-///    The number of groups is evaluated lazily as the largest occurring group index plus 1.
+///    The number of groups is evaluated lazily as the largest occurring group index plus 1. Since
+///    the group indices must be contiguous (see :c:func:`qf_ferm_op_set_groups`), this is also the
+///    number of distinct indices.
 ///
 /// .. seealso::
 ///    The explanation on :ref:`grouping_explanation`.
@@ -635,6 +637,11 @@ pub unsafe extern "C" fn qf_ferm_op_get_groups(
 /// The length is validated here because nothing downstream re-checks it: too few indices would
 /// silently drop the trailing terms wherever terms are iterated together with their groups, and too
 /// many would make :c:func:`qf_ferm_op_num_groups` report groups that no term carries.
+///
+/// The indices must also form the contiguous range ``0, 1, ..., num_groups - 1``: every index up to
+/// the largest one must be carried by at least one term. Everything that consumes a grouping counts
+/// its groups with :c:func:`qf_ferm_op_num_groups`, so an index that no term carries is an empty
+/// group to them. This is not checked yet.
 ///
 /// .. seealso::
 ///    The explanation on :ref:`grouping_explanation`.

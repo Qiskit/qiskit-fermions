@@ -232,8 +232,9 @@ pub trait OperatorTrait {
     /// Returns the number of groups tracked by the operator, or `None` if it tracks no groups.
     ///
     /// The number of groups is evaluated lazily as the largest occurring group index plus 1, so it
-    /// may be used as the index for the next group. An operator that tracks groups but holds no
-    /// terms reports `Some(0)`.
+    /// may be used as the index for the next group. The group indices must be contiguous, so this is
+    /// also the number of distinct indices; the consumers of a grouping rely on that when they size
+    /// one entry per group. An operator that tracks groups but holds no terms reports `Some(0)`.
     fn num_groups(&self) -> Option<u32> {
         let groups = self.groups()?;
         Some(match groups.iter().max() {
