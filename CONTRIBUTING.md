@@ -49,7 +49,8 @@ design, implementation, or maintenance of the package, followed by the "Qiskit F
 contributors". That last entry stands for everyone else who has contributed, whether through code,
 documentation, reviews, or issues. Commits are recorded in the repository's history and its
 [list of contributors](https://github.com/Qiskit/qiskit-fermions/graphs/contributors?all=1); reviews
-and issues are recorded on GitHub, with the pull requests and issues they belong to.
+and issues are recorded on GitHub, with the pull requests and issues they belong to. Discussions,
+advice, and feedback are acknowledged in [`ACKNOWLEDGMENTS.md`](ACKNOWLEDGMENTS.md).
 
 If you believe your contributions qualify you as a named author, open an issue or a pull request
 that adds you before the "Qiskit Fermions contributors" entry, both in `CITATION.cff` and in the
