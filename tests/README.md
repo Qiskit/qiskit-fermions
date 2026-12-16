@@ -101,7 +101,7 @@ updated via [`cbindgen`](https://github.com/mozilla/cbindgen).
 ## Optional dependencies
 
 Some tests and doctests need an optional dependency: `ffsim` (which pulls in PySCF) for the ansatz
-gates and the LUCJ guide, `qiskit-addon-sqd` for the SKQD guide, and `pyomo` for the mode-permutation
+gates and the LUCJ guide, `qiskit-sqd` for the SKQD guide, and `pyomo` for the mode-permutation
 optimization. Every one of those is guarded, in one of three ways:
 
 - `pytest.importorskip("ffsim")` at the top of a test module,
@@ -114,7 +114,7 @@ The dependency groups are split so that each one means what its name says:
 |---|---|---|
 | `basetest` | no | `pytest` itself, and nothing more |
 | `doctest` | no | + the doctest machinery: Sybil, and what the doctests import |
-| `guidetest` | **yes** | + what the *guides* import (ffsim, qiskit-addon-sqd) |
+| `guidetest` | **yes** | + what the *guides* import (ffsim, qiskit-sqd) |
 | `test` | **no** | `doctest` + `highspy`; what `make testpython` runs from |
 | `docs` | yes, via `guidetest` | + Sphinx and friends; what `make doctest` runs from |
 
@@ -125,7 +125,7 @@ consumers. `basetest` is the floor because the wheel smoke test installs that gr
 
 **`test` includes `doctest` but deliberately not `guidetest`.** It needs the machinery, since
 `make testpython` does collect the docstring and `.pyi`-stub doctests, but must *not* get ffsim or
-qiskit-addon-sqd along with it. Run from `--group test` alone, `make testpython` exercises everything
+qiskit-sqd along with it. Run from `--group test` alone, `make testpython` exercises everything
 with the optional dependencies absent, so a test that forgot its guard fails as a collection error
 rather than passing unnoticed. Expect the guarded tests to skip there; a *failure* means a missing
 guard.
@@ -159,7 +159,7 @@ Both properties get asserted, each in the order that makes it meaningful.
 **`make doctest` is different, and always runs with the optional dependencies present.** It collects
 the guides under `docs/`, which are *documentation*: a skipped guide doctest means that guide went
 unverified, which is a loss rather than a useful signal. Hence `guidetest` carries ffsim and
-qiskit-addon-sqd, `docs` inherits them from it, and the test workflows run `make doctest` after their
+qiskit-sqd, `docs` inherits them from it, and the test workflows run `make doctest` after their
 `.[all]` install. The coverage job runs only `make pycoverage` and installs `.[all]` itself, so
 coverage is unaffected.
 
