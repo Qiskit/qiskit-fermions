@@ -28,7 +28,9 @@ def group_coeff_means(op: OperatorTrait) -> typing.Optional[builtins.list[builti
     ``num_groups()`` reduced values.
     
     .. note::
-       A group index that no term carries weighs ``0.0``, which keeps it out of the sample.
+       The group indices must be contiguous (see
+       :attr:`~qiskit_fermions.operators.FermionOperator.groups`). Should an index nevertheless be
+       carried by no term, it weighs ``0.0``, which keeps it out of the sample.
     
     .. doctest::
     
@@ -67,7 +69,9 @@ def groups_are_hermitian(op: OperatorTrait, *, atol: builtins.float = 1e-08) -> 
     samples whole groups, since only a Hermitian group has a unitary time evolution. If the operator
     tracks no groups, this returns ``None``.
     
-    An empty group counts as Hermitian, because the zero operator is.
+    The group indices must be contiguous (see
+    :attr:`~qiskit_fermions.operators.FermionOperator.groups`). Should an index nevertheless be
+    carried by no term, its empty group counts as Hermitian, because the zero operator is.
     
     .. note::
        This inherits the one-sided guarantee of :meth:`~qiskit_fermions.operators.OperatorTrait.is_hermitian`:
@@ -118,7 +122,8 @@ def groups_have_uniform_coeffs(op: OperatorTrait, *, atol: builtins.float = 1e-0
     form, since a conjugate pair with complex coefficients has equal magnitudes but unequal
     coefficients. If the operator tracks no groups, this returns ``None``.
     
-    An empty or single-term group is trivially uniform.
+    A single-term group is trivially uniform, and so is an empty one, should an index be carried by
+    no term despite the group indices having to be contiguous.
     
     .. note::
        This is *not* a weaker form of :func:`.groups_are_hermitian`: neither implies the other.
