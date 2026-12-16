@@ -38,8 +38,9 @@ pub(crate) fn group_term_range(groups: &[u32], group: u32) -> Option<Range<usize
     let start = groups.partition_point(|&g| g < group);
     let end = groups.partition_point(|&g| g <= group);
     if start == end {
-        // No term carries this group index. A sparse index range is legal (nothing enforces
-        // denseness), so this is a normal outcome rather than an error.
+        // No term carries this group index: an index past the end of the range, which a caller may
+        // request, or a gap in it. The indices must be contiguous, but that is not checked when
+        // they are assigned, so a gap is tolerated here rather than treated as an error.
         return None;
     }
     Some(start..end)

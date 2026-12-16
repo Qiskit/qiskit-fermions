@@ -1813,8 +1813,7 @@ mod tests {
 
         // Both paths agree for every request shape the method documents: a single index, reversed
         // and non-exhaustive selection, a duplicated index (returned once per occurrence), an empty
-        // request, and an index that no term carries (a zero operator, since a sparse index range is
-        // legal).
+        // request, and an index past the end of the range, which no term carries (a zero operator).
         for request in [
             vec![0],
             vec![1],

@@ -119,6 +119,11 @@ class FermionicSuzukiTrotter:
     the same way: what a higher order changes is the ordering of the factors and their time scales, not
     the partition.
 
+    A factor that acts on no mode is a multiple :math:`c` of the identity, such as a constant term
+    (which normal ordering produces, for example from :math:`a a^\dagger = 1 - a^\dagger a`). Its
+    exponential :math:`e^{-i t c}` is a global phase, so it is added to the phase of the synthesized
+    circuit rather than emitted as a gate.
+
     Splitting along the groups is something this stage can do and Qiskit's qubit-side
     :class:`~qiskit.synthesis.SuzukiTrotter` cannot: once the operator has been mapped and handed to
     a :class:`~qiskit.circuit.library.PauliEvolutionGate`, the grouping is gone, and the formula can
@@ -218,7 +223,12 @@ class FermionicSuzukiTrotter:
 
         Returns:
             A :class:`.FermionicCircuit` holding one narrowed :class:`.Evolution` gate per factor of
-            the formula. A factor may appear more than once, at different evolution times.
+            the formula. A factor may appear more than once, at different evolution times. A factor
+            acting on no mode contributes to the circuit's global phase instead.
+
+        Raises:
+            ValueError: if a factor acting on no mode has a complex coefficient, since its evolution
+                is then not unitary.
         """
         # deferred import: `qiskit_fermions.circuit` imports this subpackage's siblings at module load
         from qiskit_fermions.circuit import FermionicCircuit
@@ -244,6 +254,20 @@ class FermionicSuzukiTrotter:
 
             # reduce each operator to act only on the non-idle part of the register
             active = factor.get_support()
+            if not active:
+                # A factor acting on no mode is a multiple `c` of the identity: a constant term, or
+                # nothing at all for an empty group. Its exponential is the global phase
+                # `e^{-i t c}`, which a gate could not carry: a gate on zero modes has no qubits to
+                # be lowered onto.
+                constant = complex(sum(factor.get_coeffs(), 0j))
+                if constant.imag != 0:
+                    raise ValueError(
+                        "A constant factor of the evolved operator has the complex coefficient "
+                        f"{constant}, so its evolution is not unitary."
+                    )
+                if constant.real != 0:
+                    definition._inner.global_phase -= constant.real * time * scale
+                continue
             num_active = len(active)
             active_idx = iter(range(num_active))
             idle_idx = iter(range(num_active, gate.num_modes))
