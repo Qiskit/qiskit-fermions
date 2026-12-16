@@ -5,6 +5,25 @@
 
 # Release Notes
 
+<a id="release-notes-upcoming-release-stable-0-4"></a>
+
+## Upcoming release (`stable/0.4`)
+
+<a id="release-notes-upcoming-release-stable-0-4-python-api-features"></a>
+
+### Python API Features
+
+- Added [`HAS_QISKIT_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD), which tests whether the optional
+  `qiskit-sqd` package is installed.
+
+<a id="release-notes-upcoming-release-stable-0-4-python-api-deprecation-notes"></a>
+
+### Python API Deprecation Notes
+
+- [`HAS_QISKIT_ADDON_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD) is deprecated, because
+  `qiskit-addon-sqd` was renamed to `qiskit-sqd`. Install `qiskit-sqd` and use
+  [`HAS_QISKIT_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD) instead.
+
 <a id="release-notes-0-4-2"></a>
 
 ## 0.4.2

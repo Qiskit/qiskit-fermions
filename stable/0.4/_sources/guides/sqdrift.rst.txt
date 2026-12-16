@@ -579,7 +579,7 @@ documentation <https://quantum.cloud.ibm.com/docs/guides/intro-to-patterns>`_
 for detailed instructions.
 
 Once the bitstring samples have been obtained, these can be used in combination
-with the Hamiltonian coefficients to perform SQD post-processing, as explained in the `SQD addon
+with the Hamiltonian coefficients to perform SQD post-processing, as explained in the `SQD
 tutorials <https://quantum.cloud.ibm.com/docs/tools/qiskit-addon-sqd/guides/overview>`_.
 
 

@@ -11,7 +11,7 @@
         <link rel="prefetch" href="../_static/images/qiskit-dark-logo.svg" as="image">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>Optional Dependencies - Qiskit Fermions 0.4.2+08cde12</title>
+        <title>Optional Dependencies - Qiskit Fermions 0.4.2+3c307a2</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+08cde12</div></a>
+      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+3c307a2</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
     <img class="sidebar-logo only-dark" src="../_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+08cde12</span>
+  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+3c307a2</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -497,19 +497,32 @@ methods of this object.</p>
 </dd></dl>
 
 <dl class="py data">
-<dt class="sig sig-object py" id="qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD">
-<span class="sig-name descname"><span class="pre">HAS_QISKIT_ADDON_SQD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;qiskit.utils.lazy_tester.LazyImportTester</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD" title="Link to this definition">¶</a></dt>
-<dd><p><a class="reference external" href="https://github.com/Qiskit/qiskit-addon-sqd">qiskit-addon-sqd</a> implements sample-based quantum
+<dt class="sig sig-object py" id="qiskit_fermions.utils.optionals.HAS_QISKIT_SQD">
+<span class="sig-name descname"><span class="pre">HAS_QISKIT_SQD</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;qiskit.utils.lazy_tester.LazyImportTester</span> <span class="pre">object&gt;</span></span><a class="headerlink" href="#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/Qiskit/qiskit-sqd">qiskit-sqd</a> implements sample-based quantum
 diagonalization (SQD): it projects a Hamiltonian onto the subspace spanned by measured computational-
 basis configurations and iteratively refines that subspace via <em>configuration recovery</em>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">qiskit-addon-sqd</span></code> is an optional dependency because only the SQD workflows need it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">qiskit-sqd</span></code> is an optional dependency because only the SQD workflows need it.</p>
 </div>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p><a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/utils#qiskit.utils.LazyDependencyManager" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">LazyDependencyManager</span></code></a> for usage examples and the available
 methods of this object.</p>
+</div>
+</dd></dl>
+
+</section>
+<section id="deprecated-testers">
+<h2>Deprecated Testers<a class="headerlink" href="#deprecated-testers" title="Link to this heading">¶</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD">
+<span class="sig-name descname"><span class="pre">HAS_QISKIT_ADDON_SQD</span></span><a class="headerlink" href="#qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD" title="Link to this definition">¶</a></dt>
+<dd><p>Tests for the <code class="docutils literal notranslate"><span class="pre">qiskit_addon_sqd</span></code> module of the former <code class="docutils literal notranslate"><span class="pre">qiskit-addon-sqd</span></code> package, whose last
+release is 0.15.0.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 0.5.0: </span><code class="docutils literal notranslate"><span class="pre">qiskit-addon-sqd</span></code> was renamed to <code class="docutils literal notranslate"><span class="pre">qiskit-sqd</span></code>. Use <a class="reference internal" href="#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD" title="qiskit_fermions.utils.optionals.HAS_QISKIT_SQD"><code class="xref py py-data docutils literal notranslate"><span class="pre">HAS_QISKIT_SQD</span></code></a> instead.</p>
 </div>
 </dd></dl>
 
@@ -551,7 +564,7 @@ methods of this object.</p>
             
             <a href="https://github.com/pradyunsg/furo">Furo</a>
             <div class="last-updated">
-              Last updated on 2026/12/15</div>
+              Last updated on 2026/12/16</div>
           </div>
           <div class="right-details">
             
@@ -576,6 +589,10 @@ methods of this object.</p>
 <li><a class="reference internal" href="#available-testers">Available Testers</a><ul>
 <li><a class="reference internal" href="#qiskit_fermions.utils.optionals.HAS_FFSIM"><code class="docutils literal notranslate"><span class="pre">HAS_FFSIM</span></code></a></li>
 <li><a class="reference internal" href="#qiskit_fermions.utils.optionals.HAS_PYOMO"><code class="docutils literal notranslate"><span class="pre">HAS_PYOMO</span></code></a></li>
+<li><a class="reference internal" href="#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD"><code class="docutils literal notranslate"><span class="pre">HAS_QISKIT_SQD</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#deprecated-testers">Deprecated Testers</a><ul>
 <li><a class="reference internal" href="#qiskit_fermions.utils.optionals.HAS_QISKIT_ADDON_SQD"><code class="docutils literal notranslate"><span class="pre">HAS_QISKIT_ADDON_SQD</span></code></a></li>
 </ul>
 </li>
@@ -590,7 +607,7 @@ methods of this object.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d1c4a957"></script>
+</div><script src="../_static/documentation_options.js?v=eddd4bc5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
