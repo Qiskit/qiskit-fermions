@@ -86,7 +86,12 @@ class OperatorTrait(Protocol):
 
     @classmethod
     def from_terms_with_groups(cls, terms: Iterable) -> Self:
-        """Constructs a new operator from an iterator (see also :meth:`.iter_terms_with_groups`)."""
+        """Constructs a new operator from an iterator (see also :meth:`.iter_terms_with_groups`).
+
+        Raises:
+            ValueError: if the group indices do not form the contiguous range
+                ``0, 1, ..., num_groups() - 1``.
+        """
 
     def equiv(self, other: Self, atol: float) -> bool:
         """Checks this operator with another for equivalence up to the specified absolute tolerance."""
@@ -159,7 +164,7 @@ class OperatorTrait(Protocol):
         """Returns the groups indices.
 
         The indices must form the contiguous range ``0, 1, ..., num_groups() - 1``: every index up
-        to the largest one must be carried by at least one term. This is not checked yet. See
+        to the largest one must be carried by at least one term. See
         :attr:`.FermionOperator.groups` for why it matters.
         """
 
@@ -168,8 +173,9 @@ class OperatorTrait(Protocol):
         """Sets the groups indices.
 
         Raises:
-            ValueError: if the number of group indices differs from the number of terms. Assigning
-                ``None`` to clear them is always allowed.
+            ValueError: if the number of group indices differs from the number of terms, or if they
+                do not form the contiguous range ``0, 1, ..., num_groups() - 1``. Assigning ``None``
+                to clear them is always allowed.
         """
 
     def has_groups(self) -> bool:

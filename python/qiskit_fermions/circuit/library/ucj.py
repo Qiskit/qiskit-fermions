@@ -240,7 +240,8 @@ class UCJ(FermionicGate):
         directly with a :attr:`~qiskit_fermions.operators.FermionOperator.groups` index each, such
         that all same-group terms have mutually disjoint support and :class:`.Evolution` synthesis
         emits one parallel layer of two-mode gates per group. The group index is a closed-form edge
-        coloring of the interaction graph (see :meth:`_term_group`), assigned on the fly.
+        coloring of the interaction graph (see :meth:`_term_group`), assigned on the fly and then
+        numbered contiguously, because zero matrix entries can leave some colors unused.
         """
         norb = self.norb
         is_spinless = self._spinless
@@ -268,6 +269,13 @@ class UCJ(FermionicGate):
                     term = (cre(mode_i), ann(mode_i), cre(mode_j), ann(mode_j))
                     group = self._term_group(num_modes, mode_i, mode_j)
                     terms_with_groups.append((term, coeff, group))
+
+        # The zero coefficients skipped above can leave colors that no term carries, but the group
+        # indices must be contiguous, so number the colors in use again, keeping their order.
+        compact = {
+            color: index for index, color in enumerate(sorted({g for *_, g in terms_with_groups}))
+        }
+        terms_with_groups = [(term, coeff, compact[g]) for term, coeff, g in terms_with_groups]
 
         return FermionOperator.from_terms_with_groups(terms_with_groups)
 

@@ -184,7 +184,7 @@ class OperatorContractTests:
         op.groups = [0]
 
         clone = copy.deepcopy(op)
-        clone.groups = [5]
+        clone.groups = None
         clone += cls.from_dict({(): 1})
 
         assert op.groups == [0], "mutating the copy's groups changed the original"
@@ -240,5 +240,42 @@ class OperatorContractTests:
 
         with pytest.raises(ValueError, match="expected one group index per term"):
             op.__setstate__([0, 1])
+
+        assert not op.has_groups(), "a rejected payload changed the operator"
+
+    def test_set_groups_rejects_a_gap(self: _OperatorClassProvider):
+        """The ``groups`` setter rejects indices that skip one below the largest.
+
+        Every consumer counts the groups as the largest index plus one, so an index that no term
+        carries would be an empty group to all of them.
+        """
+        cls = self.get_class()
+        op = cls.one() + cls.one()
+
+        for groups, missing in (([0, 2], 1), ([1, 1], 0), ([2, 0], 1)):
+            with pytest.raises(ValueError, match=rf"but no term carries index {missing}$"):
+                op.groups = groups
+
+        assert not op.has_groups(), "a rejected assignment changed the operator"
+
+        op.groups = [1, 0]
+        assert op.num_groups() == 2
+
+    def test_from_terms_with_groups_rejects_a_gap(self: _OperatorClassProvider):
+        cls = self.get_class()
+        ((identity, _),) = cls.one().iter_terms()
+
+        with pytest.raises(ValueError, match=r"but no term carries index 0$"):
+            cls.from_terms_with_groups([(identity, 1.0, 1)])
+
+        op = cls.from_terms_with_groups([(identity, 1.0, 0), (identity, 2.0, 1)])
+        assert op.groups == [0, 1]
+
+    def test_setstate_rejects_a_gap(self: _OperatorClassProvider):
+        cls = self.get_class()
+        op = cls.one()
+
+        with pytest.raises(ValueError, match=r"but no term carries index 0$"):
+            op.__setstate__([1])
 
         assert not op.has_groups(), "a rejected payload changed the operator"

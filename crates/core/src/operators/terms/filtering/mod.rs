@@ -61,8 +61,7 @@ fn retain_terms(op: &mut FermionOperator, keep: impl Fn(FermionOperatorTermView)
     op.modes = modes;
     op.boundaries = boundaries;
     // The buffers above and `groups` were filled in the same pass, one push each per surviving
-    // term, so the length check cannot fire. `groups` is `None` for an ungrouped input, which the
-    // setter accepts unconditionally.
-    op.set_groups(groups)
-        .expect("`groups` was filled in lockstep with `coeffs`");
+    // term, and the remap numbers the groups contiguously, so neither check of `set_groups` could
+    // fire. Skipping them saves the contiguity scan.
+    op._write_groups(groups);
 }

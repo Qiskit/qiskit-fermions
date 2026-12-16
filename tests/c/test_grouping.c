@@ -77,19 +77,7 @@ static int test_group_coeff_means(void) {
     bool correct_mean0 = means[0] == 1.0;
     bool correct_mean1 = means[1] == 2.0;
 
-    // a group index carried by no term weighs 0.0 rather than NaN
-    uint32_t sparse_groups[4] = {0, 2, 0, 2};
-    qf_ferm_op_set_groups(op, sparse_groups, num_terms);
-
-    double sparse_means[3];
-    qf_ferm_op_group_coeff_means(op, sparse_means);
-
-    bool correct_sparse0 = sparse_means[0] == 1.0;
-    bool correct_sparse1 = sparse_means[1] == 0.0;
-    bool correct_sparse2 = sparse_means[2] == 2.0;
-
-    bool passed_all =
-        correct_mean0 && correct_mean1 && correct_sparse0 && correct_sparse1 && correct_sparse2;
+    bool passed_all = correct_mean0 && correct_mean1;
 
     qf_ferm_op_free(op);
 
@@ -119,10 +107,15 @@ static int test_set_groups_err(void) {
     bool correct_short = qf_ferm_op_set_groups(op, groups_in, 1) == QfExitCode_ValueError;
     bool correct_long = qf_ferm_op_set_groups(op, groups_in, 3) == QfExitCode_ValueError;
 
+    // every index up to the largest one must be carried by a term, because `num_groups` (the
+    // largest index plus one) is what the per-group results are sized by
+    uint32_t gapped[2] = {0, 2};
+    bool correct_gap = qf_ferm_op_set_groups(op, gapped, 2) == QfExitCode_ValueError;
+
     // a rejected assignment leaves the previously accepted grouping in place
     bool unchanged = qf_ferm_op_num_groups(op) == 2;
 
-    bool passed_all = correct_ok && correct_short && correct_long && unchanged;
+    bool passed_all = correct_ok && correct_short && correct_long && correct_gap && unchanged;
 
     qf_ferm_op_free(op);
 
@@ -149,17 +142,7 @@ static int test_groups_are_hermitian(void) {
 
     bool hermitian[2];
     qf_ferm_op_groups_are_hermitian(op, 1e-8, hermitian);
-    bool correct = hermitian[0] && !hermitian[1];
-
-    // a group index carried by no term holds the zero operator, which is Hermitian
-    uint32_t sparse_groups[3] = {0, 0, 2};
-    qf_ferm_op_set_groups(op, sparse_groups, num_terms);
-
-    bool sparse_hermitian[3];
-    qf_ferm_op_groups_are_hermitian(op, 1e-8, sparse_hermitian);
-    bool correct_sparse = sparse_hermitian[0] && sparse_hermitian[1] && !sparse_hermitian[2];
-
-    bool passed_all = correct && correct_sparse;
+    bool passed_all = hermitian[0] && !hermitian[1];
 
     qf_ferm_op_free(op);
 

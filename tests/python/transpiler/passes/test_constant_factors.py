@@ -82,10 +82,3 @@ CASES = {
 )
 def test_a_constant_factor_lowers_to_its_global_phase(operator, synthesis):
     assert _lower(operator, synthesis) == _lower(operator)
-
-
-def test_an_empty_group_lowers_to_nothing():
-    """A gap in the group indices is unsupported, but must not crash the lowering."""
-    operator = FermionOperator.from_terms([*HOPPING, ((), 0.5)])
-    operator.groups = [0, 0, 2]
-    assert _lower(operator, FermionicLieTrotter()) == _lower(operator)

@@ -511,9 +511,10 @@ where
         group_indices[term] = position_color[position] as u32;
     }
 
-    // One group index was set per term, so the length check cannot fire.
+    // One group index was set per term, and the colors are dense (see above), so neither the length
+    // nor the contiguity check can fire.
     op.set_groups(Some(group_indices))
-        .expect("one group index is set per term");
+        .expect("one dense group index is set per term");
     Ok(())
 }
 #[cfg(test)]
