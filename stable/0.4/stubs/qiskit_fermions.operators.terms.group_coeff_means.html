@@ -10,7 +10,7 @@
         <link rel="prefetch" href="../_static/images/qiskit-dark-logo.svg" as="image">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>group_coeff_means - Qiskit Fermions 0.4.2+f59f012</title>
+        <title>group_coeff_means - Qiskit Fermions 0.4.2+00f82d1</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+f59f012</div></a>
+      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+00f82d1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
     <img class="sidebar-logo only-dark" src="../_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+f59f012</span>
+  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+00f82d1</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -475,7 +475,9 @@ only for it to be aggregated back down to one value per group, whereas this retu
 <code class="docutils literal notranslate"><span class="pre">num_groups()</span></code> reduced values.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A group index that no term carries weighs <code class="docutils literal notranslate"><span class="pre">0.0</span></code>, which keeps it out of the sample.</p>
+<p>The group indices must be contiguous (see
+<a class="reference internal" href="qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.groups" title="qiskit_fermions.operators.FermionOperator.groups"><code class="xref py py-attr docutils literal notranslate"><span class="pre">groups</span></code></a>). Should an index nevertheless be
+carried by no term, it weighs <code class="docutils literal notranslate"><span class="pre">0.0</span></code>, which keeps it out of the sample.</p>
 </div>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators</span><span class="w"> </span><span class="kn">import</span> <span class="n">FermionOperator</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">qiskit_fermions.operators.terms.grouping</span><span class="w"> </span><span class="kn">import</span> <span class="n">group_coeff_means</span>
@@ -578,7 +580,7 @@ tracks no groups.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b300e808"></script>
+</div><script src="../_static/documentation_options.js?v=573dcd25"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

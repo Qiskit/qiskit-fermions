@@ -10,7 +10,7 @@
         <link rel="prefetch" href="../_static/images/qiskit-dark-logo.svg" as="image">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>QfTransferVertexOperator - Qiskit Fermions 0.4.2+f59f012</title>
+        <title>QfTransferVertexOperator - Qiskit Fermions 0.4.2+00f82d1</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
@@ -163,7 +163,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+f59f012</div></a>
+      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+00f82d1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
     <img class="sidebar-logo only-dark" src="../_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+f59f012</span>
+  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+00f82d1</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -1151,7 +1151,9 @@ not the number of distinct modes, which <a class="reference internal" href="#c.q
  </p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The number of groups is evaluated lazily as the largest occurring group index plus 1.</p>
+<p>The number of groups is evaluated lazily as the largest occurring group index plus 1. Since
+the group indices must be contiguous (see <a class="reference internal" href="#c.qf_transfer_op_set_groups" title="qf_transfer_op_set_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_transfer_op_set_groups()</span></code></a>), this is also
+the number of distinct indices.</p>
 </div>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -1208,6 +1210,10 @@ pointer stays valid only until the operator is modified or freed; do not free it
 <p><p><p>The length is validated here because nothing downstream re-checks it: too few indices would
 silently drop the trailing terms wherever terms are iterated together with their groups, and too
 many would make <a class="reference internal" href="#c.qf_transfer_op_num_groups" title="qf_transfer_op_num_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_transfer_op_num_groups()</span></code></a> report groups that no term carries.</p>
+<p>The indices must also form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups</span> <span class="pre">-</span> <span class="pre">1</span></code>: every index up to
+the largest one must be carried by at least one term. Everything that consumes a grouping counts
+its groups with <a class="reference internal" href="#c.qf_transfer_op_num_groups" title="qf_transfer_op_num_groups"><code class="xref c c-func docutils literal notranslate"><span class="pre">qf_transfer_op_num_groups()</span></code></a>, so an index that no term carries is an empty
+group to them. This is not checked yet.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <p>The explanation on <a class="reference internal" href="../guides/grouping.html#grouping-explanation"><span class="std std-ref">Group operator terms: use the operator structure</span></a>.</p>
@@ -2071,7 +2077,7 @@ or merging terms.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b300e808"></script>
+</div><script src="../_static/documentation_options.js?v=573dcd25"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

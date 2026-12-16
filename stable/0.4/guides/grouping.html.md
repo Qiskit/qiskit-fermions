@@ -194,6 +194,17 @@ ValueError: expected one group index per term, but got 2 for 3 terms
 
 Clearing the group indices by assigning `None` is always allowed.
 
+### Group indices must be contiguous
+
+The indices themselves must form the contiguous range `0, 1, ..., num_groups() - 1`, with every
+index up to the largest one carried by at least one term. Everything that consumes a grouping counts
+its groups with [`num_groups()`](../stubs/qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator.num_groups), which is the largest
+index plus one, so an index that no term carries is an empty group to them. Such a group has an
+entry of its own in every per-group result, and needs one in the `weights` that you pass to
+[`FermionicQDrift`](../stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html.md#qiskit_fermions.circuit.library.synthesis.FermionicQDrift). This is not checked yet, so
+keep the indices contiguous yourself: give each new group the next free index, and number the
+groups again when you drop some of them.
+
 ### The two checks are independent
 
 [`groups_have_uniform_coeffs()`](../stubs/qiskit_fermions.operators.terms.groups_have_uniform_coeffs.html.md#qiskit_fermions.operators.terms.groups_have_uniform_coeffs) reports whether a

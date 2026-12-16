@@ -10,7 +10,8 @@ coefficients must match exactly. Note that a Hermitian group may legitimately fa
 form, since a conjugate pair with complex coefficients has equal magnitudes but unequal
 coefficients. If the operator tracks no groups, this returns `None`.
 
-An empty or single-term group is trivially uniform.
+A single-term group is trivially uniform, and so is an empty one, should an index be carried by
+no term despite the group indices having to be contiguous.
 
 #### NOTE
 This is *not* a weaker form of [`groups_are_hermitian()`](qiskit_fermions.operators.terms.groups_are_hermitian.html.md#qiskit_fermions.operators.terms.groups_are_hermitian): neither implies the other.

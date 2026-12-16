@@ -24,6 +24,11 @@ it has them (see [Group operator terms: use the operator structure](../guides/gr
 the same way: what a higher order changes is the ordering of the factors and their time scales, not
 the partition.
 
+A factor that acts on no mode is a multiple $c$ of the identity, such as a constant term
+(which normal ordering produces, for example from $a a^\dagger = 1 - a^\dagger a$). Its
+exponential $e^{-i t c}$ is a global phase, so it is added to the phase of the synthesized
+circuit rather than emitted as a gate.
+
 Splitting along the groups is something this stage can do and Qiskit’s qubit-side
 [`SuzukiTrotter`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.synthesis.SuzukiTrotter) cannot: once the operator has been mapped and handed to
 a [`PauliEvolutionGate`](https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.circuit.library.PauliEvolutionGate), the grouping is gone, and the formula can
@@ -116,6 +121,10 @@ See the class documentation for the formula this implements.
   **gate** ([*Evolution*](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution)) – the gate to synthesize.
 * **Returns:**
   A [`FermionicCircuit`](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit) holding one narrowed [`Evolution`](qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate per factor of
-  the formula. A factor may appear more than once, at different evolution times.
+  the formula. A factor may appear more than once, at different evolution times. A factor
+  acting on no mode contributes to the circuit’s global phase instead.
+* **Raises:**
+  [**ValueError**](https://docs.python.org/3/builtins/exceptions.html#ValueError) – if a factor acting on no mode has a complex coefficient, since its evolution
+      is then not unitary.
 * **Return type:**
   [FermionicCircuit](qiskit_fermions.circuit.FermionicCircuit.html.md#qiskit_fermions.circuit.FermionicCircuit)

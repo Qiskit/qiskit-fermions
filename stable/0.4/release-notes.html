@@ -11,7 +11,7 @@
         <link rel="prefetch" href="_static/images/qiskit-dark-logo.svg" as="image">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>Release Notes - Qiskit Fermions 0.4.2+f59f012</title>
+        <title>Release Notes - Qiskit Fermions 0.4.2+00f82d1</title>
       <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Qiskit Fermions 0.4.2+f59f012</div></a>
+      <a href="index.html"><div class="brand">Qiskit Fermions 0.4.2+00f82d1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
     <img class="sidebar-logo only-dark" src="_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+f59f012</span>
+  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+00f82d1</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="search.html" role="search">
@@ -477,6 +477,22 @@
 <a class="reference internal" href="pydoc/qiskit_fermions.utils.optionals.html#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD" title="qiskit_fermions.utils.optionals.HAS_QISKIT_SQD"><code class="xref py py-data docutils literal notranslate"><span class="pre">HAS_QISKIT_SQD</span></code></a> instead.</p></li>
 </ul>
 </section>
+<section id="bug-fixes">
+<span id="release-notes-upcoming-release-stable-0-4-bug-fixes"></span><h3>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter" title="qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicLieTrotter</span></code></a> and
+<a class="reference internal" href="stubs/qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter.html#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter" title="qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicSuzukiTrotter</span></code></a> no longer produce a
+circuit that cannot be lowered to qubits when a factor of the evolved operator acts on no mode.
+This is the case for a constant term, which normal ordering produces (for example from
+<span class="math">\(a a^\dagger = 1 - a^\dagger a\)</span>), whether it forms a group of its own or the operator is
+split term by term. Each factor was emitted as an
+<a class="reference internal" href="stubs/qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution" title="qiskit_fermions.circuit.library.Evolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Evolution</span></code></a> gate on the modes it acts on, so such a
+factor became a gate on no modes, and the fermion-to-qubit synthesis failed with
+<code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">'pop</span> <span class="pre">from</span> <span class="pre">an</span> <span class="pre">empty</span> <span class="pre">set'</span></code>. The exponential <span class="math">\(e^{-i t c}\)</span> of a constant
+<span class="math">\(c\)</span> is a global phase, which is now added to the phase of the synthesized circuit. A
+constant with a complex coefficient, whose evolution is not unitary, raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p></li>
+</ul>
+</section>
 </section>
 <section id="release-notes-0-4-2">
 <span id="id2"></span><h2>0.4.2<a class="headerlink" href="#release-notes-0-4-2" title="Link to this heading">¶</a></h2>
@@ -488,8 +504,8 @@
 evolutions up to an absolute tolerance on both the operator and the time.</p></li>
 </ul>
 </section>
-<section id="bug-fixes">
-<span id="release-notes-0-4-2-bug-fixes"></span><h3>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">¶</a></h3>
+<section id="release-notes-0-4-2-bug-fixes">
+<span id="id4"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-2-bug-fixes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.circuit.library.Evolution.html#qiskit_fermions.circuit.library.Evolution" title="qiskit_fermions.circuit.library.Evolution"><code class="xref py py-class docutils literal notranslate"><span class="pre">Evolution</span></code></a>,
 <a class="reference internal" href="stubs/qiskit_fermions.circuit.library.InitializeModes.html#qiskit_fermions.circuit.library.InitializeModes" title="qiskit_fermions.circuit.library.InitializeModes"><code class="xref py py-class docutils literal notranslate"><span class="pre">InitializeModes</span></code></a> and
@@ -561,7 +577,7 @@ modes <code class="docutils literal notranslate"><span class="pre">(1,</span> <s
 </section>
 </section>
 <section id="release-notes-0-4-1">
-<span id="id4"></span><h2>0.4.1<a class="headerlink" href="#release-notes-0-4-1" title="Link to this heading">¶</a></h2>
+<span id="id5"></span><h2>0.4.1<a class="headerlink" href="#release-notes-0-4-1" title="Link to this heading">¶</a></h2>
 <section id="other-notes">
 <span id="release-notes-0-4-1-other-notes"></span><h3>Other Notes<a class="headerlink" href="#other-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -571,7 +587,7 @@ Windows and we have adjusted our documentation and guidance accordingly.</p></li
 </section>
 </section>
 <section id="release-notes-0-4-0">
-<span id="id5"></span><h2>0.4.0<a class="headerlink" href="#release-notes-0-4-0" title="Link to this heading">¶</a></h2>
+<span id="id6"></span><h2>0.4.0<a class="headerlink" href="#release-notes-0-4-0" title="Link to this heading">¶</a></h2>
 <section id="prelude">
 <span id="release-notes-0-4-0-prelude"></span><h3>Prelude<a class="headerlink" href="#prelude" title="Link to this heading">¶</a></h3>
 <p>This release moves the synthesis of fermionic gates into fermionic space. The new
@@ -591,7 +607,7 @@ for how to migrate. This release also includes bug fixes (see below) and adds su
 Qiskit 2.6.</p>
 </section>
 <section id="release-notes-0-4-0-python-api-features">
-<span id="id6"></span><h3>Python API Features<a class="headerlink" href="#release-notes-0-4-0-python-api-features" title="Link to this heading">¶</a></h3>
+<span id="id7"></span><h3>Python API Features<a class="headerlink" href="#release-notes-0-4-0-python-api-features" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Added <code class="xref py py-class docutils literal notranslate"><span class="pre">HopEvolutionSynthesis</span></code>, a plugin for Qiskit’s
 <a class="reference external" href="https://quantum.cloud.ibm.com/docs/api/qiskit/qiskit.transpiler.passes.HighLevelSynthesis" title="(in Qiskit v2.6)"><code class="xref py py-class docutils literal notranslate"><span class="pre">HighLevelSynthesis</span></code></a> that synthesizes the
@@ -725,7 +741,7 @@ every gate it is given, so a mismatch raises a <code class="docutils literal not
 </ul>
 </section>
 <section id="release-notes-0-4-0-python-api-deprecation-notes">
-<span id="id7"></span><h3>Python API Deprecation Notes<a class="headerlink" href="#release-notes-0-4-0-python-api-deprecation-notes" title="Link to this heading">¶</a></h3>
+<span id="id8"></span><h3>Python API Deprecation Notes<a class="headerlink" href="#release-notes-0-4-0-python-api-deprecation-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">FermionicTrotterization</span></code> transpiler pass is deprecated in favor of
 <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.F2FSynthesis.html#qiskit_fermions.transpiler.passes.F2FSynthesis" title="qiskit_fermions.transpiler.passes.F2FSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">F2FSynthesis</span></code></a>, which acts on any gate that can be
@@ -760,7 +776,7 @@ deprecated. Passing an <code class="docutils literal notranslate"><span class="p
 </ul>
 </section>
 <section id="release-notes-0-4-0-bug-fixes">
-<span id="id8"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-0-bug-fixes" title="Link to this heading">¶</a></h3>
+<span id="id9"></span><h3>Bug Fixes<a class="headerlink" href="#release-notes-0-4-0-bug-fixes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.F2QSynthesis.html#qiskit_fermions.transpiler.passes.F2QSynthesis" title="qiskit_fermions.transpiler.passes.F2QSynthesis"><code class="xref py py-class docutils literal notranslate"><span class="pre">F2QSynthesis</span></code></a>,
 <a class="reference internal" href="stubs/qiskit_fermions.transpiler.passes.RelabelModes.html#qiskit_fermions.transpiler.passes.RelabelModes" title="qiskit_fermions.transpiler.passes.RelabelModes"><code class="xref py py-class docutils literal notranslate"><span class="pre">RelabelModes</span></code></a> and
@@ -780,7 +796,7 @@ had a single factor.</p></li>
 </ul>
 </section>
 <section id="release-notes-0-4-0-other-notes">
-<span id="id9"></span><h3>Other Notes<a class="headerlink" href="#release-notes-0-4-0-other-notes" title="Link to this heading">¶</a></h3>
+<span id="id10"></span><h3>Other Notes<a class="headerlink" href="#release-notes-0-4-0-other-notes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">qiskit~=2.6.0</span></code> is now supported in addition to <code class="docutils literal notranslate"><span class="pre">qiskit~=2.5.0</span></code>. The Qiskit requirement
 is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2.5.0,&lt;2.7</span></code>.</p></li>
@@ -841,11 +857,12 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
 <li><a class="reference internal" href="#upcoming-release-stable-0-4">Upcoming release (<code class="docutils literal notranslate"><span class="pre">stable/0.4</span></code>)</a><ul>
 <li><a class="reference internal" href="#python-api-features">Python API Features</a></li>
 <li><a class="reference internal" href="#python-api-deprecation-notes">Python API Deprecation Notes</a></li>
+<li><a class="reference internal" href="#bug-fixes">Bug Fixes</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#release-notes-0-4-2">0.4.2</a><ul>
 <li><a class="reference internal" href="#release-notes-0-4-2-python-api-features">Python API Features</a></li>
-<li><a class="reference internal" href="#bug-fixes">Bug Fixes</a></li>
+<li><a class="reference internal" href="#release-notes-0-4-2-bug-fixes">Bug Fixes</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#release-notes-0-4-1">0.4.1</a><ul>
@@ -873,7 +890,7 @@ is now <code class="docutils literal notranslate"><span class="pre">qiskit&gt;=2
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=b300e808"></script>
+</div><script src="_static/documentation_options.js?v=573dcd25"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

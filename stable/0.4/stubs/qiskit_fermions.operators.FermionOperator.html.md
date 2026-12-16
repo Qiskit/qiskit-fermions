@@ -252,6 +252,11 @@ Finally, various methods exist to check certain properties of an operator:
 
 An optional vector of group indices for each term.
 
+The indices must form the contiguous range `0, 1, ..., num_groups() - 1`: every index up
+to the largest one must be carried by at least one term. Everything that consumes a grouping
+counts its groups with [`num_groups()`](#qiskit_fermions.operators.FermionOperator.num_groups), so an index that no term carries is an empty group
+to them. This is not checked yet.
+
 For more information refer to the [Group operator terms: use the operator structure](../guides/grouping.html.md#grouping-explanation) guide.
 
 ### Methods
@@ -635,6 +640,8 @@ True
 Constructs a new operator from an iterator of terms with groups (see also
 [`iter_terms_with_groups()`](#qiskit_fermions.operators.FermionOperator.iter_terms_with_groups)).
 
+The group indices must be contiguous, as described for [`groups`](#qiskit_fermions.operators.FermionOperator.groups).
+
 ```pycon
 >>> from qiskit_fermions.operators import FermionOperator
 >>> op = FermionOperator(
@@ -980,7 +987,8 @@ Returns the number of groups.
 
 If [`groups`](#qiskit_fermions.operators.FermionOperator.groups) is `None`, this function also returns `None`. Otherwise, it will
 return the number of groups which is defined to be the largest occurring group index plus
-1 (which may therefore be used as the index for the next group).
+1. Since the group indices must be contiguous (see [`groups`](#qiskit_fermions.operators.FermionOperator.groups)), this is also the number
+of distinct indices, and the index to give the next group.
 
 ```pycon
 >>> from qiskit_fermions.operators import FermionOperator

@@ -24,6 +24,22 @@
   `qiskit-addon-sqd` was renamed to `qiskit-sqd`. Install `qiskit-sqd` and use
   [`HAS_QISKIT_SQD`](pydoc/qiskit_fermions.utils.optionals.html.md#qiskit_fermions.utils.optionals.HAS_QISKIT_SQD) instead.
 
+<a id="release-notes-upcoming-release-stable-0-4-bug-fixes"></a>
+
+### Bug Fixes
+
+- [`FermionicLieTrotter`](stubs/qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicLieTrotter) and
+  [`FermionicSuzukiTrotter`](stubs/qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter.html.md#qiskit_fermions.circuit.library.synthesis.FermionicSuzukiTrotter) no longer produce a
+  circuit that cannot be lowered to qubits when a factor of the evolved operator acts on no mode.
+  This is the case for a constant term, which normal ordering produces (for example from
+  $a a^\dagger = 1 - a^\dagger a$), whether it forms a group of its own or the operator is
+  split term by term. Each factor was emitted as an
+  [`Evolution`](stubs/qiskit_fermions.circuit.library.Evolution.html.md#qiskit_fermions.circuit.library.Evolution) gate on the modes it acts on, so such a
+  factor became a gate on no modes, and the fermion-to-qubit synthesis failed with
+  `KeyError: 'pop from an empty set'`. The exponential $e^{-i t c}$ of a constant
+  $c$ is a global phase, which is now added to the phase of the synthesized circuit. A
+  constant with a complex coefficient, whose evolution is not unitary, raises a `ValueError`.
+
 <a id="release-notes-0-4-2"></a>
 
 ## 0.4.2

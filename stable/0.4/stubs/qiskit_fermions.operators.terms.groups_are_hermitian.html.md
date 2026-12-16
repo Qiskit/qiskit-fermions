@@ -9,7 +9,9 @@ group is separately Hermitian. That is the property a randomized product formula
 samples whole groups, since only a Hermitian group has a unitary time evolution. If the operator
 tracks no groups, this returns `None`.
 
-An empty group counts as Hermitian, because the zero operator is.
+The group indices must be contiguous (see
+[`groups`](qiskit_fermions.operators.FermionOperator.html.md#qiskit_fermions.operators.FermionOperator.groups)). Should an index nevertheless be
+carried by no term, its empty group counts as Hermitian, because the zero operator is.
 
 #### NOTE
 This inherits the one-sided guarantee of [`is_hermitian()`](qiskit_fermions.operators.OperatorTrait.html.md#qiskit_fermions.operators.OperatorTrait.is_hermitian):

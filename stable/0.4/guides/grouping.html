@@ -11,7 +11,7 @@
         <link rel="prefetch" href="../_static/images/qiskit-dark-logo.svg" as="image">
 
     <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
-        <title>Group operator terms: use the operator structure - Qiskit Fermions 0.4.2+f59f012</title>
+        <title>Group operator terms: use the operator structure - Qiskit Fermions 0.4.2+00f82d1</title>
       <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/qiskit-sphinx-theme.css?v=fc6d6d93" />
@@ -164,7 +164,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+f59f012</div></a>
+      <a href="../index.html"><div class="brand">Qiskit Fermions 0.4.2+00f82d1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -190,7 +190,7 @@
     <img class="sidebar-logo only-dark" src="../_static/images/qiskit-dark-logo.svg" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+f59f012</span>
+  <span class="sidebar-brand-text">Qiskit Fermions 0.4.2+00f82d1</span>
   
 </a>
 <form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -652,6 +652,17 @@ that no term carries.</p>
 </div>
 <p>Clearing the group indices by assigning <code class="docutils literal notranslate"><span class="pre">None</span></code> is always allowed.</p>
 </section>
+<section id="group-indices-must-be-contiguous">
+<h3>Group indices must be contiguous<a class="headerlink" href="#group-indices-must-be-contiguous" title="Link to this heading">¶</a></h3>
+<p>The indices themselves must form the contiguous range <code class="docutils literal notranslate"><span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">...,</span> <span class="pre">num_groups()</span> <span class="pre">-</span> <span class="pre">1</span></code>, with every
+index up to the largest one carried by at least one term. Everything that consumes a grouping counts
+its groups with <a class="reference internal" href="../stubs/qiskit_fermions.operators.FermionOperator.html#qiskit_fermions.operators.FermionOperator.num_groups" title="qiskit_fermions.operators.FermionOperator.num_groups"><code class="xref py py-meth docutils literal notranslate"><span class="pre">num_groups()</span></code></a>, which is the largest
+index plus one, so an index that no term carries is an empty group to them. Such a group has an
+entry of its own in every per-group result, and needs one in the <code class="docutils literal notranslate"><span class="pre">weights</span></code> that you pass to
+<a class="reference internal" href="../stubs/qiskit_fermions.circuit.library.synthesis.FermionicQDrift.html#qiskit_fermions.circuit.library.synthesis.FermionicQDrift" title="qiskit_fermions.circuit.library.synthesis.FermionicQDrift"><code class="xref py py-class docutils literal notranslate"><span class="pre">FermionicQDrift</span></code></a>. This is not checked yet, so
+keep the indices contiguous yourself: give each new group the next free index, and number the
+groups again when you drop some of them.</p>
+</section>
 <section id="the-two-checks-are-independent">
 <h3>The two checks are independent<a class="headerlink" href="#the-two-checks-are-independent" title="Link to this heading">¶</a></h3>
 <p><a class="reference internal" href="../stubs/qiskit_fermions.operators.terms.groups_have_uniform_coeffs.html#qiskit_fermions.operators.terms.groups_have_uniform_coeffs" title="qiskit_fermions.operators.terms.groups_have_uniform_coeffs"><code class="xref py py-func docutils literal notranslate"><span class="pre">groups_have_uniform_coeffs()</span></code></a> reports whether a
@@ -783,6 +794,7 @@ with local qubit encodings, <a class="reference external" href="https://arxiv.or
 <li><a class="reference internal" href="#usage">Usage</a></li>
 <li><a class="reference internal" href="#analyze-a-grouping">Analyze a grouping</a><ul>
 <li><a class="reference internal" href="#one-group-index-per-term-is-enforced">One group index per term is enforced</a></li>
+<li><a class="reference internal" href="#group-indices-must-be-contiguous">Group indices must be contiguous</a></li>
 <li><a class="reference internal" href="#the-two-checks-are-independent">The two checks are independent</a></li>
 </ul>
 </li>
@@ -797,7 +809,7 @@ with local qubit encodings, <a class="reference external" href="https://arxiv.or
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b300e808"></script>
+</div><script src="../_static/documentation_options.js?v=573dcd25"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
