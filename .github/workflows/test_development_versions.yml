@@ -137,5 +137,5 @@ jobs:
       - name: Documentation tests
         shell: bash
         run: |
-          pip install --group guidetest
+          uv pip install --system --exclude <(echo qiskit) --group guidetest
           make doctest
