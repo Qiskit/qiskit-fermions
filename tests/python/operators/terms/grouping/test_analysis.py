@@ -93,7 +93,7 @@ def test_every_operator_type_is_supported(op):
 class TestGroupCoeffMeans:
     """Tests for :func:`.group_coeff_means`."""
 
-    def test_averages_magnitudes(self, subtests):
+    def test_averages_magnitudes(self):
         # built positionally so that the term order (and hence the pairing with the group
         # indices) is fixed, pinning the exact expected averages: group 0 is
         # (|1.0| + |-3.0 + 4.0j|) / 2 == (1.0 + 5.0) / 2, and group 1 is the lone |2.0|. Note that
@@ -105,14 +105,8 @@ class TestGroupCoeffMeans:
             [0, 2, 4, 6],
         )
 
-        with subtests.test("assigned"):
-            op.groups = [0, 0, 1]
-            assert group_coeff_means(op) == [3.0, 2.0]
-
-        with subtests.test("sparse group index"):
-            # group 1 is carried by no term at all, so it weighs 0.0 rather than NaN
-            op.groups = [0, 0, 2]
-            assert group_coeff_means(op) == [3.0, 0.0, 2.0]
+        op.groups = [0, 0, 1]
+        assert group_coeff_means(op) == [3.0, 2.0]
 
     def test_empty_list(self):
         empty = FermionOperator.zero()
@@ -129,12 +123,6 @@ class TestGroupsAreHermitian:
     def test_agrees_with_split_out_groups(self):
         op = _hopping_pair_plus_unpaired()
         assert groups_are_hermitian(op) == [g.is_hermitian() for g in op.split_out_groups()]
-
-    def test_sparse_group_index_is_hermitian(self):
-        # a group index carried by no term holds the zero operator, which is Hermitian
-        op = _hopping_pair_plus_unpaired()
-        op.groups = [0, 0, 2]
-        assert groups_are_hermitian(op) == [True, True, False]
 
     def test_atol_is_honored(self, subtests):
         op = FermionOperator.from_dict(

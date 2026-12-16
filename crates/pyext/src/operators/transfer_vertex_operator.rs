@@ -849,6 +849,10 @@ impl PyTransferVertexOperator {
     ///
     /// Returns:
     ///     A new operator.
+    ///
+    /// Raises:
+    ///     ValueError: if the group indices do not form the contiguous range
+    ///         ``0, 1, ..., num_groups() - 1``.
     #[classmethod]
     fn from_terms_with_groups(
         _cls: &Bound<'_, PyType>,
@@ -865,10 +869,9 @@ impl PyTransferVertexOperator {
             groups.push(group);
             Ok(())
         })?;
-        // One group index is pushed per appended term above, so the length check cannot fire.
-        inner
-            .set_groups(Some(groups))
-            .expect("one group index is pushed per appended term");
+        // One group index is pushed per appended term above, so only the contiguity check of
+        // `set_groups` can fire, which it must as a `ValueError` rather than a panic.
+        inner.set_groups(Some(groups)).map_err(crate::value_err)?;
         Ok(inner.into())
     }
 
@@ -877,7 +880,7 @@ impl PyTransferVertexOperator {
     /// The indices must form the contiguous range ``0, 1, ..., num_groups() - 1``: every index up
     /// to the largest one must be carried by at least one term. Everything that consumes a grouping
     /// counts its groups with :meth:`num_groups`, so an index that no term carries is an empty group
-    /// to them. This is not checked yet.
+    /// to them. Assigning indices with a gap therefore raises a ``ValueError``.
     ///
     /// For more information refer to the :ref:`grouping_explanation` guide.
     #[getter]
@@ -892,7 +895,8 @@ impl PyTransferVertexOperator {
     ///         ``None`` to clear the group indices is always allowed. This is validated here because
     ///         nothing downstream re-checks it: too few indices would silently drop the trailing
     ///         terms wherever terms are iterated together with their groups, and too many would make
-    ///         :meth:`num_groups` report groups that no term carries.
+    ///         :meth:`num_groups` report groups that no term carries. Also raised if the indices do
+    ///         not form the contiguous range ``0, 1, ..., num_groups() - 1``, for the same reason.
     #[setter]
     pub fn set_groups(&mut self, groups: Option<Vec<u32>>) -> PyResult<()> {
         self.inner.set_groups(groups).map_err(crate::value_err)
@@ -1266,7 +1270,8 @@ impl PyTransferVertexOperator {
     /// Restores this operator's :attr:`groups` from its pickled state.
     ///
     /// Raises:
-    ///     ValueError: if the pickled group indices do not number one per term. This is the one
+    ///     ValueError: if the pickled group indices do not number one per term, or do not form the
+    ///         contiguous range ``0, 1, ..., num_groups() - 1``. This is the one
     ///         route by which externally supplied group indices reach an operator without passing
     ///         through the :attr:`groups` setter, so it is validated rather than trusted: a payload
     ///         from an incompatible version, or a hand-edited one, would otherwise construct an

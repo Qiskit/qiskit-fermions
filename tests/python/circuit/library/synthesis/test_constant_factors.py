@@ -52,15 +52,6 @@ def test_several_constant_terms_in_one_group_are_summed():
     assert float(definition.global_phase) == pytest.approx((-0.75 * TIME) % (2 * np.pi))
 
 
-def test_an_empty_group_emits_nothing():
-    """A gap in the group indices is unsupported, but must not produce a zero-mode gate."""
-    hamil = FermionOperator.from_terms_with_groups([(a, c, 0) for a, c in HOPPING])
-    hamil.groups = [1, 1]  # group 0 is empty
-    definition = _definition(hamil)
-    assert len(definition.data) == 1
-    assert float(definition.global_phase) == 0.0
-
-
 def test_a_parametrized_time_gives_a_parametrized_phase():
     time = Parameter("t")
     definition = _definition(FermionOperator.from_terms([((), 0.5)]), time=time)

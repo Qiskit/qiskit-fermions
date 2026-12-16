@@ -39,8 +39,8 @@ pub(crate) fn group_term_range(groups: &[u32], group: u32) -> Option<Range<usize
     let end = groups.partition_point(|&g| g <= group);
     if start == end {
         // No term carries this group index: an index past the end of the range, which a caller may
-        // request, or a gap in it. The indices must be contiguous, but that is not checked when
-        // they are assigned, so a gap is tolerated here rather than treated as an error.
+        // request, or a gap in it. `set_groups` rejects gaps, but code inside this crate may write
+        // the indices unchecked, so a gap is tolerated here rather than treated as an error.
         return None;
     }
     Some(start..end)

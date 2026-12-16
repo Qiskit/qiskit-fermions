@@ -678,11 +678,10 @@ impl OperatorTrait for TransferVertexOperator {
             out._append_term(term.coeff, term.left_indices, term.right_indices);
             groups.push(term.group);
         }
-        // One group index is pushed per appended term above, so the length check cannot fire; going
-        // through the checked setter anyway keeps that a property of this loop rather than an
-        // assumption spread across the file.
-        out.set_groups(Some(groups))
-            .expect("one group index is pushed per appended term");
+        // One group index is pushed per appended term above, so the length check of `set_groups`
+        // is redundant. Its contiguity check must not run here: this also builds the operator of a
+        // single group, whose one index need not be 0.
+        out._write_groups(Some(groups));
         out
     }
 

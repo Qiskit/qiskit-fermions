@@ -36,9 +36,9 @@ use crate::operators::{GroupedTerm, OperatorTrait};
 /// (ungrouped) term that it would have to reduce itself.
 ///
 /// A group index that no term carries yields a weight of `0.0`. The indices must be contiguous
-/// (see [`num_groups`](OperatorTrait::num_groups)), but that is not checked when they are assigned,
-/// and a `0.0` weight keeps such a group out of the sample rather than poisoning every weight with
-/// a `NaN`.
+/// (see [`num_groups`](OperatorTrait::num_groups)), and `set_groups` rejects a gap, but code inside
+/// this crate may write the indices unchecked, and a `0.0` weight keeps such a group out of the
+/// sample rather than poisoning every weight with a `NaN`.
 pub fn group_coeff_means<OpType>(op: &OpType) -> Option<Vec<f64>>
 where
     OpType: OperatorTrait,

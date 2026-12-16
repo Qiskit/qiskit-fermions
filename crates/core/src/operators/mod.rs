@@ -29,6 +29,44 @@ pub enum CoherenceError {
     NumQubitsTooSmall { num_qubits: u32, max_mode: u32 },
     #[error("expected one group index per term, but got {num_groups} for {num_terms} terms")]
     GroupLengthMismatch { num_groups: usize, num_terms: usize },
+    #[error(
+        "the group indices must run contiguously from 0 to the largest one, {max}, but no term \
+         carries index {missing}"
+    )]
+    GroupIndexGap { missing: u32, max: u32 },
+}
+
+/// Returns the smallest group index that no term carries although a larger one occurs.
+///
+/// The group indices must form the contiguous range `0..num_groups()`, so this is `None` exactly
+/// when they do. One pass over `groups` marks each index in a bitmap of one bit per term: `n` terms
+/// carry at most `n` distinct indices, so an index of `n` or more already implies a gap below `n`,
+/// and the bitmap never needs to be wider than that. The cost is one sequential scan and `n / 8`
+/// bytes, which is small next to the conversion that brings the indices in from Python or C.
+pub fn first_missing_group(groups: &[u32]) -> Option<u32> {
+    let num_terms = groups.len();
+    let mut seen = vec![0u64; num_terms.div_ceil(64)];
+    let mut max = 0u32;
+    for &group in groups {
+        max = max.max(group);
+        // The last word has spare bits for indices just past `num_terms`; they are set harmlessly,
+        // because the search below never looks beyond `limit <= num_terms`.
+        if let Some(word) = seen.get_mut(group as usize / 64) {
+            *word |= 1 << (group % 64);
+        }
+    }
+    // Every index below `limit` must be marked. Past `num_terms`, an index proves a gap below
+    // `num_terms`, which the search finds.
+    let limit = (max as usize + 1).min(num_terms);
+    for (position, &word) in seen.iter().enumerate() {
+        let free = (!word).trailing_zeros() as usize;
+        if free == 64 {
+            continue;
+        }
+        let missing = position * 64 + free;
+        return (missing < limit).then_some(missing as u32);
+    }
+    None
 }
 
 /// Provides a total, coefficient-independent ordering key for a single term view.
@@ -175,30 +213,35 @@ pub trait OperatorTrait {
     /// the `groups` field, so that they need not be reimplemented per operator type.
     fn groups(&self) -> Option<&[u32]>;
 
-    /// Overwrites the operator's group indices without checking their length.
+    /// Overwrites the operator's group indices without checking their length or contiguity.
     ///
     /// The single point at which the `groups` field is written, which is what makes
     /// `rg '\.groups = ' crates/core/src/operators/*_operator.rs` a complete review check: any hit
     /// outside the one-line implementations of this method - and the struct literals that build a
     /// whole operator at once, which have no window in which a mismatched value is observable - is a
-    /// bypass of [`set_groups`](Self::set_groups)' length check.
+    /// bypass of [`set_groups`](Self::set_groups)' checks.
     ///
     /// Underscore-prefixed and internal by convention, in the same sense as the operators'
-    /// `_append_term`. The only callers permitted to skip the length check are
-    /// [`clear_groups`](Self::clear_groups), for which `None` is unconditionally valid, and the
+    /// `_append_term`. The only callers permitted to skip the checks are
+    /// [`clear_groups`](Self::clear_groups), for which `None` is unconditionally valid, the
     /// incremental builders in
     /// [`operators::library`](crate::operators::library), which are described under
-    /// [`set_groups`](Self::set_groups).
+    /// [`set_groups`](Self::set_groups), code that renumbers the groups, such as the term filters,
+    /// and the core `from_terms_with_groups` of each operator. The latter builds the terms and the
+    /// group indices in lockstep, and must stay unchecked because it also builds the operator of a
+    /// single group, whose one index need not be 0.
     fn _write_groups(&mut self, groups: Option<Vec<u32>>);
 
     /// Assigns the operator's group indices, or clears them when given `None`.
     ///
     /// This is the only route through which a *complete* array of group indices enters an operator,
-    /// and it rejects one whose length differs from the number of terms. Nothing downstream
-    /// re-checks that invariant: [`iter_with_groups`](Self::iter_with_groups) zips the two arrays and
-    /// so would silently drop trailing terms, while [`num_groups`](Self::num_groups) reads the group
-    /// indices alone and so would report groups that no term carries. Rejecting the assignment keeps
-    /// both unreachable rather than leaving a corrupt operator for a later routine to detect.
+    /// and it rejects one whose length differs from the number of terms, or whose indices do not
+    /// form the contiguous range `0..num_groups()` (see [`first_missing_group`]). Nothing downstream
+    /// re-checks either invariant: [`iter_with_groups`](Self::iter_with_groups) zips the two arrays
+    /// and so would silently drop trailing terms, while [`num_groups`](Self::num_groups) reads the
+    /// group indices alone and so would report groups that no term carries, which every consumer of
+    /// a grouping would then size an entry for. Rejecting the assignment keeps both unreachable
+    /// rather than leaving a corrupt operator for a later routine to detect.
     ///
     /// The incremental builders in [`operators::library`](crate::operators::library) are the
     /// deliberate exception: they seed an empty array on a term-less operator and then append terms
@@ -206,13 +249,20 @@ pub trait OperatorTrait {
     /// that initial empty instant. Every other write goes through here or
     /// [`clear_groups`](Self::clear_groups).
     fn set_groups(&mut self, groups: Option<Vec<u32>>) -> Result<(), CoherenceError> {
-        if let Some(groups) = &groups
-            && groups.len() != self.num_terms()
-        {
-            return Err(CoherenceError::GroupLengthMismatch {
-                num_groups: groups.len(),
-                num_terms: self.num_terms(),
-            });
+        if let Some(groups) = &groups {
+            if groups.len() != self.num_terms() {
+                return Err(CoherenceError::GroupLengthMismatch {
+                    num_groups: groups.len(),
+                    num_terms: self.num_terms(),
+                });
+            }
+            if let Some(missing) = first_missing_group(groups) {
+                return Err(CoherenceError::GroupIndexGap {
+                    missing,
+                    // a gap implies at least one index above it, so the maximum exists
+                    max: groups.iter().copied().max().unwrap_or_default(),
+                });
+            }
         }
         self._write_groups(groups);
         Ok(())
@@ -649,5 +699,61 @@ mod tests {
         assert_term_count_changes_drop_groups::<MajoranaOperator>();
         assert_term_count_changes_drop_groups::<EdgeVertexOperator>();
         assert_term_count_changes_drop_groups::<TransferVertexOperator>();
+    }
+
+    /// Asserts that `set_groups` rejects group indices with a gap, and leaves the operator
+    /// untouched when it does.
+    fn assert_set_groups_validates_contiguity<T: OperatorTrait + OperatorMacro>() {
+        // addition concatenates the terms, so this holds three (identity) terms
+        let mut three = T::one();
+        three.__iadd__(&T::one());
+        three.__iadd__(&T::one());
+        assert_eq!(three.num_terms(), 3);
+
+        for (bad, missing, max) in [
+            (vec![1, 1, 1], 0, 1),
+            (vec![0, 2, 2], 1, 2),
+            (vec![0, 0, 7], 1, 7),
+        ] {
+            let err = three.set_groups(Some(bad)).unwrap_err();
+            assert!(
+                matches!(err, CoherenceError::GroupIndexGap { missing: m, max: k }
+                    if m == missing && k == max),
+                "{err:?}"
+            );
+            assert!(!three.has_groups(), "a rejected assignment must not write");
+        }
+        for good in [vec![0, 0, 0], vec![1, 0, 1], vec![2, 1, 0]] {
+            three.set_groups(Some(good)).unwrap();
+        }
+    }
+
+    #[test]
+    fn test_set_groups_validates_contiguity() {
+        assert_set_groups_validates_contiguity::<FermionOperator>();
+        assert_set_groups_validates_contiguity::<MajoranaOperator>();
+        assert_set_groups_validates_contiguity::<EdgeVertexOperator>();
+        assert_set_groups_validates_contiguity::<TransferVertexOperator>();
+    }
+
+    #[test]
+    fn test_first_missing_group() {
+        assert_eq!(first_missing_group(&[]), None);
+        assert_eq!(first_missing_group(&[0]), None);
+        assert_eq!(first_missing_group(&[3]), Some(0));
+        assert_eq!(first_missing_group(&[1, 0, 1, 2]), None);
+        assert_eq!(first_missing_group(&[0, 2, 0]), Some(1));
+        // an index far past the number of terms, whose bit lies beyond the bitmap
+        assert_eq!(first_missing_group(&[0, u32::MAX]), Some(1));
+
+        // across word boundaries of the bitmap
+        let dense: Vec<u32> = (0..200).collect();
+        assert_eq!(first_missing_group(&dense), None);
+        let mut gapped = dense.clone();
+        gapped[130] = 199;
+        assert_eq!(first_missing_group(&gapped), Some(130));
+        let mut past_the_end = dense;
+        past_the_end[64] = 200;
+        assert_eq!(first_missing_group(&past_the_end), Some(64));
     }
 }

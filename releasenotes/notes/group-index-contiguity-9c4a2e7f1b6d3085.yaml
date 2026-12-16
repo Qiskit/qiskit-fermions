@@ -1,0 +1,25 @@
+---
+upgrade:
+  - |
+    Group indices with a gap are now rejected. The indices of
+    :attr:`~qiskit_fermions.operators.FermionOperator.groups` must form the contiguous range
+    ``0, 1, ..., num_groups() - 1``, with every index up to the largest one carried by at least one
+    term. Assigning the attribute, calling
+    :meth:`~qiskit_fermions.operators.FermionOperator.from_terms_with_groups` or unpickling an
+    operator with indices such as ``[0, 2]`` now raises a ``ValueError`` that names the first
+    missing index. The same holds for
+    :class:`~qiskit_fermions.operators.MajoranaOperator`,
+    :class:`~qiskit_fermions.operators.EdgeVertexOperator` and
+    :class:`~qiskit_fermions.operators.TransferVertexOperator`. In the C API,
+    :c:func:`qf_ferm_op_set_groups`, :c:func:`qf_maj_op_set_groups`,
+    :c:func:`qf_edge_op_set_groups` and :c:func:`qf_transfer_op_set_groups` return
+    ``QfExitCode_ValueError`` for such indices.
+
+    Everything that consumes a grouping counts its groups with
+    :meth:`~qiskit_fermions.operators.FermionOperator.num_groups`, which is the largest index plus
+    one, so a gap used to be an empty group: it had an entry of its own in the results of
+    :func:`~qiskit_fermions.operators.terms.group_coeff_means` and the other per-group functions,
+    and needed one in the ``weights`` of
+    :class:`~qiskit_fermions.circuit.library.synthesis.FermionicQDrift`. If your indices have gaps,
+    number the groups again, for example with
+    ``{index: new for new, index in enumerate(sorted(set(groups)))}``.

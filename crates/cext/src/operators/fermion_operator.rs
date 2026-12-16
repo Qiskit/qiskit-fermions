@@ -631,7 +631,8 @@ pub unsafe extern "C" fn qf_ferm_op_get_groups(
 ///
 /// @return An exit code.
 /// * ``QfExitCode_Success`` upon success
-/// * ``QfExitCode_ValueError`` if ``groups_len`` differs from the number of terms in the operator
+/// * ``QfExitCode_ValueError`` if ``groups_len`` differs from the number of terms in the operator,
+///   or if the indices do not form the contiguous range ``0, 1, ..., num_groups - 1``
 ///
 /// @rst
 ///
@@ -642,7 +643,7 @@ pub unsafe extern "C" fn qf_ferm_op_get_groups(
 /// The indices must also form the contiguous range ``0, 1, ..., num_groups - 1``: every index up to
 /// the largest one must be carried by at least one term. Everything that consumes a grouping counts
 /// its groups with :c:func:`qf_ferm_op_num_groups`, so an index that no term carries is an empty
-/// group to them. This is not checked yet.
+/// group to them. Indices with a gap are therefore rejected with ``QfExitCode_ValueError``.
 ///
 /// .. seealso::
 ///    The explanation on :ref:`grouping_explanation`.
