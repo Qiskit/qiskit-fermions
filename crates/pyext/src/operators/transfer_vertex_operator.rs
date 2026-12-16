@@ -833,6 +833,8 @@ impl PyTransferVertexOperator {
     /// Constructs a new operator from an iterator of terms with groups (see also
     /// :meth:`.iter_terms_with_groups`).
     ///
+    /// The group indices must be contiguous, as described for :attr:`groups`.
+    ///
     /// .. doctest::
     ///
     ///     >>> from qiskit_fermions.operators import TransferVertexOperator
@@ -871,6 +873,11 @@ impl PyTransferVertexOperator {
     }
 
     /// An optional vector of `group indices` for each term.
+    ///
+    /// The indices must form the contiguous range ``0, 1, ..., num_groups() - 1``: every index up
+    /// to the largest one must be carried by at least one term. Everything that consumes a grouping
+    /// counts its groups with :meth:`num_groups`, so an index that no term carries is an empty group
+    /// to them. This is not checked yet.
     ///
     /// For more information refer to the :ref:`grouping_explanation` guide.
     #[getter]
@@ -925,7 +932,8 @@ impl PyTransferVertexOperator {
     ///
     /// If :attr:`groups` is ``None``, this function also returns ``None``. Otherwise, it will
     /// return the number of groups which is defined to be the largest occurring group index plus
-    /// 1 (which may therefore be used as the index for the next group).
+    /// 1. Since the group indices must be contiguous (see :attr:`groups`), this is also the number
+    /// of distinct indices, and the index to give the next group.
     ///
     /// .. doctest::
     ///
