@@ -13,32 +13,75 @@
 //! Algorithms that *choose* a ternary tree, rather than merely represent one.
 //!
 //! [`TernaryTree`](crate::mappers::ternary_tree::TernaryTree) says what an encoding is; the
-//! algorithms here decide which encoding to use. [`hatt_tree`] grows a tree adapted to a
-//! Hamiltonian's term structure.
+//! algorithms here decide which encoding to use. They optimize different things and take different
+//! inputs, which is the main thing to know when picking between them:
+//!
+//! | Algorithm | Input | Optimizes |
+//! |---|---|---|
+//! | [`bonsai_tree`] | a hardware coupling graph | locality on the device |
+//! | [`hatt_tree`] | a Hamiltonian | the term structure of that operator |
 //!
 //! Neither the balanced tree nor Jordan-Wigner uses any such information: the balanced tree minimizes
-//! the Pauli weight of every single operator and knows nothing of the Hamiltonian, while
-//! Jordan-Wigner is the maximally unbalanced tree.
+//! Pauli *weight* and knows nothing of the device or the Hamiltonian, while Jordan-Wigner is the
+//! maximally unbalanced tree.
 //!
 //! # References
 //!
 //! 1. Y. Liu, K. Yao, J. Hong, J. Froustey, E. Rrapaj, C. Iancu, G. Li and Y. Shi, *HATT: Hamiltonian
 //!    Adaptive Ternary Tree for Optimizing Fermion-to-Qubit Mapping*,
 //!    [arXiv:2409.02010](https://arxiv.org/abs/2409.02010).
+//! 2. A. Miller, Z. Zimborás, S. Knecht, S. Maniscalco and G. García-Pérez, *Bonsai algorithm: grow
+//!    your own fermion-to-qubit mappings*, PRX Quantum **4**, 030314 (2023),
+//!    [arXiv:2212.09731](https://arxiv.org/abs/2212.09731).
 
 use thiserror::Error;
 
+pub mod bonsai;
 pub mod hatt;
 
+pub use bonsai::bonsai_tree;
 pub use hatt::hatt_tree;
 
 /// Errors from the tree-search algorithms.
 ///
 /// Kept separate from [`TernaryTreeError`](crate::mappers::ternary_tree::TernaryTreeError) for the
 /// same reason that one is separate from `CoherenceError`: these describe a bad *input to a search*
-/// (such as a Hamiltonian whose mode count disagrees), which no tree construction can produce.
+/// (such as a graph that is not connected, or a Hamiltonian whose mode count disagrees), which no
+/// tree construction can produce.
 #[derive(Error, Debug, PartialEq, Eq)]
 pub enum SearchError {
+    /// The coupling graph has no nodes.
+    #[error("the coupling graph must have at least one node")]
+    EmptyGraph,
+    /// The coupling graph is not connected.
+    ///
+    /// Eccentricity is undefined across components, and a spanning tree of a disconnected graph does
+    /// not exist, so this cannot be worked around by choosing a different root.
+    #[error("the coupling graph is not connected: node {node} is unreachable from node {from}")]
+    GraphDisconnected {
+        /// A node in a different component.
+        node: u32,
+        /// The node it could not be reached from.
+        from: u32,
+    },
+    /// An edge names a node outside the graph.
+    #[error("edge ({left}, {right}) references a node outside a graph of {num_nodes} nodes")]
+    EdgeOutOfRange {
+        /// The edge's first endpoint.
+        left: u32,
+        /// The edge's second endpoint.
+        right: u32,
+        /// The number of nodes the graph has.
+        num_nodes: u32,
+    },
+    /// The requested root is not a node of the graph.
+    #[error("the requested root {root} is not a node of a graph with {num_nodes} nodes")]
+    RootOutOfRange {
+        /// The requested root.
+        root: u32,
+        /// The number of nodes the graph has.
+        num_nodes: u32,
+    },
     /// The requested encoding covers no modes.
     #[error("an encoding must cover at least one mode")]
     NoModes,

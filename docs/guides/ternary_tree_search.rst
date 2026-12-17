@@ -14,8 +14,8 @@ the tree arranges the operators that appear together. A tree chosen without look
 Hamiltonian cannot account for that.
 
 This guide measures that cost on a small molecule, grows a tree adapted to the Hamiltonian with the
-Hamiltonian-adaptive ternary tree (HATT) algorithm [1]_, and then improves on it with a local search
-over trees.
+Hamiltonian-adaptive ternary tree (HATT) algorithm [1]_, contrasts it with a tree adapted to the
+device by the Bonsai algorithm [2]_, and then improves on HATT with a local search over trees.
 
 
 Measure the cost of a tree
@@ -313,6 +313,298 @@ choose the one that matches what you pay for. The weighted cost is a deviation f
 algorithm, though, so the default matches the paper.
 
 
+Adapt the tree to the device
+----------------------------
+
+HATT never looks at the hardware. On a device with sparse connectivity, a term whose qubits are not
+neighbors needs SWAP gates before it can be applied, a cost that the Pauli weight does not show.
+The Bonsai algorithm [2]_ takes the opposite view: it ignores the Hamiltonian and grows a spanning
+tree of the device's coupling graph, so that every tree edge is a connection the hardware provides
+wherever the graph allows it.
+
+That fits low-connectivity devices best. On the heavy-hex lattice of IBM Quantum Heron
+processors, no qubit has more than three neighbors, and a tree node has three links. Build a small
+patch of that lattice with ``rustworkx``:
+
+.. tab-set::
+
+   .. tab-item:: Python
+      :sync: python
+
+      .. plot::
+         :context:
+         :nofigs:
+         :include-source:
+
+         >>> import rustworkx as rx
+         >>>
+         >>> graph = rx.generators.heavy_hex_graph(3)
+         >>> edges = sorted({tuple(sorted(edge)) for edge in graph.edge_list()})
+         >>> graph.num_nodes(), len(edges)
+         (19, 20)
+
+   .. tab-item:: C
+      :sync: c
+
+      .. code-block:: c
+
+         // The C API has no graph generators, so write out the edges of the same 19-qubit lattice:
+         // edge i joins sources[i] and targets[i].
+         uint32_t sources[20] = {0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6, 7, 7, 8, 8, 10, 10, 11, 11};
+         uint32_t targets[20] = {9,  13, 13, 14, 14, 9,  15, 15, 16, 12,
+                                 16, 17, 17, 18, 12, 18, 14, 16, 15, 17};
+
+Pass the edge list to :func:`~qiskit_fermions.mappers.optimization.bonsai_tree` to grow a spanning
+tree of the lattice:
+
+.. tab-set::
+
+   .. tab-item:: Python
+      :sync: python
+
+      .. plot::
+         :context:
+         :nofigs:
+         :include-source:
+
+         >>> from qiskit_fermions.mappers.optimization import bonsai_tree
+         >>>
+         >>> bonsai, virtual_edges = bonsai_tree(edges, num_nodes=graph.num_nodes())
+         >>> bonsai.root, bonsai.max_weight
+         (4, 6)
+         >>> virtual_edges
+         []
+
+   .. tab-item:: C
+      :sync: c
+
+      .. code-block:: c
+
+         QfTernaryTree *bonsai;
+         uint32_t *virtual_edges = NULL;
+         uint64_t num_virtual_edges = 0;
+         // A negative root lets the algorithm choose; `false` selects homogeneous localization.
+         exit = qf_ternary_tree_bonsai(19, 20, sources, targets, -1, false, &bonsai,
+                                       &virtual_edges, &num_virtual_edges);
+         assert(exit == QfExitCode_Success);
+         printf("%" PRIu32 "\n", qf_ternary_tree_max_weight(bonsai));  // 6
+         printf("%" PRIu64 "\n", num_virtual_edges);                   // 0
+         // The C API does not expose the root of a tree.
+
+The root is the node of least eccentricity, which tends to minimize the depth of the tree; ties are
+broken by the lowest index. That suits Pauli weight, but it is not always the better choice: rooting
+at one end of a longest path delocalizes the modes less, and on a chain it gives Jordan-Wigner, so
+pass ``root`` to choose. The second return value lists the **virtual edges**: tree edges that
+the graph does not provide. Each one has to be realized with SWAP gates, which is why the function
+returns them rather than hiding them. This lattice needs none, because no node has more neighbors
+than links. A node with five neighbors, by contrast, can adopt only three of them:
+
+.. tab-set::
+
+   .. tab-item:: Python
+      :sync: python
+
+      .. plot::
+         :context:
+         :nofigs:
+         :include-source:
+
+         >>> star, star_virtual = bonsai_tree([(0, leaf) for leaf in range(1, 6)])
+         >>> len(star_virtual)
+         2
+
+   .. tab-item:: C
+      :sync: c
+
+      .. code-block:: c
+
+         uint32_t centers[5] = {0, 0, 0, 0, 0};
+         uint32_t leaves[5] = {1, 2, 3, 4, 5};
+         QfTernaryTree *star;
+         uint32_t *star_virtual = NULL;
+         uint64_t num_star_virtual = 0;
+         exit = qf_ternary_tree_bonsai(6, 5, centers, leaves, -1, false, &star, &star_virtual,
+                                       &num_star_virtual);
+         assert(exit == QfExitCode_Success);
+         printf("%" PRIu64 "\n", num_star_virtual);  // 2
+         // Virtual edge i joins the nodes star_virtual[2 * i] and star_virtual[2 * i + 1].
+         qf_edges_free(star_virtual, num_star_virtual);
+         qf_ternary_tree_free(star);
+
+.. important::
+   Qiskit's :class:`~qiskit.transpiler.CouplingMap` is **directed**: it reports both directions of
+   every physical connection. Counting a neighbor twice would spend two of a node's three links on
+   one connection, so :func:`~qiskit_fermions.mappers.optimization.bonsai_tree` deduplicates on
+   entry, and you can pass a ``CouplingMap`` directly instead of an edge list:
+
+   .. code-block:: python
+
+      from qiskit.transpiler import CouplingMap
+      tree, virtual_edges = bonsai_tree(CouplingMap.from_heavy_hex(3))
+
+Drawn on top of the coupling graph, the tree uses all but two of its connections, and each tree edge
+is marked with the Pauli label of its link. The drawing places each qubit at its position in the
+lattice: ``rustworkx`` numbers a three-by-three grid of sites first, row by row, and every other
+qubit sits between two of its neighbors.
+
+.. plot::
+   :context: close-figs
+   :include-source:
+   :alt: The 19-qubit heavy-hex coupling graph drawn as a brick-wall lattice with a qubit on every corner and every edge. The 18 edges of the Bonsai spanning tree are drawn thick and lettered X, Y, or Z after their link's Pauli label, with one color per label, and the Z edges form a path from the root to the bottom of the tree; the two unused connections are thin, light, and unlettered, and the root is filled in a different color.
+
+   >>> from rustworkx.visualization import mpl_draw
+   >>>
+   >>> pos = {node: (2.0 * (node % 3), -2.0 * (node // 3)) for node in range(9)}
+   >>> for _ in range(graph.num_nodes()):
+   ...     for node in graph.node_indices():
+   ...         anchors = [n for n in graph.neighbors(node) if n in pos]
+   ...         if node not in pos and len(anchors) >= 2:
+   ...             pos[node] = tuple(sum(pos[n][k] for n in anchors) / len(anchors) for k in (0, 1))
+   >>>
+   >>> link_labels = {
+   ...     frozenset((node, child)): label
+   ...     for node in range(bonsai.num_nodes)
+   ...     for label, child in bonsai.children(node).items()
+   ... }
+   >>> # A copy of the device graph whose edges carry their tree link's label, or "" if unused.
+   >>> drawing = rx.PyGraph()
+   >>> _ = drawing.add_nodes_from(graph.node_indices())
+   >>> _ = drawing.add_edges_from(
+   ...     [(a, b, link_labels.get(frozenset((a, b)), "")) for a, b in graph.edge_list()]
+   ... )
+   >>> colors = {"X": "#0072b2", "Y": "#e69f00", "Z": "#009e73"}
+   >>> _ = mpl_draw(
+   ...     drawing,
+   ...     pos=pos,
+   ...     with_labels=True,
+   ...     font_size=8,
+   ...     node_color=["#f7b7a3" if n == bonsai.root else "#e3ecf7" for n in graph.node_indices()],
+   ...     edge_color=[colors.get(label, "#cccccc") for label in drawing.edges()],
+   ...     width=[2.5 if label else 1.0 for label in drawing.edges()],
+   ...     edge_labels=str,
+   ... )
+
+Bonsai labels the tree in two passes. Every link on the path from the root to the deepest node
+gets ``Z``, which the reference requires to minimize how delocalized the modes are on average. The
+other links are then labeled ``X``, then ``Y``, then ``Z``, by default. So descending ``Z`` links
+from the root reaches the bottom of the tree:
+
+.. plot::
+   :context:
+   :nofigs:
+   :include-source:
+
+   >>> node, z_links = bonsai.root, 0
+   >>> while "Z" in bonsai.children(node):
+   ...     node, z_links = bonsai.children(node)["Z"], z_links + 1
+   >>> z_links == bonsai.max_weight - 1
+   True
+
+Passing ``heterogeneous=True`` hands out ``Z`` first on the remaining links too. That fully
+localizes more modes, at the cost of strongly delocalizing a few; which is better depends on which
+modes matter for your problem.
+
+To compare Bonsai with the trees from earlier, use a Hamiltonian that suits a device:
+nearest-neighbor hopping on the device's own graph. Count, besides the total weight, how many mapped
+terms act on a set of qubits that is connected on the device, which is the locality the weight
+cannot show:
+
+.. tab-set::
+
+   .. tab-item:: Python
+      :sync: python
+
+      .. plot::
+         :context: close-figs
+         :nofigs:
+         :include-source:
+
+         >>> from qiskit_fermions.operators import ann, cre
+         >>>
+         >>> hopping = FermionOperator.from_terms(
+         ...     [
+         ...         term
+         ...         for left, right in edges
+         ...         for term in (([cre(left), ann(right)], 1.0), ([cre(right), ann(left)], 1.0))
+         ...     ]
+         ... )
+         >>>
+         >>> def num_device_connected(observable):
+         ...     """How many terms of ``observable`` act on qubits connected on the device."""
+         ...     supports = [sorted(set(observable[i].indices)) for i in range(len(observable))]
+         ...     return sum(
+         ...         len(support) <= 1 or rx.is_connected(graph.subgraph(support))
+         ...         for support in supports
+         ...     )
+         >>>
+         >>> num_qubits = graph.num_nodes()
+         >>> hopping_majorana = majorana_operator(hopping).normal_ordered().simplify(1e-10)
+         >>> candidates = {
+         ...     "Jordan-Wigner": TernaryTree.chain(num_qubits, "Z"),
+         ...     "balanced": TernaryTree.breadth_first(num_qubits, 3),
+         ...     "HATT": hatt_tree(hopping_majorana, num_qubits),
+         ...     "Bonsai": bonsai,
+         ... }
+         >>> for name, tree in candidates.items():
+         ...     observable = mapped(hopping, tree)
+         ...     print(
+         ...         f"{name:14s} total weight {total_weight(observable):3d}"
+         ...         f" | device-connected {num_device_connected(observable):2d}/{len(observable)}"
+         ...     )
+         Jordan-Wigner  total weight 408 | device-connected  0/40
+         balanced       total weight 200 | device-connected  2/40
+         HATT           total weight 135 | device-connected 19/40
+         Bonsai         total weight 119 | device-connected 40/40
+
+   .. tab-item:: C
+      :sync: c
+
+      .. code-block:: c
+
+         // Nearest-neighbor hopping on the device's own edges.
+         QfFermionOperator *hopping = qf_ferm_op_zero();
+         bool actions[2] = {true, false};  // create, then annihilate
+         QkComplex64 one = {1.0, 0.0};
+         for (int e = 0; e < 20; e++) {
+             uint32_t forward[2] = {sources[e], targets[e]};
+             uint32_t backward[2] = {targets[e], sources[e]};
+             qf_ferm_op_add_term(hopping, 2, actions, forward, &one);
+             qf_ferm_op_add_term(hopping, 2, actions, backward, &one);
+         }
+
+         // Map it through each tree as shown earlier. The qubits a mapped term acts on are the
+         // `term.len` entries of `term.indices`.
+
+         qf_ferm_op_free(hopping);
+         qf_edges_free(virtual_edges, num_virtual_edges);
+         qf_ternary_tree_free(bonsai);
+
+.. plot::
+   :context:
+   :nofigs:
+
+   >>> observables = {name: mapped(hopping, tree) for name, tree in candidates.items()}
+   >>> totals = {name: total_weight(observable) for name, observable in observables.items()}
+   >>> bool(min(totals, key=totals.get) == "Bonsai")
+   True
+   >>> bool(num_device_connected(observables["Bonsai"]) == len(observables["Bonsai"]))
+   True
+   >>> bool(all(num_device_connected(observables[name]) < len(observables[name])
+   ...          for name in ("Jordan-Wigner", "balanced", "HATT")))
+   True
+
+Bonsai wins on both counts here, and most clearly on locality: every one of its terms lands on
+connected qubits. That is because this Hamiltonian's interactions follow the device graph, which is
+the situation Bonsai is built for. HATT adapts the tree to the Hamiltonian's terms but knows nothing
+about which qubits are neighbors, so nothing makes its terms land on connected ones.
+
+.. warning::
+   This ranking belongs to this pairing of Hamiltonian and device. A molecular Hamiltonian such as
+   the one from the start of this guide couples nearly every pair of modes, so the locality Bonsai
+   provides has little to act on, and adapting to the Hamiltonian matters more. Run the comparison
+   on your own problem.
+
+
 Search over trees
 -----------------
 
@@ -440,10 +732,10 @@ full mapping of the Hamiltonian, though, so a search is far more expensive than 
 construction. Starting from a good tree, as here, is what keeps it short.
 
 The objective is yours to choose. Swapping ``total_weight`` for ``weighted_weight`` is a one-line
-change, and so is an objective that no construction on this page considers, such as how many mapped
-terms act on qubits that are connected on your device.
+change, and so is an objective that none of the constructions on this page considers on its own,
+such as a combination of total weight and ``num_device_connected``.
 
-Treespilation [2]_ is a proposed method that formalizes a search of this kind over ternary trees,
+Treespilation [3]_ is a proposed method that formalizes a search of this kind over ternary trees,
 with the CNOT count of a state-preparation circuit on a device as its objective.
 
 
@@ -454,12 +746,16 @@ Next steps
   representations map through one, and the total-parity operator.
 - :mod:`qiskit_fermions.mappers.optimization` also holds excitation-span minimization for circuit
   synthesis.
-- The C API provides the same functionality: :c:func:`qf_ternary_tree_hatt` grows a tree, and
+- The C API provides the same functionality: :c:func:`qf_ternary_tree_hatt` and
+  :c:func:`qf_ternary_tree_bonsai` grow a tree, and
   :c:func:`qf_ternary_tree_reparent`, :c:func:`qf_ternary_tree_reroot`,
   :c:func:`qf_ternary_tree_relabel`, and :c:func:`qf_ternary_tree_leg_labels` edit one.
 
 .. [1] Y. Liu, K. Yao, J. Hong, J. Froustey, E. Rrapaj, C. Iancu, G. Li, and Y. Shi, HATT:
        Hamiltonian Adaptive Ternary Tree for Optimizing Fermion-to-Qubit Mapping (2024),
        `arXiv:2409.02010 <https://arxiv.org/abs/2409.02010>`_.
-.. [2] A. Miller, A. Glos, and Z. Zimborás, Treespilation: Architecture- and State-Optimised
+.. [2] A. Miller, Z. Zimborás, S. Knecht, S. Maniscalco, and G. García-Pérez, Bonsai algorithm: grow
+       your own fermion-to-qubit mappings, PRX Quantum 4, 030314 (2023),
+       `arXiv:2212.09731 <https://arxiv.org/abs/2212.09731>`_.
+.. [3] A. Miller, A. Glos, and Z. Zimborás, Treespilation: Architecture- and State-Optimised
        Fermion-to-Qubit Mappings (2024), `arXiv:2403.03992 <https://arxiv.org/abs/2403.03992>`_.

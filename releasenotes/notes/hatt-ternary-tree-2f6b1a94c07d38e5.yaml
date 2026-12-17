@@ -3,8 +3,10 @@ features:
   - |
     Added :func:`~qiskit_fermions.mappers.optimization.hatt_tree`, which grows a
     :class:`~qiskit_fermions.mappers.TernaryTree` adapted to a particular Hamiltonian
-    following the HATT algorithm. It is topology-blind and shapes the tree around which Majorana
-    operators actually appear together in the operator being mapped.
+    following the HATT algorithm. Where
+    :func:`~qiskit_fermions.mappers.optimization.bonsai_tree` uses a device's coupling graph and
+    ignores the operator, this does the opposite: it is topology-blind and shapes the tree around
+    which Majorana operators actually appear together in the operator being mapped.
 
     .. code-block:: python
 

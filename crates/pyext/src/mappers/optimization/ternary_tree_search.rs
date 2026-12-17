@@ -13,15 +13,38 @@
 use pyo3::prelude::*;
 use pyo3_stub_gen::derive::*;
 
-use qiskit_fermions_core::mappers::optimization::ternary_tree_search::hatt_tree;
+use qiskit_fermions_core::mappers::optimization::ternary_tree_search::{bonsai_tree, hatt_tree};
 
 use crate::mappers::ternary_tree::PyTernaryTree;
 use crate::operators::majorana_operator::PyMajoranaOperator;
 
+/// Grow a ternary tree from a hardware coupling graph, following the Bonsai algorithm.
+///
+/// This is the native routine behind :func:`qiskit_fermions.mappers.optimization.bonsai_tree`. It
+/// takes the node count and an undirected edge list directly, where the public function also
+/// accepts a :class:`~qiskit.transpiler.CouplingMap` and documents the algorithm, its labeling, and
+/// its pinned choices.
+#[gen_stub_pyfunction(
+    module = "qiskit_fermions._lib.mappers.mappers_optimization.ternary_tree_search"
+)]
+#[pyfunction(name = "bonsai_tree")]
+#[pyo3(signature = (num_nodes, edges, *, root = None, heterogeneous = false))]
+pub fn py_bonsai_tree(
+    num_nodes: u32,
+    edges: Vec<(u32, u32)>,
+    root: Option<u32>,
+    heterogeneous: bool,
+) -> PyResult<(PyTernaryTree, Vec<(u32, u32)>)> {
+    let (tree, virtual_edges) =
+        bonsai_tree(num_nodes, &edges, root, heterogeneous).map_err(crate::value_err)?;
+    Ok((PyTernaryTree { inner: tree }, virtual_edges))
+}
+
 /// Grow a ternary tree adapted to a Hamiltonian, following the HATT algorithm.
 ///
-/// The algorithm is topology-blind: it shapes the tree around which Majorana operators actually
-/// appear together in the Hamiltonian being mapped.
+/// Where :func:`bonsai_tree` uses the device's connectivity and ignores the operator, this does the
+/// opposite: it is topology-blind and shapes the tree around which Majorana operators actually appear
+/// together in the Hamiltonian being mapped.
 ///
 /// This is the native routine behind :func:`qiskit_fermions.mappers.optimization.hatt_tree`. It
 /// takes a :class:`.MajoranaOperator` and a required ``num_modes``, where the public function also
@@ -46,6 +69,9 @@ pub fn py_hatt_tree(
 
 #[pymodule]
 pub mod ternary_tree_search {
+    #[pymodule_export]
+    use super::py_bonsai_tree;
+
     #[pymodule_export]
     use super::py_hatt_tree;
 }

@@ -368,8 +368,8 @@ descendants do. Of those :math:`2n+1` strings, :math:`2n` pair into the Majorana
 
 .. seealso::
    You rarely have to write such a specification by hand. The :ref:`guide on choosing a tree
-   <ternary_tree_search_explanation>` covers an algorithm that grows one adapted to a Hamiltonian,
-   and compares it against the chain and the balanced tree.
+   <ternary_tree_search_explanation>` covers the algorithms that grow one adapted to a Hamiltonian
+   or to a device's coupling graph, and compares them against the chain and the balanced tree.
 
 Total parity
 ~~~~~~~~~~~~
