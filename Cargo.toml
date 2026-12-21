@@ -30,10 +30,10 @@ pyo3-stub-gen = "0.23"
 rayon = "1.12"
 regex = "1.12"
 thiserror = "2.0"
+qiskit-pyo3-ffi = "0.1"
 
 # These are our own crates.
 qiskit-fermions-core = { path = "crates/core" }
 qiskit-fermions-pyext = { path = "crates/pyext" }
 qiskit-fermions-cext = { path = "crates/cext" }
 qiskit-sys = { path = "crates/qiskit-sys" }
-qiskit-pyo3-ffi = { path = "crates/qiskit-pyo3-ffi" }

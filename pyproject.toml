@@ -38,10 +38,12 @@ classifiers = [
 requires-python = ">=3.11"
 
 dependencies = [
-    # `crates/qiskit-pyo3-ffi` is a pre-generated FFI snapshot of the OLDEST supported Qiskit
-    # minor (the lower bound below). Qiskit only appends C API slots, so it keeps working against
-    # newer minors, but full C ABI stability is not yet guaranteed, hence the upper bound. Widen
-    # it only once a new minor has been verified against the vendored FFI.
+    # `qiskit-pyo3-ffi` v0.1 is an FFI snapshot of Qiskit 2.6, but we only call C API slots that
+    # already exist in Qiskit 2.5 (the `qk_obs_*` functions, at unchanged indices and signatures),
+    # so the code is compatible with the 2.5 ABI and we keep 2.5 as the lower bound. Do not call
+    # anything added in 2.6 without raising this bound. Qiskit only appends C API slots, so the
+    # crate keeps working against newer minors, but full C ABI stability is not yet guaranteed,
+    # hence the upper bound. Widen it only once a new minor has been verified against the FFI.
     "qiskit>=2.5.0,<2.7",
     "scipy>=1.10",
     "stevedore>=3.0.0",
@@ -248,9 +250,6 @@ thr = "thr"
 # numpy's array type; `ND` trips the "should be AND" heuristic. Spelled out verbatim in the
 # `occupation_axis_mask` stub-type override in crates/pyext (the generated `.pyi` are excluded).
 NDArray = "NDArray"
-
-[tool.typos.files]
-extend-exclude = ["crates/qiskit-pyo3-ffi"]
 
 # Personal names are not words: skip the list items of ACKNOWLEDGMENTS.md (one person each) rather
 # than collecting an exception for every name, while still checking the file's prose.
