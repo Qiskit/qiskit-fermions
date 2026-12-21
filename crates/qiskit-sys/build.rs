@@ -53,6 +53,11 @@ fn generate_bindings_c() {
     let bindings: bindgen::Bindings = bindgen::Builder::default()
         .clang_arg(format!("-I{}", qiskit_include))
         .header(format!("{}/qiskit.h", qiskit_include))
+        // Only emit Qiskit's own items (and, transitively, whatever they depend on).  Without this,
+        // bindgen also emits everything the system headers included by `qiskit.h` define, which
+        // differs per platform: on macOS `<stdlib.h>` pulls in `<sys/wait.h>`, whose bitfield
+        // `union wait` generates accessor code that fails `clippy -D warnings`.
+        .allowlist_item("(qk_|Qk|QISKIT_).*")
         // `CargoCallbacks` emits a `rerun-if-changed` line for every header bindgen actually
         // parses.  The `rerun-if-env-changed` declarations in `main` only cover the *paths* to the
         // Qiskit C API changing -- but those paths are constant in CI by construction, while their
