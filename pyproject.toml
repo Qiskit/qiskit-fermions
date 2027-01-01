@@ -86,7 +86,7 @@ style = [
 ]
 lint = [
     {include-group = "style"},
-    "mypy==2.4.1",
+    "mypy==2.5.0",
     "reno>=4.1",
     "toml>=0.10.2",
 ]
